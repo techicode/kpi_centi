@@ -22,7 +22,7 @@ Definir qué métricas e historia comunican mejor el desempeño de ICA (Salud y 
 ### Verification
 
 - [x] Ejecutar el script contra `data/KPI.xlsx` y comprobar que las cifras de ICA Salud e ICA Seguridad coincidan exactamente con el modelo Power BI.
-- [~] Checkpoint con el usuario: aprobar la estructura de contenido y el mecanismo de lectura de Excel antes de diseñar el flujo y la maqueta HTML.
+- [x] Checkpoint con el usuario: aprobar la estructura de contenido y el mecanismo de lectura de Excel antes de diseñar el flujo y la maqueta HTML.
 
 ## Phase 2: Diseño del Flujo Semiautomático en Power Automate (Conectores Estándar M365)
 
@@ -30,13 +30,13 @@ Diseñar el flujo completo con conectores estándar (SharePoint / Excel Online B
 
 ### Tasks
 
-- [ ] Task 2.1: Diseñar el diagrama de flujo y la estrategia de lectura/filtrado dinámico del último mes cerrado + cálculo de acumulados y metas escalonadas en Power Automate (sin hardcodear meses ni metas).
-- [ ] Task 2.2: Definir el mecanismo de **visto bueno semiautomático** (envío de borrador HTML previo al encargado del área + aprobación con opción de comentario/reflexión editable o rechazo con notificación).
-- [ ] Task 2.3: Definir la gestión dinámica de destinatarios (Para / CC internos Techint y contrapartes Minera Centinela, más lista de prueba vs. producción) y manejo de errores.
+- [x] Task 2.1: Diseñar el diagrama de flujo y la estrategia de lectura/filtrado dinámico del último mes cerrado + cálculo de acumulados y metas escalonadas en Power Automate (sin hardcodear meses ni metas).
+- [x] Task 2.2: Definir el mecanismo de **visto bueno semiautomático** (envío de borrador HTML previo al encargado del área + aprobación con opción de comentario/reflexión editable o rechazo con notificación).
+- [x] Task 2.3: Definir la gestión dinámica de destinatarios (Para / CC internos Techint y contrapartes Minera Centinela, más lista de prueba vs. producción) y manejo de errores.
 
 ### Verification
 
-- [ ] Revisar con el usuario el diagrama de flujo (Mermaid) y confirmar el comportamiento de aprobación y destinatarios.
+- [~] Revisar con el usuario el diagrama de flujo (Mermaid) y confirmar el comportamiento de aprobación y destinatarios.
 
 ## Phase 3: Diseño e Iteración de la Infografía HTML Compatible con Outlook
 
