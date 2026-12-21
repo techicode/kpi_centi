@@ -1,0 +1,90 @@
+table DimFecha
+	lineageTag: 5a2e1d8c-7f4b-4c9a-9e3f-1b2c3d4e5f60
+	dataCategory: Time
+
+	column Fecha
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		lineageTag: 5a2e1d8c-0001-4c9a-9e3f-1b2c3d4e5f60
+		summarizeBy: none
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Anio
+		dataType: int64
+		formatString: 0
+		lineageTag: 5a2e1d8c-0002-4c9a-9e3f-1b2c3d4e5f60
+		summarizeBy: none
+		sourceColumn: [Anio]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MesNumero
+		dataType: int64
+		formatString: 0
+		lineageTag: 5a2e1d8c-0003-4c9a-9e3f-1b2c3d4e5f60
+		summarizeBy: none
+		sourceColumn: [MesNumero]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MesCorto
+		dataType: string
+		lineageTag: 5a2e1d8c-0004-4c9a-9e3f-1b2c3d4e5f60
+		summarizeBy: none
+		sourceColumn: [MesCorto]
+		sortByColumn: MesNumero
+
+		annotation SummarizationSetBy = Automatic
+
+	column InicioMes
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 5a2e1d8c-0005-4c9a-9e3f-1b2c3d4e5f60
+		summarizeBy: none
+		sourceColumn: [InicioMes]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column AnioMes
+		dataType: string
+		lineageTag: 5a2e1d8c-0006-4c9a-9e3f-1b2c3d4e5f60
+		summarizeBy: none
+		sourceColumn: [AnioMes]
+		sortByColumn: AnioMesOrden
+
+		annotation SummarizationSetBy = Automatic
+
+	column AnioMesOrden
+		dataType: int64
+		formatString: 0
+		lineageTag: 5a2e1d8c-0007-4c9a-9e3f-1b2c3d4e5f60
+		summarizeBy: none
+		sourceColumn: [AnioMesOrden]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimFecha = calculated
+		mode: import
+		source =
+				VAR FechaMin = DATE ( YEAR ( MIN ( '1  Sustentabilidad'[MES] ) ), 1, 1 )
+				VAR FechaMax = DATE ( YEAR ( MAX ( '1  Sustentabilidad'[MES] ) ) + 1, 12, 31 )
+				RETURN
+				ADDCOLUMNS (
+				    CALENDAR ( FechaMin, FechaMax ),
+				    "Anio", YEAR ( [Date] ),
+				    "MesNumero", MONTH ( [Date] ),
+				    "MesCorto", UPPER ( FORMAT ( [Date], "mmm" ) ),
+				    "InicioMes", DATE ( YEAR ( [Date] ), MONTH ( [Date] ), 1 ),
+				    "AnioMes", UPPER ( FORMAT ( [Date], "mmm-yy" ) ),
+				    "AnioMesOrden", YEAR ( [Date] ) * 100 + MONTH ( [Date] )
+				)
+
+	annotation PBI_Id = f1a2b3c4d5e64f7a8b9c0d1e2f3a4b5c
+

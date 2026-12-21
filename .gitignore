@@ -1,0 +1,42 @@
+# ==========================================
+# Power BI Project (PBIP) - archivos locales
+# ==========================================
+# Configuracion local por usuario/equipo (contiene securityBindingsSignature cifrada)
+**/.pbi/localSettings.json
+# Cache binario de datos del modelo (se regenera al actualizar en Power BI Desktop)
+**/.pbi/cache.abf
+# Cambios sin aplicar de Power Query / temporales
+**/.pbi/unappliedChanges.json
+**/.pbi/*.tmp
+**/.pbi/*.bak
+
+# ==========================================
+# Microsoft Office / Excel (archivos temporales)
+# ==========================================
+~$*.xlsx
+~$*.xlsm
+~$*.xls
+~$*.csv
+*.tmp
+
+# ==========================================
+# Python (por si se agregan scripts ETL)
+# ==========================================
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# ==========================================
+# Secretos / variables de entorno
+# ==========================================
+.env
+.env.*
+
+# ==========================================
+# Sistema operativo
+# ==========================================
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store

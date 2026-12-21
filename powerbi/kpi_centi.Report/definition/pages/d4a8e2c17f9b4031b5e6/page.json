@@ -1,0 +1,21 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "d4a8e2c17f9b4031b5e6",
+  "displayName": "Página 3",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "visibility": "HiddenInViewMode",
+  "visualInteractions": [
+    {
+      "source": "a56860f8707e4c189ed1",
+      "target": "1b5852cc17954976bb8d",
+      "type": "NoFilter"
+    },
+    {
+      "source": "a56860f8707e4c189ed1",
+      "target": "264204af2e0d46fabc2e",
+      "type": "NoFilter"
+    }
+  ]
+}

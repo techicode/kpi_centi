@@ -1,0 +1,20 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "1738a47d82a3949b4ecf",
+  "displayName": "Inicio",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "visualInteractions": [
+    {
+      "source": "78ec9d04b4877179ec93",
+      "target": "c9e02f91c958e9e6da81",
+      "type": "NoFilter"
+    },
+    {
+      "source": "78ec9d04b4877179ec93",
+      "target": "22897de482bd6ca49b20",
+      "type": "NoFilter"
+    }
+  ]
+}

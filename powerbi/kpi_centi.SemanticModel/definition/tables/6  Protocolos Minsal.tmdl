@@ -1,0 +1,322 @@
+table '6  Protocolos Minsal'
+	lineageTag: 6ede2fcd-995e-41b2-8cd9-d73517aeb74c
+
+	measure DAX_Minsal_Cumplimiento_Promedio = AVERAGE ( '6  Protocolos Minsal'[Cumplimiento_Pct] )
+		formatString: 0.0%
+		lineageTag: d2000001-4a00-4b00-8c00-000000000001
+
+	measure DAX_Minsal_Total_Protocolos = COUNTROWS ( '6  Protocolos Minsal' )
+		formatString: 0
+		lineageTag: d2000001-4a00-4b00-8c00-000000000002
+
+	measure DAX_Minsal_Protocolos_Cerrados =
+			COALESCE (
+			    CALCULATE (
+			        COUNTROWS ( '6  Protocolos Minsal' ),
+			        '6  Protocolos Minsal'[Observacion] = "Cerrado"
+			    ),
+			    0
+			)
+		formatString: 0
+		lineageTag: d2000001-4a00-4b00-8c00-000000000003
+
+	measure DAX_Minsal_Protocolos_Criticos =
+			COALESCE (
+			    CALCULATE (
+			        COUNTROWS ( '6  Protocolos Minsal' ),
+			        '6  Protocolos Minsal'[Cumplimiento_Pct] < 0.5
+			    ),
+			    0
+			)
+		formatString: 0
+		lineageTag: d2000001-4a00-4b00-8c00-000000000004
+
+	measure DAX_Minsal_Fecha_Actualizacion = MAX ( '6  Protocolos Minsal'[Fecha_Actualizacion] )
+		formatString: dd-mm-yyyy
+		lineageTag: d2000001-4a00-4b00-8c00-000000000005
+
+	measure HTML_Panel_Minsal =
+			VAR Prom = [DAX_Minsal_Cumplimiento_Promedio]
+			VAR Tot = [DAX_Minsal_Total_Protocolos]
+			VAR Cerr = [DAX_Minsal_Protocolos_Cerrados]
+			VAR Crit = [DAX_Minsal_Protocolos_Criticos]
+			VAR Fec = [DAX_Minsal_Fecha_Actualizacion]
+			VAR FecTxt = IF ( ISBLANK ( Fec ), "—", FORMAT ( Fec, "dd-mm-yyyy" ) )
+			VAR Filas =
+			    CONCATENATEX (
+			        '6  Protocolos Minsal',
+			        VAR Nom = '6  Protocolos Minsal'[Protocolo]
+			        VAR Pct = '6  Protocolos Minsal'[Cumplimiento_Pct]
+			        VAR Obs = '6  Protocolos Minsal'[Observacion]
+			        VAR W = FORMAT ( MIN ( MAX ( Pct * 100, 0 ), 100 ), "0.0", "en-US" )
+			        VAR BarClr =
+			            SWITCH (
+			                TRUE (),
+			                Pct < 0.50, "#EE1C25",
+			                Pct <= 0.85, "#D97706",
+			                "#38B64B"
+			            )
+			        VAR ObsUp = UPPER ( Obs )
+			        VAR BadBg =
+			            SWITCH (
+			                TRUE (),
+			                ObsUp = "CERRADO", "#ECFDF3",
+			                CONTAINSSTRING ( ObsUp, "IMPLEMENT" ), "#FFFBEB",
+			                "#F1F5F9"
+			            )
+			        VAR BadClr =
+			            SWITCH (
+			                TRUE (),
+			                ObsUp = "CERRADO", "#15803D",
+			                CONTAINSSTRING ( ObsUp, "IMPLEMENT" ), "#B45309",
+			                "#475569"
+			            )
+			        VAR RowBg = IF ( Pct < 0.50, "#FEF2F2", "#FFFFFF" )
+			        VAR RowBdr = IF ( Pct < 0.50, "#FECACA", "#E2E8F0" )
+			        RETURN
+			        "<div style='background:" & RowBg & ";border:1px solid " & RowBdr & ";border-radius:7px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;'>"
+			            & "<div style='display:flex;justify-content:space-between;align-items:flex-start;gap:8px;'>"
+			                & "<div style='font-size:11.5px;font-weight:700;color:#0A2B43;line-height:1.25;flex:1;'>" & Nom & "</div>"
+			                & "<span style='background:" & BadBg & ";color:" & BadClr & ";font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap;flex-shrink:0;'>" & Obs & "</span>"
+			            & "</div>"
+			            & "<div style='display:flex;align-items:center;gap:10px;'>"
+			                & "<div style='flex:1;height:10px;background:#E2E8F0;border-radius:999px;overflow:hidden;'>"
+			                    & "<div style='width:" & W & "%;height:100%;background:" & BarClr & ";border-radius:999px;'></div>"
+			                & "</div>"
+			                & "<div style='width:42px;text-align:right;font-size:12.5px;font-weight:700;color:" & BarClr & ";'>" & FORMAT ( Pct, "0%" ) & "</div>"
+			            & "</div>"
+			        & "</div>",
+			        "",
+			        '6  Protocolos Minsal'[Cumplimiento_Pct], ASC,
+			        '6  Protocolos Minsal'[Protocolo], ASC
+			    )
+			RETURN
+			"<div style='font-family:Arial,Segoe UI,sans-serif;width:100%;height:100%;box-sizing:border-box;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:8px;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;'>"
+			    & "<div style='border-bottom:1px solid #E2E8F0;padding-bottom:12px;'>"
+			        & "<div style='display:flex;justify-content:space-between;align-items:flex-start;gap:8px;'>"
+			            & "<div>"
+			                & "<div style='font-size:13px;font-weight:700;color:#0A2B43;'>Cumplimiento Protocolos MINSAL (SST)</div>"
+			                & "<div style='font-size:11px;color:#64748B;margin-top:2px;'>Ordenado de menor a mayor cumplimiento (brechas arriba)</div>"
+			            & "</div>"
+			            & "<span style='background:#F1F5F9;color:#475569;border:1px solid #CBD5E1;font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap;'>Act: " & FecTxt & "</span>"
+			        & "</div>"
+			        & "<div style='display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:10px;'>"
+			            & "<div style='display:flex;align-items:baseline;gap:8px;'>"
+			                & "<span style='font-size:32px;font-weight:700;color:#0A2B43;line-height:1;'>" & IF ( ISBLANK ( Prom ), "—", FORMAT ( Prom, "0.0%" ) ) & "</span>"
+			                & "<span style='font-size:11px;color:#64748B;'>Promedio SST</span>"
+			            & "</div>"
+			            & "<div style='display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;'>"
+			                & "<span style='background:#EFF6FF;color:#1C2C5C;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:6px;'>" & Tot & " Total</span>"
+			                & "<span style='background:#ECFDF3;color:#15803D;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:6px;'>" & Cerr & " Cerrados</span>"
+			                & "<span style='background:#FEF2F2;color:#B91C1C;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:6px;'>" & Crit & " Bajo &lt;50%</span>"
+			            & "</div>"
+			        & "</div>"
+			    & "</div>"
+			    & "<div style='display:flex;flex-direction:column;gap:8px;flex:1;justify-content:space-evenly;margin:10px 0;'>" & Filas & "</div>"
+			    & "<div style='display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#64748B;border-top:1px solid #F1F5F9;padding-top:8px;'>"
+			        & "<span><span style='color:#EE1C25;'>■</span> Bajo (&lt;50%) · <span style='color:#D97706;'>■</span> Moderado (50–85%) · <span style='color:#38B64B;'>■</span> Aceptable (&gt;85%)</span>"
+			        & "<span>Sin filtro temporal</span>"
+			    & "</div>"
+			& "</div>"
+		displayFolder: 01. Visuales HTML5
+		lineageTag: d2000001-4a00-4b00-8c00-000000000006
+
+	measure HTML_Minsal_Grid_2x4 =
+			VAR Prom = CALCULATE ( AVERAGE ( '6  Protocolos Minsal'[Cumplimiento_Pct] ), ALL ( '6  Protocolos Minsal' ) )
+			VAR Tot = COALESCE ( CALCULATE ( COUNTROWS ( '6  Protocolos Minsal' ), ALL ( '6  Protocolos Minsal' ) ), 0 )
+			VAR Cerr =
+			    COALESCE (
+			        CALCULATE (
+			            COUNTROWS ( '6  Protocolos Minsal' ),
+			            ALL ( '6  Protocolos Minsal' ),
+			            '6  Protocolos Minsal'[Observacion] = "Cerrado"
+			        ),
+			        0
+			    )
+			VAR Crit =
+			    COALESCE (
+			        CALCULATE (
+			            COUNTROWS ( '6  Protocolos Minsal' ),
+			            ALL ( '6  Protocolos Minsal' ),
+			            '6  Protocolos Minsal'[Cumplimiento_Pct] < 0.50
+			        ),
+			        0
+			    )
+			VAR Fec = CALCULATE ( MAX ( '6  Protocolos Minsal'[Fecha_Actualizacion] ), ALL ( '6  Protocolos Minsal' ) )
+			VAR FecTxt = IF ( ISBLANK ( Fec ), "—", FORMAT ( Fec, "dd-mm-yyyy" ) )
+			VAR Tarjetas =
+			    CONCATENATEX (
+			        ALL ( '6  Protocolos Minsal' ),
+			        VAR Nom = '6  Protocolos Minsal'[Protocolo]
+			        VAR Pct = '6  Protocolos Minsal'[Cumplimiento_Pct]
+			        VAR Obs = '6  Protocolos Minsal'[Observacion]
+			        VAR W = FORMAT ( MIN ( MAX ( Pct * 100, 0 ), 100 ), "0.0", "en-US" )
+			        VAR BarClr =
+			            SWITCH (
+			                TRUE (),
+			                Pct < 0.50, "#EE1C25",
+			                Pct <= 0.85, "#D97706",
+			                "#38B64B"
+			            )
+			        VAR ObsUp = UPPER ( Obs )
+			        VAR BadBg =
+			            SWITCH (
+			                TRUE (),
+			                ObsUp = "CERRADO", "#ECFDF3",
+			                CONTAINSSTRING ( ObsUp, "IMPLEMENT" ), "#FFFBEB",
+			                "#F1F5F9"
+			            )
+			        VAR BadClr =
+			            SWITCH (
+			                TRUE (),
+			                ObsUp = "CERRADO", "#15803D",
+			                CONTAINSSTRING ( ObsUp, "IMPLEMENT" ), "#B45309",
+			                "#475569"
+			            )
+			        VAR EsImpl100 = Pct >= 1 && CONTAINSSTRING ( ObsUp, "IMPLEMENT" )
+			        VAR RowBg = IF ( Pct < 0.50, "#FEF2F2", IF ( EsImpl100, "#FFFDF5", "#F8FAFC" ) )
+			        VAR RowBdr = IF ( Pct < 0.50, "#FECACA", IF ( EsImpl100, "#FDE68A", "#E2E8F0" ) )
+			        VAR LeftAccent = IF ( Pct < 0.50, "#EE1C25", IF ( Pct <= 0.85, "#D97706", IF ( EsImpl100, "#D97706", "#38B64B" ) ) )
+			        RETURN
+			        "<div style='background:" & RowBg & ";border:1px solid " & RowBdr & ";border-left:3.5px solid " & LeftAccent & ";border-radius:7px;padding:8px 12px;display:flex;flex-direction:column;justify-content:center;gap:6px;box-sizing:border-box;min-width:0;min-height:0;overflow:hidden;'>"
+			            & "<div style='display:flex;justify-content:space-between;align-items:center;gap:8px;min-width:0;'>"
+			                & "<div style='font-size:11px;font-weight:700;color:#0A2B43;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;' title='" & Nom & "'>" & Nom & "</div>"
+			                & "<span style='background:" & BadBg & ";color:" & BadClr & ";font-size:9.5px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap;flex-shrink:0;'>" & Obs & "</span>"
+			            & "</div>"
+			            & "<div style='display:flex;align-items:center;gap:10px;'>"
+			                & "<div style='flex:1;height:8px;background:#E2E8F0;border-radius:999px;overflow:hidden;'>"
+			                    & "<div style='width:" & W & "%;height:100%;background:" & BarClr & ";border-radius:999px;'></div>"
+			                & "</div>"
+			                & "<div style='width:38px;text-align:right;font-size:12px;font-weight:700;color:" & BarClr & ";'>" & FORMAT ( Pct, "0%" ) & "</div>"
+			            & "</div>"
+			        & "</div>",
+			        "",
+			        '6  Protocolos Minsal'[Cumplimiento_Pct], ASC,
+			        '6  Protocolos Minsal'[Protocolo], ASC
+			    )
+			RETURN
+			"<style>html,body{height:100%;margin:0;padding:0;overflow:hidden;background:transparent;font-family:'Segoe UI',Arial,sans-serif;}</style>"
+			& "<div style='position:absolute;top:0;left:0;right:0;bottom:0;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:8px;padding:12px 16px 10px 16px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;gap:10px;overflow:hidden;'>"
+			    & "<div style='display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #F1F5F9;padding-bottom:8px;flex-shrink:0;'>"
+			        & "<div>"
+			            & "<div style='font-size:13px;font-weight:700;color:#0A2B43;line-height:1.2;'>Detalle Protocolos MINSAL (SST) — Vista 2×4</div>"
+			            & "<div style='font-size:10.5px;color:#64748B;margin-top:2px;'>Ordenado de menor a mayor cumplimiento · Promedio general <b style='color:#0A2B43;'>" & IF ( ISBLANK ( Prom ), "—", FORMAT ( Prom, "0.0%" ) ) & "</b></div>"
+			        & "</div>"
+			        & "<div style='display:flex;align-items:center;gap:6px;flex-shrink:0;'>"
+			            & "<span style='background:#EFF6FF;color:#1C2C5C;font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;'>" & Tot & " Protocolos</span>"
+			            & "<span style='background:#ECFDF3;color:#15803D;font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;'>" & Cerr & " Cerrados</span>"
+			            & "<span style='background:#FEF2F2;color:#B91C1C;font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;'>" & Crit & " Bajo</span>"
+			            & "<span style='background:#F1F5F9;color:#475569;border:1px solid #CBD5E1;font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;'>Act: " & FecTxt & "</span>"
+			        & "</div>"
+			    & "</div>"
+			    & "<div style='display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr);gap:8px 12px;flex:1;min-height:0;overflow:hidden;'>"
+			        & Tarjetas
+			    & "</div>"
+			    & "<div style='display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#64748B;border-top:1px solid #F1F5F9;padding-top:6px;flex-shrink:0;'>"
+			        & "<span><span style='color:#EE1C25;'>■</span> Bajo (&lt;50%) · <span style='color:#D97706;'>■</span> Moderado (50–85%) · <span style='color:#38B64B;'>■</span> Aceptable (&gt;85%)</span>"
+			        & "<span>Sin filtro temporal (Año / Mes)</span>"
+			    & "</div>"
+			& "</div>"
+		displayFolder: 01. Visuales HTML5
+		lineageTag: d2000001-4a00-4b00-8c00-000000000007
+
+	column Protocolo
+		dataType: string
+		lineageTag: d020fde0-e47c-45ec-a98c-3921bf799dce
+		summarizeBy: none
+		sourceColumn: Protocolo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cumplimiento_Pct
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 6761ba70-6a0a-45e5-a477-37461bf0887a
+		summarizeBy: none
+		sourceColumn: Cumplimiento_Pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column Observacion
+		dataType: string
+		lineageTag: 3ea07127-e248-4abb-98e3-8b20e65c2b9d
+		summarizeBy: none
+		sourceColumn: Observacion
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fecha_Actualizacion
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: a1b2c3d4-4e5f-4a6b-8c7d-9e0f1a2b3c4d
+		summarizeBy: none
+		sourceColumn: Fecha_Actualizacion
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition '6  Protocolos Minsal' = m
+		mode: import
+		source =
+				let
+				    RutaArchivo = "C:\Users\tchlsa\Downloads\kpi_centi\kpi_centi\data\KPI.xlsx",
+				    Source = Excel.Workbook(File.Contents(RutaArchivo), null, true),
+				    HojaMinsal = Source{[Item="6. Protocolos Minsal", Kind="Sheet"]}[Data],
+				    ColumnasNoVacias = List.Select(
+				        Table.ColumnNames(HojaMinsal),
+				        (c) => List.NonNullCount(Table.Column(HojaMinsal, c)) > 0
+				    ),
+				    ColumnasUtiles = Table.SelectColumns(HojaMinsal, List.FirstN(ColumnasNoVacias, 3)),
+				    PrimeraCol = Table.ColumnNames(ColumnasUtiles){0},
+				    DesdeEncabezado = Table.Skip(
+				        ColumnasUtiles,
+				        each Record.Field(_, PrimeraCol) = null
+				            or not Text.Contains(Text.Upper(Text.Trim(Text.From(Record.Field(_, PrimeraCol)))), "DESCRIPCION")
+				    ),
+				    EncabezadosPromovidos = Table.PromoteHeaders(DesdeEncabezado, [PromoteAllScalars = true]),
+				    Renombradas = Table.RenameColumns(
+				        EncabezadosPromovidos,
+				        {
+				            {Table.ColumnNames(EncabezadosPromovidos){0}, "Protocolo"},
+				            {Table.ColumnNames(EncabezadosPromovidos){1}, "Cumplimiento_Raw"},
+				            {Table.ColumnNames(EncabezadosPromovidos){2}, "Observacion"}
+				        }
+				    ),
+				    FilaFecha = Table.SelectRows(
+				        Renombradas,
+				        each [Protocolo] <> null and Text.Contains(Text.Upper(Text.Trim(Text.From([Protocolo]))), "FECHA ACTUALIZACION")
+				    ),
+				    FechaActualizacion = if Table.RowCount(FilaFecha) > 0 then (try Date.From(FilaFecha{0}[Cumplimiento_Raw]) otherwise null) else null,
+				    SoloProtocolos = Table.SelectRows(
+				        Renombradas,
+				        each
+				            [Protocolo] <> null
+				            and Text.Trim(Text.From([Protocolo])) <> ""
+				            and not Text.Contains(Text.Upper(Text.From([Protocolo])), "EVALUACION GENERAL")
+				            and not Text.Contains(Text.Upper(Text.From([Protocolo])), "FECHA ACTUALIZACION")
+				    ),
+				    LimpioTexto = Table.TransformColumns(
+				        SoloProtocolos,
+				        {
+				            {"Protocolo", each Text.Trim(Text.From(_)), type text},
+				            {"Observacion", each if _ = null then "Sin observacion" else Text.Trim(Text.From(_)), type text}
+				        }
+				    ),
+				    ConPorcentaje = Table.AddColumn(
+				        LimpioTexto,
+				        "Cumplimiento_Pct",
+				        each
+				            let
+				                v = try Number.From([Cumplimiento_Raw]) otherwise null
+				            in
+				                if v = null then null else if v > 1 then v / 100 else v,
+				        Percentage.Type
+				    ),
+				    ConFecha = Table.AddColumn(ConPorcentaje, "Fecha_Actualizacion", each FechaActualizacion, type date),
+				    SeleccionFinal = Table.SelectColumns(ConFecha, {"Protocolo", "Cumplimiento_Pct", "Observacion", "Fecha_Actualizacion"})
+				in
+				    SeleccionFinal
+
+	annotation PBI_ResultType = Table
+

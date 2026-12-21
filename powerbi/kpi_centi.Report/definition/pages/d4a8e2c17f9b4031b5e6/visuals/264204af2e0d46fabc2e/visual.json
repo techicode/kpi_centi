@@ -1,0 +1,443 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "264204af2e0d46fabc2e",
+  "position": {
+    "x": 868.57142857142867,
+    "y": 659,
+    "z": 10000,
+    "height": 395.71428571428572,
+    "width": 1010.0000000000001,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimFecha"
+                    }
+                  },
+                  "Property": "AnioMes"
+                }
+              },
+              "queryRef": "DimFecha.AnioMes",
+              "nativeQueryRef": "AnioMes",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimFecha"
+                    }
+                  },
+                  "Property": "AnioMesOrden"
+                }
+              },
+              "queryRef": "DimFecha.AnioMesOrden",
+              "nativeQueryRef": "AnioMesOrden",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "1  Sustentabilidad"
+                    }
+                  },
+                  "Property": "DAX_Corte_Real_Ventana"
+                }
+              },
+              "queryRef": "1  Sustentabilidad.DAX_Corte_Real_Ventana",
+              "nativeQueryRef": "DAX_Corte_Real_Ventana",
+              "active": false
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "1  Sustentabilidad"
+                    }
+                  },
+                  "Property": "DAX_ICA_Seguridad"
+                }
+              },
+              "queryRef": "1  Sustentabilidad.DAX_ICA_Seguridad",
+              "nativeQueryRef": "DAX_ICA_Seguridad",
+              "active": false
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "1  Sustentabilidad"
+                    }
+                  },
+                  "Property": "DAX_ICA_Seguridad_Acumulado"
+                }
+              },
+              "queryRef": "1  Sustentabilidad.DAX_ICA_Seguridad_Acumulado",
+              "nativeQueryRef": "DAX_ICA_Seguridad_Acumulado",
+              "active": false
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "1  Sustentabilidad"
+                    }
+                  },
+                  "Property": "DAX_ICA_Seguridad_Acum_Proyectado"
+                }
+              },
+              "queryRef": "1  Sustentabilidad.DAX_ICA_Seguridad_Acum_Proyectado",
+              "nativeQueryRef": "DAX_ICA_Seguridad_Acum_Proyectado",
+              "active": false
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "1  Sustentabilidad"
+                    }
+                  },
+                  "Property": "DAX_Meta_ICA_Seguridad_Proy"
+                }
+              },
+              "queryRef": "1  Sustentabilidad.DAX_Meta_ICA_Seguridad_Proy",
+              "nativeQueryRef": "DAX_Meta_ICA_Seguridad_Proy",
+              "active": false
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "1  Sustentabilidad"
+                    }
+                  },
+                  "Property": "DAX_Flag_Cambio_Meta_ICA"
+                }
+              },
+              "queryRef": "1  Sustentabilidad.DAX_Flag_Cambio_Meta_ICA",
+              "nativeQueryRef": "DAX_Flag_Cambio_Meta_ICA",
+              "active": false
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "1  Sustentabilidad"
+                    }
+                  },
+                  "Property": "DAX_Flag_Ultimo_Mes_Real"
+                }
+              },
+              "queryRef": "1  Sustentabilidad.DAX_Flag_Ultimo_Mes_Real",
+              "nativeQueryRef": "DAX_Flag_Ultimo_Mes_Real",
+              "active": false
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "1  Sustentabilidad"
+                    }
+                  },
+                  "Property": "DAX_Flag_Fin_Horizonte"
+                }
+              },
+              "queryRef": "1  Sustentabilidad.DAX_Flag_Fin_Horizonte",
+              "nativeQueryRef": "DAX_Flag_Fin_Horizonte",
+              "active": false
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega-lite/v5.json\",\"width\":\"container\",\"height\":\"container\",\"autosize\":{\"type\":\"fit\",\"contains\":\"padding\"},\"padding\":{\"left\":4,\"right\":88,\"top\":4,\"bottom\":4},\"title\":{\"text\":\"ICA Seguridad — Reportes de Alto Potencial (Base 1.000.000 HH)\",\"subtitle\":\"Barras: mensual · Línea azul oscuro: acumulado · Punteada azul oscuro: proyección · Punteada oscura: meta escalonada\"},\"data\":{\"name\":\"dataset\"},\"transform\":[{\"filter\":\"datum.DAX_Corte_Real_Ventana == 1\"}],\"encoding\":{\"x\":{\"field\":\"AnioMesOrden\",\"type\":\"ordinal\",\"sort\":\"ascending\",\"axis\":{\"labelExpr\":\"[\\\"ENE\\\",\\\"FEB\\\",\\\"MAR\\\",\\\"ABR\\\",\\\"MAY\\\",\\\"JUN\\\",\\\"JUL\\\",\\\"AGO\\\",\\\"SEP\\\",\\\"OCT\\\",\\\"NOV\\\",\\\"DIC\\\"][toNumber(datum.value) % 100 - 1] + \\\"-\\\" + slice(toString(floor(toNumber(datum.value) / 100)), 2)\"}}},\"layer\":[{\"transform\":[{\"filter\":\"datum.DAX_ICA_Seguridad != null\"}],\"mark\":{\"type\":\"bar\",\"color\":\"#CBD5E1\",\"opacity\":0.45,\"cornerRadiusTopLeft\":2,\"cornerRadiusTopRight\":2},\"encoding\":{\"y\":{\"field\":\"DAX_ICA_Seguridad\",\"type\":\"quantitative\",\"title\":\"ICA Seguridad (Base 1M HH)\"},\"tooltip\":[{\"field\":\"AnioMes\",\"title\":\"Mes\"},{\"field\":\"DAX_ICA_Seguridad\",\"title\":\"ICA Mensual\",\"format\":\",.1f\"},{\"field\":\"DAX_ICA_Seguridad_Acumulado\",\"title\":\"ICA Acumulado\",\"format\":\",.1f\"},{\"field\":\"DAX_Meta_ICA_Seguridad_Proy\",\"title\":\"Meta Vigente\",\"format\":\",.0f\"}]}},{\"transform\":[{\"filter\":\"datum.DAX_Meta_ICA_Seguridad_Proy != null\"}],\"mark\":{\"type\":\"line\",\"interpolate\":\"step-after\",\"color\":\"#334155\",\"strokeDash\":[5,3],\"strokeWidth\":1.8},\"encoding\":{\"y\":{\"field\":\"DAX_Meta_ICA_Seguridad_Proy\",\"type\":\"quantitative\"}}},{\"transform\":[{\"filter\":\"datum.DAX_ICA_Seguridad_Acum_Proyectado != null\"}],\"mark\":{\"type\":\"line\",\"color\":\"#1C2C5C\",\"strokeDash\":[5,4],\"strokeWidth\":2.2},\"encoding\":{\"y\":{\"field\":\"DAX_ICA_Seguridad_Acum_Proyectado\",\"type\":\"quantitative\"},\"tooltip\":[{\"field\":\"AnioMes\",\"title\":\"Mes\"},{\"field\":\"DAX_ICA_Seguridad_Acum_Proyectado\",\"title\":\"Proyección Acum.\",\"format\":\",.1f\"},{\"field\":\"DAX_Meta_ICA_Seguridad_Proy\",\"title\":\"Meta Vigente\",\"format\":\",.0f\"}]}},{\"transform\":[{\"filter\":\"datum.DAX_ICA_Seguridad_Acumulado != null\"}],\"mark\":{\"type\":\"line\",\"color\":\"#1C2C5C\",\"strokeWidth\":2.8},\"encoding\":{\"y\":{\"field\":\"DAX_ICA_Seguridad_Acumulado\",\"type\":\"quantitative\"},\"tooltip\":[{\"field\":\"AnioMes\",\"title\":\"Mes\"},{\"field\":\"DAX_ICA_Seguridad_Acumulado\",\"title\":\"ICA Acumulado\",\"format\":\",.1f\"},{\"field\":\"DAX_Meta_ICA_Seguridad_Proy\",\"title\":\"Meta Vigente\",\"format\":\",.0f\"}]}},{\"transform\":[{\"filter\":\"datum.DAX_Flag_Cambio_Meta_ICA == 1\"}],\"mark\":{\"type\":\"rule\",\"color\":\"#D97706\",\"strokeDash\":[3,3],\"strokeWidth\":1.6}},{\"transform\":[{\"filter\":\"datum.DAX_Flag_Cambio_Meta_ICA == 1\"}],\"mark\":{\"type\":\"text\",\"y\":8,\"align\":\"right\",\"dx\":-5,\"fontSize\":9.5,\"fontWeight\":\"bold\",\"color\":\"#B45309\"},\"encoding\":{\"text\":{\"value\":\"↑ Alza meta minera\"}}},{\"transform\":[{\"filter\":\"datum.DAX_Flag_Ultimo_Mes_Real == 1\"}],\"mark\":{\"type\":\"rule\",\"color\":\"#94A3B8\",\"strokeDash\":[3,3],\"strokeWidth\":1.2}},{\"transform\":[{\"filter\":\"datum.DAX_Flag_Ultimo_Mes_Real == 1 && datum.DAX_ICA_Seguridad_Acumulado != null\"}],\"mark\":{\"type\":\"point\",\"filled\":true,\"color\":\"#1C2C5C\",\"stroke\":\"#FFFFFF\",\"strokeWidth\":1.6,\"size\":68},\"encoding\":{\"y\":{\"field\":\"DAX_ICA_Seguridad_Acumulado\",\"type\":\"quantitative\"}}},{\"transform\":[{\"filter\":\"datum.DAX_Flag_Ultimo_Mes_Real == 1 && datum.DAX_ICA_Seguridad_Acumulado != null\"}],\"mark\":{\"type\":\"text\",\"dy\":-11,\"fontSize\":10,\"fontWeight\":\"bold\",\"color\":\"#0A2B43\"},\"encoding\":{\"y\":{\"field\":\"DAX_ICA_Seguridad_Acumulado\",\"type\":\"quantitative\"},\"text\":{\"field\":\"DAX_ICA_Seguridad_Acumulado\",\"type\":\"quantitative\",\"format\":\",.1f\"}}},{\"transform\":[{\"filter\":\"datum.DAX_Flag_Fin_Horizonte == 1 && datum.DAX_ICA_Seguridad_Acum_Proyectado != null\"},{\"calculate\":\"\\\"Proy: \\\" + format(datum.DAX_ICA_Seguridad_Acum_Proyectado, \\\",.1f\\\")\",\"as\":\"lbl_proy\"}],\"mark\":{\"type\":\"text\",\"align\":\"left\",\"dx\":6,\"fontSize\":9.5,\"fontWeight\":\"bold\",\"color\":\"#1C2C5C\"},\"encoding\":{\"y\":{\"field\":\"DAX_ICA_Seguridad_Acum_Proyectado\",\"type\":\"quantitative\"},\"text\":{\"field\":\"lbl_proy\",\"type\":\"nominal\"}}},{\"transform\":[{\"filter\":\"datum.DAX_Flag_Fin_Horizonte == 1 && datum.DAX_Meta_ICA_Seguridad_Proy != null\"},{\"calculate\":\"\\\"Meta: \\\" + format(datum.DAX_Meta_ICA_Seguridad_Proy, \\\",.0f\\\")\",\"as\":\"lbl_meta\"}],\"mark\":{\"type\":\"text\",\"align\":\"left\",\"dx\":6,\"fontSize\":9.5,\"fontWeight\":\"bold\",\"color\":\"#334155\"},\"encoding\":{\"y\":{\"field\":\"DAX_Meta_ICA_Seguridad_Proy\",\"type\":\"quantitative\"},\"text\":{\"field\":\"lbl_meta\",\"type\":\"nominal\"}}}]}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"background\":\"transparent\",\"font\":\"Arial\",\"view\":{\"stroke\":\"transparent\"},\"axis\":{\"domainColor\":\"#CBD5E1\",\"tickColor\":\"#CBD5E1\",\"labelColor\":\"#5B6F83\",\"labelFontSize\":10,\"titleColor\":\"#5B6F83\",\"titleFontSize\":10,\"titleFontWeight\":\"normal\",\"gridColor\":\"#E2E8F0\",\"gridDash\":[2,3]},\"axisX\":{\"grid\":false,\"tickSize\":3,\"labelAngle\":-35,\"labelOverlap\":\"greedy\",\"title\":null},\"title\":{\"anchor\":\"start\",\"color\":\"#0A2B43\",\"fontSize\":13,\"fontWeight\":\"bold\",\"subtitleColor\":\"#64748B\",\"subtitleFontSize\":10.5,\"subtitlePadding\":3,\"offset\":10}}'"
+                }
+              }
+            },
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.4.3'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "376D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "986D"
+                }
+              }
+            },
+            "supportFieldConfiguration": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"AnioMes\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"AnioMesOrden\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":false,\"formatted\":false,\"names\":false},\"DAX_Corte_Real_Ventana\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"DAX_ICA_Seguridad\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"DAX_ICA_Seguridad_Acumulado\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"DAX_ICA_Seguridad_Acum_Proyectado\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"DAX_Meta_ICA_Seguridad_Proy\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"DAX_Flag_Cambio_Meta_ICA\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"DAX_Flag_Ultimo_Mes_Real\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false},\"DAX_Flag_Fin_Horizonte\":{\"highlight\":false,\"highlightStatus\":false,\"highlightComparator\":false,\"format\":true,\"formatted\":true,\"names\":false}}'"
+                }
+              }
+            },
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            },
+            "consolidateFieldParameters": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.0.1.0'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E2E8F0'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

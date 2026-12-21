@@ -1,0 +1,23 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-CL
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["1  Sustentabilidad","6  Protocolos Minsal","UltimaActualizacion"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table '1  Sustentabilidad'
+ref table '6  Protocolos Minsal'
+ref table DimFecha
+ref table DimHorizonte
+ref table UltimaActualizacion
+
+ref cultureInfo es-ES
+

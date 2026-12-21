@@ -1,0 +1,206 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "Fluent2-CY26SU11",
+      "reportVersionAtImport": {
+        "visual": "2.15.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Power_BI_Theme_Generator_-_BIB5872525167622216.json",
+      "reportVersionAtImport": {
+        "visual": "2.15.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "visible": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "publicCustomVisuals": [
+    "htmlContent443BE3AD55E043BF878BED274D3A6855",
+    "deneb7E15AEF80B9E4D4F8E12924291ECE89A"
+  ],
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "Fluent2-CY26SU11",
+          "path": "BaseThemes/Fluent2-CY26SU11.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "dotacion_blanco31344765315601675.png",
+          "path": "dotacion_blanco31344765315601675.png",
+          "type": "Image"
+        },
+        {
+          "name": "dotacion_blanco39917883359052.png",
+          "path": "dotacion_blanco39917883359052.png",
+          "type": "Image"
+        },
+        {
+          "name": "dotacion_blanco484895447425687.png",
+          "path": "dotacion_blanco484895447425687.png",
+          "type": "Image"
+        },
+        {
+          "name": "dotacion_gris16454861857731107.png",
+          "path": "dotacion_gris16454861857731107.png",
+          "type": "Image"
+        },
+        {
+          "name": "dotacion_gris7132528629299657.png",
+          "path": "dotacion_gris7132528629299657.png",
+          "type": "Image"
+        },
+        {
+          "name": "eso_blanco3841500629637623.png",
+          "path": "eso_blanco3841500629637623.png",
+          "type": "Image"
+        },
+        {
+          "name": "eso_blanco5015839047487506.png",
+          "path": "eso_blanco5015839047487506.png",
+          "type": "Image"
+        },
+        {
+          "name": "eso_blanco6710731447341018.png",
+          "path": "eso_blanco6710731447341018.png",
+          "type": "Image"
+        },
+        {
+          "name": "eso_gris06503702196682182.png",
+          "path": "eso_gris06503702196682182.png",
+          "type": "Image"
+        },
+        {
+          "name": "ica_blanco31459753053155093.png",
+          "path": "ica_blanco31459753053155093.png",
+          "type": "Image"
+        },
+        {
+          "name": "ica_blanco3542708872930801.png",
+          "path": "ica_blanco3542708872930801.png",
+          "type": "Image"
+        },
+        {
+          "name": "ica_blanco6752577063247329.png",
+          "path": "ica_blanco6752577063247329.png",
+          "type": "Image"
+        },
+        {
+          "name": "ica_gris3731170085285648.png",
+          "path": "ica_gris3731170085285648.png",
+          "type": "Image"
+        },
+        {
+          "name": "Power_BI_Theme_Generator_-_BIB5872525167622216.json",
+          "path": "Power_BI_Theme_Generator_-_BIB5872525167622216.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "reccs_blanco4614694717012049.png",
+          "path": "reccs_blanco4614694717012049.png",
+          "type": "Image"
+        },
+        {
+          "name": "reccs_blanco512935128227304.png",
+          "path": "reccs_blanco512935128227304.png",
+          "type": "Image"
+        },
+        {
+          "name": "reccs_blanco9406778633412268.png",
+          "path": "reccs_blanco9406778633412268.png",
+          "type": "Image"
+        },
+        {
+          "name": "reccs_gris512402933653731.png",
+          "path": "reccs_gris512402933653731.png",
+          "type": "Image"
+        },
+        {
+          "name": "siniestralidad_blanco1949393729327391.png",
+          "path": "siniestralidad_blanco1949393729327391.png",
+          "type": "Image"
+        },
+        {
+          "name": "siniestralidad_blanco36893501505562143.png",
+          "path": "siniestralidad_blanco36893501505562143.png",
+          "type": "Image"
+        },
+        {
+          "name": "siniestralidad_blanco927427391541566.png",
+          "path": "siniestralidad_blanco927427391541566.png",
+          "type": "Image"
+        },
+        {
+          "name": "siniestralidad_gris83281855744087.png",
+          "path": "siniestralidad_gris83281855744087.png",
+          "type": "Image"
+        },
+        {
+          "name": "TechintEC_logo_ESP_Color_64010554722888646106.png",
+          "path": "TechintEC_logo_ESP_Color_64010554722888646106.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "filterPaneHiddenInEditMode": true,
+    "useDefaultAggregateDisplayName": true
+  },
+  "linguisticSchemaSyncVersion": 2
+}

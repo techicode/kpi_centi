@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "kpi_centi"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "fd6501b6-fd25-43bd-9bb5-ff4eb4760e40"
+  }
+}
