@@ -3,7 +3,7 @@
 **Track ID:** `ica-email-infografia_20261221`
 **Spec:** [spec.md](./spec.md)
 **Created:** 2026-12-21
-**Status:** [~] In Progress
+**Status:** [x] Complete
 
 ## Overview
 
@@ -59,14 +59,14 @@ Adaptar el HTML aprobado a expresiones nativas de Power Automate, probar escenar
 
 ### Tasks
 
-- [ ] Task 4.1: Generar la plantilla final lista para Power Automate (con placeholders/expresiones `@{...}` documentadas) y las fórmulas de cada acción (`Compose` / `Variables` / `Condition`).
-- [ ] Task 4.2: Probar mediante script de validación distintos escenarios de datos (cumplimiento holgado `#38B64B`/`#8CC83C`, bajo meta `#EE1C25`, cambio de meta escalonada, mes sin reportes o `HH = 0`).
-- [ ] Task 4.3: Redactar guía paso a paso de implementación y pruebas en Power Automate + verificar que `powerbi/` y `data/KPI.xlsx` no hayan sido modificados.
+- [x] Task 4.1: Generar la plantilla final lista para Power Automate (con placeholders/expresiones `@{...}` documentadas) y las fórmulas de cada acción (`Compose` / `Variables` / `Condition`).
+- [x] Task 4.2: Probar mediante script de validación distintos escenarios de datos (cumplimiento holgado `#38B64B`/`#8CC83C`, bajo meta `#EE1C25`, cambio de meta escalonada, mes sin reportes o `HH = 0`).
+- [x] Task 4.3: Redactar guía paso a paso de implementación y pruebas en Power Automate + verificar que `powerbi/` y `data/KPI.xlsx` no hayan sido modificados.
 
 ### Verification
 
-- [ ] Todos los escenarios de prueba pasan sin errores HTML ni divisiones por cero.
-- [ ] Confirmar `git status` limpio respecto a `powerbi/` y `data/KPI.xlsx` y validar cumplimiento de los 5 Criterios de Aceptación.
+- [x] Todos los escenarios de prueba pasan sin errores HTML ni divisiones por cero.
+- [x] Confirmar `git status` limpio respecto a `powerbi/` y `data/KPI.xlsx` y validar cumplimiento de los 5 Criterios de Aceptación.
 
 ---
 

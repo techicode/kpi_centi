@@ -19,11 +19,11 @@ Como **encargado / equipo MASS (HSE) de Techint**, quiero **generar automáticam
 
 ## Acceptance Criteria
 
-- [ ] **Datos y lógica 100% dinámicos:** Todos los indicadores de **ICA Salud** e **ICA Seguridad** (mensual, acumulado, meta vigente, brecha en valor y `%`, reportes acumulados/mensuales, estado de cumplimiento y textos analíticos dinámicos) se obtienen sin valores ni metas hardcodeadas, con paridad exacta respecto al modelo Power BI validada localmente contra `data/KPI.xlsx`.
-- [ ] **Diseño HTML estilo infografía compatible con Outlook:** Plantilla HTML5 + CSS inline basada en tablas (`conductor/code_styleguides/email-html-outlook.md`), alineada visualmente a la página 3 del Power BI (`referencia/ref_kpi_ICA.jpg`) y paleta Techint (`tema_techint_update.json` + `referencia/estilo_correo.txt`), incorporando fórmula normativa, contexto RECSS y visualización gráfica/tabular segura en Outlook escritorio y web.
-- [ ] **Flujo semiautomático sin conectores Premium:** Arquitectura y guía completa de implementación en Power Automate usando únicamente conectores estándar M365 (SharePoint / Excel Online Business + Approvals estándar / correo con opciones + Office 365 Outlook) con etapa previa de visto bueno antes del envío masivo (destinatarios configurables).
-- [ ] **Iteración visual y validación previa:** Generador/prototipo local en Python que renderiza la infografía HTML con datos reales de `data/KPI.xlsx` para iterar diseño (`impeccable`, `business-analyst`, `data-storytelling`) hasta obtener aprobación final del usuario.
-- [ ] **Integridad de fuentes existentes:** El proyecto `powerbi/` (y su conexión `Web.Contents` a SharePoint) y `data/KPI.xlsx` permanecen intactos.
+- [x] **Datos y lógica 100% dinámicos:** Todos los indicadores de **ICA Salud** e **ICA Seguridad** (mensual, acumulado, meta vigente, brecha en valor y `%`, reportes acumulados/mensuales, estado de cumplimiento y textos analíticos dinámicos) se obtienen sin valores ni metas hardcodeadas, con paridad exacta respecto al modelo Power BI validada localmente contra `data/KPI.xlsx`.
+- [x] **Diseño HTML estilo infografía compatible con Outlook:** Plantilla HTML5 + CSS inline basada en tablas (`conductor/code_styleguides/email-html-outlook.md`), alineada visualmente a la página 3 del Power BI (`referencia/ref_kpi_ICA.jpg`) y paleta Techint (`tema_techint_update.json` + `referencia/estilo_correo.txt`), incorporando fórmula normativa, contexto RECSS y visualización gráfica/tabular segura en Outlook escritorio y web.
+- [x] **Flujo semiautomático sin conectores Premium:** Arquitectura y guía completa de implementación en Power Automate usando únicamente conectores estándar M365 (SharePoint / Excel Online Business + Approvals estándar / correo con opciones + Office 365 Outlook) con etapa previa de visto bueno antes del envío masivo (destinatarios configurables).
+- [x] **Iteración visual y validación previa:** Generador/prototipo local en Python que renderiza la infografía HTML con datos reales de `data/KPI.xlsx` para iterar diseño (`impeccable`, `business-analyst`, `data-storytelling`) hasta obtener aprobación final del usuario.
+- [x] **Integridad de fuentes existentes:** El proyecto `powerbi/` (y su conexión `Web.Contents` a SharePoint) y `data/KPI.xlsx` permanecen intactos.
 
 ## Dependencies
 

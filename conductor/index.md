@@ -20,7 +20,7 @@ Centro de navegación del contexto del proyecto.
 
 ## Tracks activos
 
-- [~] [`ica-email-infografia_20261221`](./tracks/ica-email-infografia_20261221/index.md) — Automatización de Correo Infográfico Mensual ICA (Power Automate)
+- [x] [`ica-email-infografia_20261221`](./tracks/ica-email-infografia_20261221/index.md) — Automatización de Correo Infográfico Mensual ICA (Power Automate)
 
 ## Próximo paso
 
