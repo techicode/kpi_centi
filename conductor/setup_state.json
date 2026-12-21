@@ -1,0 +1,46 @@
+{
+  "status": "complete",
+  "project_type": "brownfield",
+  "current_section": "styleguides",
+  "current_question": 2,
+  "completed_sections": [
+    "product",
+    "guidelines",
+    "tech_stack",
+    "workflow",
+    "styleguides"
+  ],
+  "answers": {
+    "product_name": "KPI Sustentabilidad Centinela (kpi_centi)",
+    "product_description": "Plataforma de reportería ejecutiva y automatización comunicacional de KPIs de Sustentabilidad/HSE (Dotación, Siniestralidad, ICA, RECCS, MINSAL y ESO) para el contrato Techint – Minera Centinela, combinando Power BI conectado a SharePoint y flujos semiautomáticos en Power Automate.",
+    "problem_statement": "Elimina el armado manual de reportes y correos mensuales (propensos a errores de cálculo, gráficos estáticos y formato plano), entregando indicadores normativos confiables en Power BI y comunicaciones ejecutivas en HTML estilo infografía con aprobación previa antes del envío masivo.",
+    "target_users": "Área de Prevención de Riesgos / MASS (HSE) de Techint (mantiene el Excel y aprueba los envíos), gerencia de proyecto Techint y contrapartes/administradores de Minera Centinela (consumen el tablero y los correos ejecutivos).",
+    "key_goals": "(a) Tablero Power BI 100% dinámico y conectado a SharePoint (completado); (b) Automatizar comunicaciones mensuales hacia gerencia y cliente vía Power Automate con visto bueno humano; (c) Mantener consistencia visual Techint e integridad matemática sin hardcodear metas.",
+    "voice_and_tone": "Profesional, ejecutivo y orientado a datos (español corporativo Techint/minería Chile, claro, sin jerga innecesaria y fiel al marco normativo HSE)",
+    "design_principles": "Consistencia visual Techint (#002F5F / #1E3A5F / #8CC83C), cero valores fijos/hardcodeados, claridad tipo Storytelling with Data (sin ruido visual) y aprobación humana previa antes de envíos masivos",
+    "languages": "Power BI (TMDL / DAX / M), Power Automate, HTML/CSS (tablas inline para correo), Excel/SharePoint y Python (scripts auxiliares/consultas locales)",
+    "frontend": "Power BI Report (PBIR + Deneb/Vega-Lite + HTML5/CSS/SVG) y plantillas de correo HTML5 con CSS inline estilo infografía compatibles con Outlook",
+    "backend": "Microsoft Power Automate (flujos cloud con conectores de SharePoint/Excel Online, Power BI/DAX si aplica, aprobaciones/visto bueno y Office 365 Outlook) + scripts locales en Python cuando se requiera previsualización o análisis",
+    "database": "Excel en línea en SharePoint (260601 - KPI Sustentabilidad Centinela 1.xlsx, conectado al Power BI y flujos) + copia local espejada en data/KPI.xlsx para consultas y validaciones locales",
+    "infrastructure": "Ecosistema Microsoft 365 Techint: SharePoint Online (P__CL_CENTINELA-MASS), Power BI Service/Desktop, Power Automate Cloud y Microsoft Outlook 365",
+    "tdd_strictness": "Flexible — validaciones automáticas/scripts para lógica compleja y cálculos sobre data/KPI.xlsx, más revisión visual en navegador/Outlook para plantillas HTML",
+    "commit_strategy": "Conventional Commits en español (feat:, fix:, docs:, chore:, etc.)",
+    "code_review": "Revisión obligatoria para cambios no triviales (validación visual de diseño HTML/infografía y reglas de flujo antes de pasar a producción)",
+    "verification_checkpoints": "Al completar cada fase (y en cada iteración visual del correo HTML estilo infografía)",
+    "styleguides": "HTML/CSS para correos compatibles con Outlook (tablas + inline CSS) y Python (scripts auxiliares/consultas sobre data/KPI.xlsx)",
+    "existing_conventions": "Unificar tema_techint_update.json, referencia/estilo_correo.txt, referencia/ref_kpi_ICA.jpg y AGENTS.md"
+  },
+  "files_created": [
+    "conductor/index.md",
+    "conductor/product.md",
+    "conductor/product-guidelines.md",
+    "conductor/tech-stack.md",
+    "conductor/workflow.md",
+    "conductor/tracks.md",
+    "conductor/code_styleguides/email-html-outlook.md",
+    "conductor/code_styleguides/python-scripts.md",
+    "conductor/setup_state.json"
+  ],
+  "started_at": "2026-12-21T12:39:16-03:00",
+  "last_updated": "2026-12-21T13:00:00-03:00"
+}
