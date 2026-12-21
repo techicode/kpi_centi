@@ -42,7 +42,8 @@ CONN_ONEDRIVE_GUID = "20943b80-a7e6-461e-9d8d-2d0fb868fff2"
 API_EXCEL_GUID = "c4b18a20-7d3e-4c91-a210-6f4b8e9c1d30"
 CONN_EXCEL_GUID = "d8f29b31-8e4f-4d02-b321-7a5c9f0d2e41"
 
-SHAREPOINT_SITE = "https://techintingenieria.sharepoint.com/sites/P__CL_CENTINELA-MASS"
+SHAREPOINT_CONFIG_SITE = "https://techintingenieria.sharepoint.com/sites/P__CL_CENTINELA"
+SHAREPOINT_EXCEL_SITE = "https://techintingenieria.sharepoint.com/sites/P__CL_CENTINELA-MASS"
 SHAREPOINT_EXCEL_PATH = (
     "/Documentos compartidos/MASS/1. Gestión Centinela/Gestión 2026/"
     "06. Reportabilidad/1. Reporte Mensual/260601 - KPI Sustentabilidad Centinela 1.xlsx"
@@ -350,7 +351,7 @@ def _build_definition(html_body_pa: str) -> dict[str, Any]:
                                 "type": "OpenApiConnection",
                                 "inputs": {
                                     "parameters": {
-                                        "dataset": SHAREPOINT_SITE,
+                                        "dataset": SHAREPOINT_CONFIG_SITE,
                                         "table": SHAREPOINT_LIST,
                                         "$filter": "Activo eq 1",
                                     },
@@ -372,7 +373,7 @@ def _build_definition(html_body_pa: str) -> dict[str, Any]:
                                 "type": "OpenApiConnection",
                                 "inputs": {
                                     "parameters": {
-                                        "dataset": SHAREPOINT_SITE,
+                                        "dataset": SHAREPOINT_EXCEL_SITE,
                                         "path": SHAREPOINT_EXCEL_PATH,
                                     },
                                     "host": {
@@ -423,10 +424,20 @@ def _build_definition(html_body_pa: str) -> dict[str, Any]:
                                     "authentication": "@parameters('$authentication')",
                                 },
                             },
-                            "Eliminar_copia_temp_OneDrive": {
+                            "Esperar_desbloqueo_Excel": {
                                 "runAfter": {
                                     "Ejecutar_script": ["Succeeded", "Failed", "TimedOut"]
                                 },
+                                "type": "Wait",
+                                "inputs": {
+                                    "interval": {
+                                        "count": 45,
+                                        "unit": "Second",
+                                    }
+                                },
+                            },
+                            "Eliminar_copia_temp_OneDrive": {
+                                "runAfter": {"Esperar_desbloqueo_Excel": ["Succeeded"]},
                                 "type": "OpenApiConnection",
                                 "inputs": {
                                     "parameters": {
@@ -438,10 +449,15 @@ def _build_definition(html_body_pa: str) -> dict[str, Any]:
                                         "operationId": "DeleteFile",
                                     },
                                     "authentication": "@parameters('$authentication')",
+                                    "retryPolicy": {
+                                        "type": "exponential",
+                                        "count": 4,
+                                        "interval": "PT30S",
+                                    },
                                 },
                             },
                             "Validar_Datos_ICA": {
-                                "runAfter": {"Eliminar_copia_temp_OneDrive": ["Succeeded"]},
+                                "runAfter": {"Ejecutar_script": ["Succeeded"]},
                                 "type": "If",
                                 "expression": {
                                     "and": [
