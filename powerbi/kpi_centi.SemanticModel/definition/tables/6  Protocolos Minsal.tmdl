@@ -260,9 +260,8 @@ table '6  Protocolos Minsal'
 		mode: import
 		source =
 				let
-				    RutaArchivo = "C:\Users\tchlsa\Downloads\kpi_centi\kpi_centi\data\KPI.xlsx",
-				    Source = Excel.Workbook(File.Contents(RutaArchivo), null, true),
-				    HojaMinsal = Source{[Item="6. Protocolos Minsal", Kind="Sheet"]}[Data],
+				    RutaArchivo = Excel.Workbook(Web.Contents("https://techintingenieria.sharepoint.com/sites/P__CL_CENTINELA-MASS/Documentos%20compartidos/MASS/1.%20Gesti%C3%B3n%20Centinela/Gesti%C3%B3n%202026/06.%20Reportabilidad/1.%20Reporte%20Mensual/260601%20-%20KPI%20Sustentabilidad%20Centinela%201.xlsx"), null, true),
+				    HojaMinsal = RutaArchivo{[Item="6. Protocolos Minsal", Kind="Sheet"]}[Data],
 				    ColumnasNoVacias = List.Select(
 				        Table.ColumnNames(HojaMinsal),
 				        (c) => List.NonNullCount(Table.Column(HojaMinsal, c)) > 0
@@ -319,4 +318,6 @@ table '6  Protocolos Minsal'
 				    SeleccionFinal
 
 	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
 

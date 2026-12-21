@@ -3957,7 +3957,7 @@ table '1  Sustentabilidad'
 
 	column META_ICA_Seguridad
 		dataType: double
-		lineageTag: 69095d1f-b011-4fb5-b12d-42bb7252227b
+		lineageTag: 396eb9e9-c71e-46a2-b7fd-11ba7b399ddf
 		summarizeBy: sum
 		sourceColumn: META_ICA_Seguridad
 
@@ -3967,7 +3967,7 @@ table '1  Sustentabilidad'
 
 	column META_RECSS_Techint
 		dataType: double
-		lineageTag: f79ecb99-91b0-4c5f-902f-678c1506364a
+		lineageTag: e2767e15-275e-4b0a-8b24-d610f90665f6
 		summarizeBy: sum
 		sourceColumn: META_RECSS_Techint
 
@@ -3977,7 +3977,7 @@ table '1  Sustentabilidad'
 
 	column META_RECSS_Subcontrato
 		dataType: double
-		lineageTag: aaf6b602-118d-4d55-bdbf-ad1d45a6556f
+		lineageTag: f02347af-5fb9-4184-82cb-cd9e9f99eed3
 		summarizeBy: sum
 		sourceColumn: META_RECSS_Subcontrato
 
@@ -3989,13 +3989,11 @@ table '1  Sustentabilidad'
 		mode: import
 		source =
 				let
-				    RutaArchivo = "C:\Users\tchlsa\Downloads\kpi_centi\kpi_centi\data\KPI.xlsx",
-				    Source = Excel.Workbook(File.Contents(RutaArchivo), null, true),
-				
+				    RutaArchivo = Excel.Workbook(Web.Contents("https://techintingenieria.sharepoint.com/sites/P__CL_CENTINELA-MASS/Documentos%20compartidos/MASS/1.%20Gesti%C3%B3n%20Centinela/Gesti%C3%B3n%202026/06.%20Reportabilidad/1.%20Reporte%20Mensual/260601%20-%20KPI%20Sustentabilidad%20Centinela%201.xlsx"), null, true),
 				    // =========================================================================
 				    // BLOQUE A: HOJA PRINCIPAL "1. Sustentabilidad" (44 columnas B..AS)
 				    // =========================================================================
-				    #"1. Sustentabilidad_Sheet" = Source{[Item="1. Sustentabilidad", Kind="Sheet"]}[Data],
+				    #"1. Sustentabilidad_Sheet" = RutaArchivo{[Item="1. Sustentabilidad", Kind="Sheet"]}[Data],
 				    SinFilasSuperiores = Table.Skip(#"1. Sustentabilidad_Sheet", 5),
 				    ColumnasUtiles = Table.SelectColumns(
 				        SinFilasSuperiores,
@@ -4144,7 +4142,7 @@ table '1  Sustentabilidad'
 				    // =========================================================================
 				    // BLOQUE B: METAS DINÁMICAS DESDE HOJAS 3, 4 Y 5 (Cero metas fijas en DAX)
 				    // =========================================================================
-				    HojaSin = Source{[Item="3. Siniestralidad", Kind="Sheet"]}[Data],
+				    HojaSin = RutaArchivo{[Item="3. Siniestralidad", Kind="Sheet"]}[Data],
 				    SinDatos = Table.Skip(HojaSin, 2),
 				    MetasSinSel = Table.SelectColumns(SinDatos, {"Column1", "Column7", "Column8", "Column11"}),
 				    MetasSinRen = Table.RenameColumns(
@@ -4169,7 +4167,7 @@ table '1  Sustentabilidad'
 				        {"MES_Sin"}
 				    ),
 				
-				    HojaICA = Source{[Item="4. ICA Seguridad - Salud", Kind="Sheet"]}[Data],
+				    HojaICA = RutaArchivo{[Item="4. ICA Seguridad - Salud", Kind="Sheet"]}[Data],
 				    ICADatos = Table.Skip(HojaICA, 3),
 				    MetasICASel = Table.SelectColumns(ICADatos, {"Column1", "Column4", "Column8"}),
 				    MetasICARen = Table.RenameColumns(
@@ -4192,7 +4190,7 @@ table '1  Sustentabilidad'
 				        {"MES_ICA"}
 				    ),
 				
-				    HojaRECSS = Source{[Item="5. RECCS", Kind="Sheet"]}[Data],
+				    HojaRECSS = RutaArchivo{[Item="5. RECCS", Kind="Sheet"]}[Data],
 				    RECSSDatos = Table.Skip(HojaRECSS, 3),
 				    MetasRECSSSel = Table.SelectColumns(RECSSDatos, {"Column1", "Column4", "Column7"}),
 				    MetasRECSSRen = Table.RenameColumns(
@@ -4265,4 +4263,6 @@ table '1  Sustentabilidad'
 				    ResultadoFinal
 
 	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
 
