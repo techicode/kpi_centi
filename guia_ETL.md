@@ -2,6 +2,8 @@
 
 > **Propósito:** Manual técnico paso a paso para que **Gemini CLI** ejecute la limpieza y transformación de datos (**Etapa 1: ETL y Modelo**) y construya las medidas analíticas (**Etapa 2: Medidas DAX**) en Power BI Desktop a partir de **`KPI.xlsx`**.
 >
+> **Estado actual de la fuente de datos (ver [AGENTS.md](AGENTS.md)):** El proyecto Power BI en `powerbi/` ya está conectado al Excel **en línea en SharePoint** (`Web.Contents(...)`) y **no debe modificarse** para volver a ruta local. Los fragmentos M de esta guía que muestran `File.Contents("X:\kpi_centi\data\KPI.xlsx")` son referencia histórica de la implementación inicial; el código vigente está en los archivos `.tmdl`. Para consultas, cálculos y análisis locales se usa **`data/KPI.xlsx`**, que refleja los mismos datos.
+>
 > **Principio rector (Cero valores fijos / Cero intervención en reglas del área):**
 > 1. Este Power BI se entregará al área de Prevención de Riesgos, quienes **solo actualizarán `KPI.xlsx` y presionarán "Actualizar" (Refresh)**. Ninguna meta ni fecha límite queda escrita manualmente (hardcodeada) en DAX: todos los datos y metas se leen directamente desde `KPI.xlsx`.
 > 2. **No modificamos las reglas de negocio ni las metas del Excel:** cualquier cambio en metas o criterios de cálculo es responsabilidad exclusiva del área. Power BI únicamente recalcula tasas en DAX a partir de los conteos base (`CTP`, `Días Perdidos`, `Reportes`, `HH`) para que las agregaciones dinámicas por rango de fechas funcionen matemáticamente bien.
