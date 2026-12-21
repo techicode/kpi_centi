@@ -74,7 +74,7 @@ def build_power_automate_html(
     content = source_path.read_text(encoding="utf-8")
 
     for token, field in TOKEN_TO_FIELD.items():
-        expr = f"@{{outputs('Ejecutar_script')?['result']?['{field}']}}"
+        expr = f"@{{outputs('Ejecutar_script')?['body/result']?['{field}']}}"
         content = content.replace(f"{{{{{token}}}}}", expr)
 
     content = content.replace(

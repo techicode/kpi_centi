@@ -9,8 +9,9 @@
 
 | Archivo | Para qué sirve |
 |---|---|
-| [office_script_ica.ts](../power_automate/office_script_ica.ts) | Script de Office que lee `1. Sustentabilidad` y `4. ICA Seguridad - Salud` directamente de SharePoint sin requerir Tablas Excel, calcula todas las métricas ICA y devuelve un JSON listo al flujo. |
-| [correo_ica_power_automate.html](../templates/correo_ica_power_automate.html) | Plantilla HTML estilo infografía con las expresiones exactas `@{outputs('Ejecutar_script')?['result']?['...']}` lista para pegar en **Vista de código (`</>`)** en Power Automate. |
+| [kpi_centi_ica_email_flow.zip](../power_automate/kpi_centi_ica_email_flow.zip) | **Paquete listo para importar directo en Power Automate (heredado)** con todo el flujo armado (disparador, Office Script, Vista Previa, Visto Bueno, destinatarios y manejo de errores). |
+| [office_script_ica.ts](../power_automate/office_script_ica.ts) | Script de Office que lee `1. Sustentabilidad` y `4. ICA Seguridad - Salud` directamente de SharePoint sin requerir Tablas Excel, calcula todas las métricas ICA y devuelve el JSON listo al flujo. |
+| [correo_ica_power_automate.html](../templates/correo_ica_power_automate.html) | Plantilla HTML estilo infografía ya incrustada dentro del paquete `.zip` (útil también si alguna vez deseas pegarla manualmente en Vista de código `</>`). |
 | [correo_ica_infografia.html](../templates/correo_ica_infografia.html) | Plantilla base legible para iteraciones locales con [preview_correo_ica.py](../scripts/preview_correo_ica.py). |
 
 ---
@@ -18,18 +19,18 @@
 ## 2. Preparación previa en Microsoft 365 (única vez)
 
 ### 2.1 Guardar el Office Script
-1. Abre en el navegador el Excel oficial en SharePoint: `260601 - KPI Sustentabilidad Centinela 1.xlsx` (o cualquier libro de trabajo en tu cuenta M365).
+1. Abre en el navegador el Excel oficial en SharePoint: `260601 - KPI Sustentabilidad Centinela 1.xlsx`.
 2. Ve a la pestaña **Automatizar (Automate)** → **Nuevo script (New Script)**.
 3. Pega el contenido completo de [office_script_ica.ts](../power_automate/office_script_ica.ts) y guárdalo con el nombre **`Extraer_ICA_Correo`**.
 
 ### 2.2 Crear lista de SharePoint `Config_Destinatarios_ICA`
-En el sitio SharePoint `P__CL_CENTINELA-MASS`, crea una lista llamada **`Config_Destinatarios_ICA`** con estas columnas:
+En tu sitio SharePoint (ajusta la URL si usas `P__CL_CENTINELA` o `P__CL_CENTINELA-MASS`), crea una lista llamada **`Config_Destinatarios_ICA`** con estas columnas:
 
 | Columna | Tipo | Valores / Uso |
 |---|---|---|
 | `Title` | Texto | Nombre completo (ej. `Eduardo González`) |
 | `Correo` | Texto | Correo electrónico corporativo |
-| `Tipo` | Elección | `Para` · `CC` · `Aprobador` · `Prueba` |
+| `Rol` | Elección | `Para` · `CC` · `Aprobador` · `Prueba` *(no usar `Tipo` porque SharePoint en español lo reserva)* |
 | `Organizacion` | Elección | `Techint` · `Centinela` |
 | `Activo` | Sí/No | `Sí` para incluir en el envío |
 
@@ -42,9 +43,25 @@ En el sitio SharePoint `P__CL_CENTINELA-MASS`, crea una lista llamada **`Config_
 
 ---
 
-## 3. Construcción del flujo en Power Automate paso a paso
+## 3. Importar el paquete `.zip` en Power Automate (heredado)
 
-Crea un **Flujo de nube instantáneo** (o **Programado** mensual, ej. día 2 de cada mes a las 09:00) llamado **`KPI Centinela - Envío Semiautomático ICA`**.
+1. Entra a **Power Automate** → **Mis flujos** → **Importar** → **Importar paquete (heredado)**.
+2. Sube [kpi_centi_ica_email_flow.zip](../power_automate/kpi_centi_ica_email_flow.zip).
+3. En **Recursos relacionados**, asigna tus 4 conexiones existentes:
+   - `SharePoint` → tu cuenta (`luis.saez@techint.com`)
+   - `Aprobaciones estándar` → conexión estándar de aprobaciones
+   - `Office 365 Outlook` → tu cuenta (`luis.saez@techint.com`)
+   - `Excel Online (Business)` → tu cuenta (`luis.saez@techint.com`)
+4. Haz clic en **Importar** y abre el flujo importado (`KPI_Centinela_Reporte_ICA_v1`).
+5. **Únicos 2 ajustes obligatorios tras importar:**
+   - En `Obtener_Destinatarios`: confirma el **Sitio de SharePoint** donde creaste `Config_Destinatarios_ICA` (si la creaste en `P__CL_CENTINELA` en lugar de `P__CL_CENTINELA-MASS`, cámbialo en el desplegable).
+   - En `Ejecutar_script`: selecciona tu **Ubicación** (`Centinela - MASS` / `P__CL_CENTINELA-MASS`), **Biblioteca de documentos**, el archivo `260601 - KPI Sustentabilidad Centinela 1.xlsx` y el script **`Extraer_ICA_Correo`**.
+
+*(Si prefieres armarlo o revisarlo acción por acción manualmente, abajo queda el detalle completo de los pasos incluidos en el `.zip`.)*
+
+---
+
+## 4. Referencia paso a paso de la lógica interna del flujo
 
 ### Paso 1: Disparador (Trigger)
 Si usas **Desencadenar manualmente un flujo**, agrega 2 entradas opcionales:
@@ -64,64 +81,40 @@ Agrega un control **Ámbito (Scope)** llamado `Scope_Principal` y dentro coloca 
   - **Script:** `Extraer_ICA_Correo`
 
 ### Paso 4: Validar que existan datos reales (`Condition`)
-- Condición: `@{outputs('Ejecutar_script')?['result']?['valido']}` **es igual a** `true`
-- Si es **No**: enviar correo de alerta interno al administrador con `@{outputs('Ejecutar_script')?['result']?['error_mensaje']}` y usar acción **Finalizar (Terminate)** como *Failed*.
+- Condición: `@{outputs('Ejecutar_script')?['body/result']?['valido']}` **es igual a** `true`
+- Si es **No**: terminar el flujo como *Failed* con `@{outputs('Ejecutar_script')?['body/result']?['error_mensaje']}`.
 
 ### Paso 5: `Compose_Reflexion_Inicial` (para la Vista Previa)
 - Acción: **Operaciones de datos → Redactar (Compose)** llamada `Compose_Reflexion_Inicial`.
-- Por defecto pon vacío (`""`), o si usas entrada manual `ReflexionInicial`, usa la misma fórmula del Paso 8 sustituyendo el origen por `triggerBody()?['text']`.
+- Toma opcionalmente `triggerBody()?['text']` y, si no está vacío, genera el bloque verde de Reflexión; si está vacío, devuelve `''`.
 
 ### Paso 6: Enviar Vista Previa Real al Aprobador
 - Acción: **Office 365 Outlook → Enviar un correo electrónico (V2)**
-- **Para:** correo del aprobador (`egonzalezahumada@techint.com` o tu correo si `ModoPrueba` es `Sí`)
-- **Asunto:** `[VISTA PREVIA · VISTO BUENO] Reporte Estatus de Reportabilidad Preventiva (@{outputs('Ejecutar_script')?['result']?['mes_nombre_largo']})`
-- **Cuerpo:** haz clic en **`</>` (Vista de código)**, pega todo [correo_ica_power_automate.html](../templates/correo_ica_power_automate.html) y en el único lugar donde dice `@{outputs('Compose_Reflexion')}` déjalo vacío en la vista previa (o apunta a `Compose_Reflexion_Inicial`).
+- **Para:** correo del aprobador (`Dest_Aprobador`, o `Dest_Prueba` si `ModoPrueba` es `Sí`)
+- **Asunto:** `[VISTA PREVIA · VISTO BUENO] Reporte Estatus de Reportabilidad Preventiva (@{outputs('Ejecutar_script')?['body/result']?['mes_nombre_largo']})`
+- **Cuerpo:** `@outputs('Compose_HTML_Preview')`.
 
 ### Paso 7: Solicitar Visto Bueno (`Approvals`)
 - Acción: **Aprobaciones → Iniciar y esperar una aprobación (`Start and wait for an approval`)**
 - Renombra la acción exactamente a **`Iniciar_y_esperar_una_aprobacion`**.
-- **Tipo:** `Approve/Reject - First to respond`
-- **Título:** `Visto bueno envío Reporte ICA — @{outputs('Ejecutar_script')?['result']?['mes_abr']}`
-- **Asignado a:** correo del aprobador (o tu correo durante pruebas)
-- **Detalles:**
-  ```text
-  Se envió a tu bandeja la vista previa HTML del Reporte ICA (@{outputs('Ejecutar_script')?['result']?['mes_nombre_largo']}).
-  • ICA Salud Acum.: @{outputs('Ejecutar_script')?['result']?['sal_acum']} (Meta: @{outputs('Ejecutar_script')?['result']?['sal_meta']})
-  • ICA Seguridad Acum.: @{outputs('Ejecutar_script')?['result']?['seg_acum']} (Meta: @{outputs('Ejecutar_script')?['result']?['seg_meta']})
-
-  Si apruebas, el correo se despachará a la lista configurada.
-  (Opcional) Escribe en Comentarios el texto para incluir en "Reflexión y Líneas de Acción"; déjalo vacío si no aplica.
-  ```
-- *(Recomendado en Configuración de la acción → Tiempo de espera / Timeout: `P7D`.)*
+- **Tipo:** `Approve/Reject - First to respond` (`Basic`)
+- **Título:** `Visto bueno envio Reporte ICA - @{outputs('Ejecutar_script')?['body/result']?['mes_abr']}`
+- **Asignado a:** `Dest_Aprobador` (o `Dest_Prueba` si `ModoPrueba` es `Sí`)
+- *(Configuración recomendada: Tiempo de espera `P7D`.)*
 
 ### Paso 8: Evaluar respuesta (`Condition`)
 - Condición: `@{outputs('Iniciar_y_esperar_una_aprobacion')?['body/outcome']}` **es igual a** `Approve`
-- Si es **No**: enviar correo al solicitante indicando que el envío masivo fue cancelado/rechazado (`@{outputs('Iniciar_y_esperar_una_aprobacion')?['body/responses']?[0]?['comments']}`).
-- Si es **Sí**, continuar al Paso 9:
+- Si es **No**: notifica internamente el rechazo con `@{outputs('Iniciar_y_esperar_una_aprobacion')?['body/responses']?[0]?['comments']}` y no envía el correo masivo.
 
 ### Paso 9: `Compose_Reflexion` (Bloque opcional si escribió comentarios)
-- Acción: **Operaciones de datos → Redactar (Compose)** llamada exactamente **`Compose_Reflexion`**.
-- Expresión (pegar en la pestaña *Expresión*):
-```text
-if(
-  empty(trim(coalesce(outputs('Iniciar_y_esperar_una_aprobacion')?['body/responses']?[0]?['comments'], ''))),
-  '',
-  concat(
-    '<tr><td style="padding: 14px 28px; background-color: #F6FAEE; border-top: 1px solid #D9E8BC;"><div style="font-family: Arial, Calibri, sans-serif; font-size: 11px; font-weight: bold; color: #3E6B12; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 5px;">Reflexi&oacute;n y L&iacute;neas de Acci&oacute;n del Per&iacute;odo</div><div style="font-family: Arial, Calibri, sans-serif; font-size: 12px; line-height: 1.55; color: #1E293B;">',
-    replace(replace(replace(trim(outputs('Iniciar_y_esperar_una_aprobacion')?['body/responses']?[0]?['comments']), '&', '&amp;'), '<', '&lt;'), decodeUriComponent('%0A'), '<br />'),
-    '</div></td></tr>'
-  )
-)
-```
+- Si el aprobador escribió comentarios al aprobar, inserta la tarjeta verde **"Reflexión y Líneas de Acción del Período"**; si lo dejó vacío, conserva `Compose_Reflexion_Inicial` (o vacío si tampoco hubo texto inicial).
 
 ### Paso 10: Destinatarios y Envío Masivo Final
 1. **SharePoint → Obtener elementos (`Get items`)** sobre `Config_Destinatarios_ICA` con **Consulta de filtro (Filter Query)**: `Activo eq 1`.
-2. **Condición `ModoPrueba`:**
-   - **Si `ModoPrueba = true`:** filtrar `Tipo eq 'Prueba'` → `Select` (`Correo`) → `join(..., ';')` en `Para`, `CC` vacío, y enviar con asunto:
-     `[PRUEBA] Reporte Estatus de Reportabilidad Preventiva (@{outputs('Ejecutar_script')?['result']?['mes_nombre_largo']})`
-   - **Si `ModoPrueba = false`:** filtrar `Tipo eq 'Para'` para `To` y `Tipo eq 'CC'` para `CC` (unidos con `;`), y enviar con asunto:
-     `Reporte Estatus de Reportabilidad Preventiva (@{outputs('Ejecutar_script')?['result']?['mes_nombre_largo']})`
-3. En **Office 365 Outlook → Enviar un correo electrónico (V2)**, activa **`</>` (Vista de código)** y pega el contenido íntegro de [correo_ica_power_automate.html](../templates/correo_ica_power_automate.html).
+2. **Resolver destinatarios:** `Filter array` por `item()?['Rol/Value']` (`Para`, `CC`, `Aprobador`, `Prueba`) → `Select` (`toLower(trim(item()?['Correo']))`) → `join(union(...), ';')`.
+3. **Condición `ModoPrueba`:**
+   - **Si `ModoPrueba = true`:** envía solo a `Dest_Prueba` con prefijo `[PRUEBA]` en el asunto.
+   - **Si `ModoPrueba = false`:** envía a `Dest_Para` con copia `Dest_CC`.
 
 ### Paso 11: `Scope_Error` (Fuera de `Scope_Principal`)
 - Agrega otro **Ámbito** llamado `Scope_Error`.

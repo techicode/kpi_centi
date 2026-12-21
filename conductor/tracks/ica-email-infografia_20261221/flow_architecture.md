@@ -52,8 +52,8 @@ Dado que las tarjetas nativas de `Approvals` solo soportan Markdown (no HTML ric
 
 ### 2.3 Gestión de Destinatarios y Modo Seguro (`Task 2.3`)
 - **Lista de SharePoint `Config_Destinatarios_ICA` (Conector SharePoint Estándar):**
-  - Columnas sugeridas: `Title` (Nombre), `Correo` (Texto), `Tipo` (`Para` | `CC` | `Aprobador` | `Prueba`), `Organizacion` (`Techint` | `Centinela`), `Activo` (`Sí/No`).
-  - Se arma `varPara` y `varCC` concatenando con `;` mediante `Filter array` + `Select` + `join(..., ';')`, permitiendo actualizar destinatarios sin tocar jamás el flujo.
+  - Columnas sugeridas: `Title` (Nombre), `Correo` (Texto), `Rol` (Elección: `Para` | `CC` | `Aprobador` | `Prueba` — evitando `Tipo` por ser nombre reservado en SharePoint español), `Organizacion` (`Techint` | `Centinela`), `Activo` (`Sí/No`).
+  - Se arma `Dest_Para`, `Dest_CC`, `Dest_Aprobador` y `Dest_Prueba` filtrando `item()?['Rol/Value']` y concatenando con `;` mediante `Filter array` + `Select` + `join(union(...), ';')`, permitiendo actualizar destinatarios sin tocar jamás el flujo.
   - Lista inicial de referencia tomada de [referencia/correo.pdf](../../../referencia/correo.pdf) (verificada como lista sugerida configurable en SharePoint).
 - **Bandera `ModoPrueba` (`true` / `false`):**
   - Cuando `ModoPrueba = true`, el despacho final **solo** se envía a los correos marcados como `Prueba` y agrega `[PRUEBA] ` al asunto, evitando envíos accidentales a Minera Centinela durante iteraciones.

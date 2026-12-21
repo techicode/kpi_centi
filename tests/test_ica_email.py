@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import copy
+import json
 import re
 import sys
 import unittest
+import zipfile
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -13,6 +15,7 @@ SCRIPTS_DIR = ROOT_DIR / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+from build_power_automate_package import FLOW_GUID, build_package
 from build_power_automate_template import TOKEN_TO_FIELD, build_power_automate_html
 from extract_ica_metrics import _calc_ica, extract_ica_payload
 from preview_correo_ica import _build_target_gauge_html, render_email_html
@@ -155,8 +158,36 @@ class TestIcaEmailPipeline(unittest.TestCase):
         self.assertIn("data:image/jpeg;base64,", pa_html)
 
         for field in TOKEN_TO_FIELD.values():
-            self.assertIn(f"@{{\"outputs('Ejecutar_script')?['result']?['{field}']\"}}" if False else f"@{{outputs('Ejecutar_script')?['result']?['{field}']}}", pa_html)
+            self.assertIn(f"@{{outputs('Ejecutar_script')?['body/result']?['{field}']}}", pa_html)
             self.assertIn(f"{field}:", ts_src)
+
+    def test_power_automate_zip_package_valid(self) -> None:
+        zip_path = build_package(
+            package_dir=ROOT_DIR / "power_automate" / "kpi_centi_ica_email_flow",
+            zip_path=ROOT_DIR / "power_automate" / "kpi_centi_ica_email_flow.zip",
+        )
+        self.assertTrue(zip_path.exists())
+        expected_entries = {
+            "manifest.json",
+            "Microsoft.Flow/flows/manifest.json",
+            f"Microsoft.Flow/flows/{FLOW_GUID}/apisMap.json",
+            f"Microsoft.Flow/flows/{FLOW_GUID}/connectionsMap.json",
+            f"Microsoft.Flow/flows/{FLOW_GUID}/definition.json",
+        }
+        with zipfile.ZipFile(zip_path, "r") as zf:
+            names = set(zf.namelist())
+            self.assertEqual(names, expected_entries)
+            for name in names:
+                parsed = json.loads(zf.read(name).decode("utf-8"))
+                self.assertIsInstance(parsed, dict)
+
+            defn = json.loads(zf.read(f"Microsoft.Flow/flows/{FLOW_GUID}/definition.json").decode("utf-8"))
+            defn_txt = json.dumps(defn, ensure_ascii=False)
+            self.assertIn("Rol/Value", defn_txt)
+            self.assertIn("RunScriptProd", defn_txt)
+            self.assertIn("StartAndWaitForAnApproval", defn_txt)
+            self.assertIn("SendEmailV2", defn_txt)
+            self.assertEqual(re.findall(r"\{\{[A-Z0-9_]+\}\}", defn_txt), [])
 
     def test_powerbi_sharepoint_connection_untouched(self) -> None:
         for rel in (

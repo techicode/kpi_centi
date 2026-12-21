@@ -3,7 +3,7 @@
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Reporte de Reportabilidad Preventiva — ICA (@{outputs('Ejecutar_script')?['result']?['mes_abr']})</title>
+  <title>Reporte de Reportabilidad Preventiva — ICA (@{outputs('Ejecutar_script')?['body/result']?['mes_abr']})</title>
   <!--[if gte mso 9]>
   <xml>
     <o:OfficeDocumentSettings>
@@ -59,10 +59,10 @@
                               <td align="center" style="font-family: Arial, Calibri, sans-serif; font-size: 9px; color: #A8C8E4; text-transform: uppercase; letter-spacing: 0.6px; line-height: 1.2;">Per&iacute;odo</td>
                             </tr>
                             <tr>
-                              <td align="center" style="font-family: Arial, Calibri, sans-serif; font-size: 16px; font-weight: bold; color: #FFFFFF; padding-top: 2px; line-height: 1.2;">@{outputs('Ejecutar_script')?['result']?['mes_abr']}</td>
+                              <td align="center" style="font-family: Arial, Calibri, sans-serif; font-size: 16px; font-weight: bold; color: #FFFFFF; padding-top: 2px; line-height: 1.2;">@{outputs('Ejecutar_script')?['body/result']?['mes_abr']}</td>
                             </tr>
                             <tr>
-                              <td align="center" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #8CC83C; padding-top: 2px; line-height: 1.2;">@{outputs('Ejecutar_script')?['result']?['mes_titulo']}</td>
+                              <td align="center" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #8CC83C; padding-top: 2px; line-height: 1.2;">@{outputs('Ejecutar_script')?['body/result']?['mes_titulo']}</td>
                             </tr>
                           </table>
                         </td>
@@ -95,25 +95,25 @@
                   <td width="168" valign="top" style="width: 24%; padding-right: 10px; border-right: 1px solid #285980;">
                     <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
                       <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #A8C8E4; text-transform: uppercase; letter-spacing: 0.5px;">Dotaci&oacute;n Mes</td></tr>
-                      <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 15px; font-weight: bold; color: #FFFFFF; padding-top: 3px;">@{outputs('Ejecutar_script')?['result']?['dotacion_mes']} trab.</td></tr>
+                      <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 15px; font-weight: bold; color: #FFFFFF; padding-top: 3px;">@{outputs('Ejecutar_script')?['body/result']?['dotacion_mes']} trab.</td></tr>
                     </table>
                   </td>
                   <td width="176" valign="top" style="width: 25%; padding: 0 10px; border-right: 1px solid #285980;">
                     <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
                       <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #A8C8E4; text-transform: uppercase; letter-spacing: 0.5px;">Horas Hombre Mes</td></tr>
-                      <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 15px; font-weight: bold; color: #FFFFFF; padding-top: 3px;">@{outputs('Ejecutar_script')?['result']?['hh_mensual']} HH</td></tr>
+                      <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 15px; font-weight: bold; color: #FFFFFF; padding-top: 3px;">@{outputs('Ejecutar_script')?['body/result']?['hh_mensual']} HH</td></tr>
                     </table>
                   </td>
                   <td width="176" valign="top" style="width: 25%; padding: 0 10px; border-right: 1px solid #285980;">
                     <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
                       <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #A8C8E4; text-transform: uppercase; letter-spacing: 0.5px;">HH Acumuladas</td></tr>
-                      <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 15px; font-weight: bold; color: #FFFFFF; padding-top: 3px;">@{outputs('Ejecutar_script')?['result']?['hh_acumulado']} HH</td></tr>
+                      <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 15px; font-weight: bold; color: #FFFFFF; padding-top: 3px;">@{outputs('Ejecutar_script')?['body/result']?['hh_acumulado']} HH</td></tr>
                     </table>
                   </td>
                   <td width="184" valign="top" style="width: 26%; padding-left: 10px;">
                     <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
                       <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #A8C8E4; text-transform: uppercase; letter-spacing: 0.5px;">Reportes Totales</td></tr>
-                      <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 15px; font-weight: bold; color: #8CC83C; padding-top: 3px;">@{outputs('Ejecutar_script')?['result']?['rep_total_mes']} mes &middot; @{outputs('Ejecutar_script')?['result']?['rep_total_acum']} acum.</td></tr>
+                      <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 15px; font-weight: bold; color: #8CC83C; padding-top: 3px;">@{outputs('Ejecutar_script')?['body/result']?['rep_total_mes']} mes &middot; @{outputs('Ejecutar_script')?['body/result']?['rep_total_acum']} acum.</td></tr>
                     </table>
                   </td>
                 </tr>
@@ -129,8 +129,8 @@
                   <td style="padding-bottom: 8px;">
                     <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
                       <tr>
-                        <td bgcolor="@{outputs('Ejecutar_script')?['result']?['veredicto_bg']}" style="background-color: @{outputs('Ejecutar_script')?['result']?['veredicto_bg']}; color: @{outputs('Ejecutar_script')?['result']?['veredicto_color']}; font-family: Arial, Calibri, sans-serif; font-size: 11px; font-weight: bold; padding: 4px 10px; letter-spacing: 0.4px; text-transform: uppercase;">
-                          @{outputs('Ejecutar_script')?['result']?['veredicto_badge']}
+                        <td bgcolor="@{outputs('Ejecutar_script')?['body/result']?['veredicto_bg']}" style="background-color: @{outputs('Ejecutar_script')?['body/result']?['veredicto_bg']}; color: @{outputs('Ejecutar_script')?['body/result']?['veredicto_color']}; font-family: Arial, Calibri, sans-serif; font-size: 11px; font-weight: bold; padding: 4px 10px; letter-spacing: 0.4px; text-transform: uppercase;">
+                          @{outputs('Ejecutar_script')?['body/result']?['veredicto_badge']}
                         </td>
                         <td style="font-family: Arial, Calibri, sans-serif; font-size: 11px; color: #475569; padding-left: 10px;">
                           Base 1.000.000 HH &middot; Mayor es mejor
@@ -141,7 +141,7 @@
                 </tr>
                 <tr>
                   <td style="font-family: Arial, Calibri, sans-serif; font-size: 14px; line-height: 1.5; color: #0A2B43;">
-                    @{outputs('Ejecutar_script')?['result']?['veredicto_texto']}
+                    @{outputs('Ejecutar_script')?['body/result']?['veredicto_texto']}
                   </td>
                 </tr>
               </table>
@@ -166,8 +166,8 @@
                               <td align="right" valign="middle">
                                 <table role="presentation" border="0" cellpadding="0" cellspacing="0" align="right" style="border-collapse: collapse;">
                                   <tr>
-                                    <td bgcolor="@{outputs('Ejecutar_script')?['result']?['sal_pill_bg']}" style="background-color: @{outputs('Ejecutar_script')?['result']?['sal_pill_bg']}; color: @{outputs('Ejecutar_script')?['result']?['sal_pill_color']}; font-family: Arial, Calibri, sans-serif; font-size: 10px; font-weight: bold; padding: 3px 8px;">
-                                      @{outputs('Ejecutar_script')?['result']?['sal_pill_txt']}
+                                    <td bgcolor="@{outputs('Ejecutar_script')?['body/result']?['sal_pill_bg']}" style="background-color: @{outputs('Ejecutar_script')?['body/result']?['sal_pill_bg']}; color: @{outputs('Ejecutar_script')?['body/result']?['sal_pill_color']}; font-family: Arial, Calibri, sans-serif; font-size: 10px; font-weight: bold; padding: 3px 8px;">
+                                      @{outputs('Ejecutar_script')?['body/result']?['sal_pill_txt']}
                                     </td>
                                   </tr>
                                 </table>
@@ -181,24 +181,24 @@
                           <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse;">
                             <tr>
                               <td style="font-family: Arial, Calibri, sans-serif; font-size: 10px; font-weight: bold; color: #475569; text-transform: uppercase; letter-spacing: 0.4px; padding-bottom: 6px;">
-                                Acumulado al cierre (@{outputs('Ejecutar_script')?['result']?['mes_abr']})
+                                Acumulado al cierre (@{outputs('Ejecutar_script')?['body/result']?['mes_abr']})
                               </td>
                             </tr>
                           </table>
                           <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
                             <tr>
                               <td valign="bottom">
-                                <span style="font-family: Arial, Calibri, sans-serif; font-size: 36px; font-weight: bold; color: #0A2B43; line-height: 1.0;">@{outputs('Ejecutar_script')?['result']?['sal_acum']}</span>
+                                <span style="font-family: Arial, Calibri, sans-serif; font-size: 36px; font-weight: bold; color: #0A2B43; line-height: 1.0;">@{outputs('Ejecutar_script')?['body/result']?['sal_acum']}</span>
                                 <span style="font-family: Arial, Calibri, sans-serif; font-size: 11px; color: #475569; padding-left: 4px;">/ 1M HH</span>
                               </td>
-                              <td valign="bottom" align="right" style="font-family: Arial, Calibri, sans-serif; font-size: 12px; font-weight: bold; color: @{outputs('Ejecutar_script')?['result']?['sal_brecha_color']};">
-                                @{outputs('Ejecutar_script')?['result']?['sal_brecha_pct']} vs meta
+                              <td valign="bottom" align="right" style="font-family: Arial, Calibri, sans-serif; font-size: 12px; font-weight: bold; color: @{outputs('Ejecutar_script')?['body/result']?['sal_brecha_color']};">
+                                @{outputs('Ejecutar_script')?['body/result']?['sal_brecha_pct']} vs meta
                               </td>
                             </tr>
                           </table>
 
                           <!-- Medidor HTML anclado a Meta -->
-                          @{outputs('Ejecutar_script')?['result']?['sal_gauge_html']}
+                          @{outputs('Ejecutar_script')?['body/result']?['sal_gauge_html']}
 
                           <!-- Desglose 2x2 -->
                           <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse; margin-top: 12px; border-top: 1px solid #EEF2F7;">
@@ -206,13 +206,13 @@
                               <td width="50%" style="padding: 9px 6px 8px 0; border-bottom: 1px solid #EEF2F7;">
                                 <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
                                   <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #475569;">ICA Mensual</td></tr>
-                                  <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 14px; font-weight: bold; color: #0A2B43; padding-top: 2px;">@{outputs('Ejecutar_script')?['result']?['sal_mes']}</td></tr>
+                                  <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 14px; font-weight: bold; color: #0A2B43; padding-top: 2px;">@{outputs('Ejecutar_script')?['body/result']?['sal_mes']}</td></tr>
                                 </table>
                               </td>
                               <td width="50%" style="padding: 9px 0 8px 8px; border-bottom: 1px solid #EEF2F7;">
                                 <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
                                   <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #475569;">Var. vs mes ant.</td></tr>
-                                  <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 14px; font-weight: bold; color: @{outputs('Ejecutar_script')?['result']?['sal_mom_color']}; padding-top: 2px;">@{outputs('Ejecutar_script')?['result']?['sal_mom']}</td></tr>
+                                  <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 14px; font-weight: bold; color: @{outputs('Ejecutar_script')?['body/result']?['sal_mom_color']}; padding-top: 2px;">@{outputs('Ejecutar_script')?['body/result']?['sal_mom']}</td></tr>
                                 </table>
                               </td>
                             </tr>
@@ -220,13 +220,13 @@
                               <td width="50%" style="padding: 8px 6px 2px 0;">
                                 <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
                                   <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #475569;">Meta vigente</td></tr>
-                                  <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 14px; font-weight: bold; color: #0A2B43; padding-top: 2px;">@{outputs('Ejecutar_script')?['result']?['sal_meta']}</td></tr>
+                                  <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 14px; font-weight: bold; color: #0A2B43; padding-top: 2px;">@{outputs('Ejecutar_script')?['body/result']?['sal_meta']}</td></tr>
                                 </table>
                               </td>
                               <td width="50%" style="padding: 8px 0 2px 8px;">
                                 <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
                                   <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #475569;">Brecha acum.</td></tr>
-                                  <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 14px; font-weight: bold; color: @{outputs('Ejecutar_script')?['result']?['sal_brecha_color']}; padding-top: 2px;">@{outputs('Ejecutar_script')?['result']?['sal_brecha_abs']}</td></tr>
+                                  <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 14px; font-weight: bold; color: @{outputs('Ejecutar_script')?['body/result']?['sal_brecha_color']}; padding-top: 2px;">@{outputs('Ejecutar_script')?['body/result']?['sal_brecha_abs']}</td></tr>
                                 </table>
                               </td>
                             </tr>
@@ -241,14 +241,14 @@
                               <td width="42%" valign="middle" style="padding-right: 8px; border-right: 1px solid #D5DEE8;">
                                 <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
                                   <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 10px; font-weight: bold; color: #475569; text-transform: uppercase;">Reportes Salud</td></tr>
-                                  <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 24px; font-weight: bold; color: #0A2B43; line-height: 1.1; padding-top: 2px;">@{outputs('Ejecutar_script')?['result']?['sal_rep_acum']}</td></tr>
+                                  <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 24px; font-weight: bold; color: #0A2B43; line-height: 1.1; padding-top: 2px;">@{outputs('Ejecutar_script')?['body/result']?['sal_rep_acum']}</td></tr>
                                   <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #475569;">acumulados</td></tr>
                                 </table>
                               </td>
                               <td width="58%" valign="middle" style="padding-left: 12px; font-family: Arial, Calibri, sans-serif; font-size: 11px; color: #334155; line-height: 1.55;">
-                                Mes (@{outputs('Ejecutar_script')?['result']?['mes_abr']}): <strong style="color: #0A2B43;">@{outputs('Ejecutar_script')?['result']?['sal_rep_mes']} rep.</strong><br />
-                                Prom. mensual: <strong style="color: #0A2B43;">@{outputs('Ejecutar_script')?['result']?['sal_rep_prom']} rep.</strong><br />
-                                Participaci&oacute;n ICA: <strong style="color: #007BC4;">@{outputs('Ejecutar_script')?['result']?['sal_part_pct']}</strong>
+                                Mes (@{outputs('Ejecutar_script')?['body/result']?['mes_abr']}): <strong style="color: #0A2B43;">@{outputs('Ejecutar_script')?['body/result']?['sal_rep_mes']} rep.</strong><br />
+                                Prom. mensual: <strong style="color: #0A2B43;">@{outputs('Ejecutar_script')?['body/result']?['sal_rep_prom']} rep.</strong><br />
+                                Participaci&oacute;n ICA: <strong style="color: #007BC4;">@{outputs('Ejecutar_script')?['body/result']?['sal_part_pct']}</strong>
                               </td>
                             </tr>
                           </table>
@@ -273,8 +273,8 @@
                               <td align="right" valign="middle">
                                 <table role="presentation" border="0" cellpadding="0" cellspacing="0" align="right" style="border-collapse: collapse;">
                                   <tr>
-                                    <td bgcolor="@{outputs('Ejecutar_script')?['result']?['seg_pill_bg']}" style="background-color: @{outputs('Ejecutar_script')?['result']?['seg_pill_bg']}; color: @{outputs('Ejecutar_script')?['result']?['seg_pill_color']}; font-family: Arial, Calibri, sans-serif; font-size: 10px; font-weight: bold; padding: 3px 8px;">
-                                      @{outputs('Ejecutar_script')?['result']?['seg_pill_txt']}
+                                    <td bgcolor="@{outputs('Ejecutar_script')?['body/result']?['seg_pill_bg']}" style="background-color: @{outputs('Ejecutar_script')?['body/result']?['seg_pill_bg']}; color: @{outputs('Ejecutar_script')?['body/result']?['seg_pill_color']}; font-family: Arial, Calibri, sans-serif; font-size: 10px; font-weight: bold; padding: 3px 8px;">
+                                      @{outputs('Ejecutar_script')?['body/result']?['seg_pill_txt']}
                                     </td>
                                   </tr>
                                 </table>
@@ -288,24 +288,24 @@
                           <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse;">
                             <tr>
                               <td style="font-family: Arial, Calibri, sans-serif; font-size: 10px; font-weight: bold; color: #475569; text-transform: uppercase; letter-spacing: 0.4px; padding-bottom: 6px;">
-                                Acumulado al cierre (@{outputs('Ejecutar_script')?['result']?['mes_abr']})
+                                Acumulado al cierre (@{outputs('Ejecutar_script')?['body/result']?['mes_abr']})
                               </td>
                             </tr>
                           </table>
                           <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
                             <tr>
                               <td valign="bottom">
-                                <span style="font-family: Arial, Calibri, sans-serif; font-size: 36px; font-weight: bold; color: #0A2B43; line-height: 1.0;">@{outputs('Ejecutar_script')?['result']?['seg_acum']}</span>
+                                <span style="font-family: Arial, Calibri, sans-serif; font-size: 36px; font-weight: bold; color: #0A2B43; line-height: 1.0;">@{outputs('Ejecutar_script')?['body/result']?['seg_acum']}</span>
                                 <span style="font-family: Arial, Calibri, sans-serif; font-size: 11px; color: #475569; padding-left: 4px;">/ 1M HH</span>
                               </td>
-                              <td valign="bottom" align="right" style="font-family: Arial, Calibri, sans-serif; font-size: 12px; font-weight: bold; color: @{outputs('Ejecutar_script')?['result']?['seg_brecha_color']};">
-                                @{outputs('Ejecutar_script')?['result']?['seg_brecha_pct']} vs meta
+                              <td valign="bottom" align="right" style="font-family: Arial, Calibri, sans-serif; font-size: 12px; font-weight: bold; color: @{outputs('Ejecutar_script')?['body/result']?['seg_brecha_color']};">
+                                @{outputs('Ejecutar_script')?['body/result']?['seg_brecha_pct']} vs meta
                               </td>
                             </tr>
                           </table>
 
                           <!-- Medidor HTML anclado a Meta -->
-                          @{outputs('Ejecutar_script')?['result']?['seg_gauge_html']}
+                          @{outputs('Ejecutar_script')?['body/result']?['seg_gauge_html']}
 
                           <!-- Desglose 2x2 -->
                           <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse; margin-top: 12px; border-top: 1px solid #EEF2F7;">
@@ -313,13 +313,13 @@
                               <td width="50%" style="padding: 9px 6px 8px 0; border-bottom: 1px solid #EEF2F7;">
                                 <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
                                   <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #475569;">ICA Mensual</td></tr>
-                                  <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 14px; font-weight: bold; color: #0A2B43; padding-top: 2px;">@{outputs('Ejecutar_script')?['result']?['seg_mes']}</td></tr>
+                                  <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 14px; font-weight: bold; color: #0A2B43; padding-top: 2px;">@{outputs('Ejecutar_script')?['body/result']?['seg_mes']}</td></tr>
                                 </table>
                               </td>
                               <td width="50%" style="padding: 9px 0 8px 8px; border-bottom: 1px solid #EEF2F7;">
                                 <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
                                   <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #475569;">Var. vs mes ant.</td></tr>
-                                  <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 14px; font-weight: bold; color: @{outputs('Ejecutar_script')?['result']?['seg_mom_color']}; padding-top: 2px;">@{outputs('Ejecutar_script')?['result']?['seg_mom']}</td></tr>
+                                  <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 14px; font-weight: bold; color: @{outputs('Ejecutar_script')?['body/result']?['seg_mom_color']}; padding-top: 2px;">@{outputs('Ejecutar_script')?['body/result']?['seg_mom']}</td></tr>
                                 </table>
                               </td>
                             </tr>
@@ -327,13 +327,13 @@
                               <td width="50%" style="padding: 8px 6px 2px 0;">
                                 <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
                                   <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #475569;">Meta vigente</td></tr>
-                                  <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 14px; font-weight: bold; color: #0A2B43; padding-top: 2px;">@{outputs('Ejecutar_script')?['result']?['seg_meta']}</td></tr>
+                                  <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 14px; font-weight: bold; color: #0A2B43; padding-top: 2px;">@{outputs('Ejecutar_script')?['body/result']?['seg_meta']}</td></tr>
                                 </table>
                               </td>
                               <td width="50%" style="padding: 8px 0 2px 8px;">
                                 <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
                                   <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #475569;">Brecha acum.</td></tr>
-                                  <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 14px; font-weight: bold; color: @{outputs('Ejecutar_script')?['result']?['seg_brecha_color']}; padding-top: 2px;">@{outputs('Ejecutar_script')?['result']?['seg_brecha_abs']}</td></tr>
+                                  <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 14px; font-weight: bold; color: @{outputs('Ejecutar_script')?['body/result']?['seg_brecha_color']}; padding-top: 2px;">@{outputs('Ejecutar_script')?['body/result']?['seg_brecha_abs']}</td></tr>
                                 </table>
                               </td>
                             </tr>
@@ -348,14 +348,14 @@
                               <td width="42%" valign="middle" style="padding-right: 8px; border-right: 1px solid #D5DEE8;">
                                 <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
                                   <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 10px; font-weight: bold; color: #475569; text-transform: uppercase;">Reportes Seg.</td></tr>
-                                  <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 24px; font-weight: bold; color: #0A2B43; line-height: 1.1; padding-top: 2px;">@{outputs('Ejecutar_script')?['result']?['seg_rep_acum']}</td></tr>
+                                  <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 24px; font-weight: bold; color: #0A2B43; line-height: 1.1; padding-top: 2px;">@{outputs('Ejecutar_script')?['body/result']?['seg_rep_acum']}</td></tr>
                                   <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #475569;">acumulados</td></tr>
                                 </table>
                               </td>
                               <td width="58%" valign="middle" style="padding-left: 12px; font-family: Arial, Calibri, sans-serif; font-size: 11px; color: #334155; line-height: 1.55;">
-                                Mes (@{outputs('Ejecutar_script')?['result']?['mes_abr']}): <strong style="color: #0A2B43;">@{outputs('Ejecutar_script')?['result']?['seg_rep_mes']} rep.</strong><br />
-                                Por 100 trab.: <strong style="color: #0A2B43;">@{outputs('Ejecutar_script')?['result']?['seg_rep_x100']}</strong><br />
-                                Participaci&oacute;n ICA: <strong style="color: #1C2C5C;">@{outputs('Ejecutar_script')?['result']?['seg_part_pct']}</strong>
+                                Mes (@{outputs('Ejecutar_script')?['body/result']?['mes_abr']}): <strong style="color: #0A2B43;">@{outputs('Ejecutar_script')?['body/result']?['seg_rep_mes']} rep.</strong><br />
+                                Por 100 trab.: <strong style="color: #0A2B43;">@{outputs('Ejecutar_script')?['body/result']?['seg_rep_x100']}</strong><br />
+                                Participaci&oacute;n ICA: <strong style="color: #1C2C5C;">@{outputs('Ejecutar_script')?['body/result']?['seg_part_pct']}</strong>
                               </td>
                             </tr>
                           </table>
@@ -377,17 +377,17 @@
                     <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
                       <tr>
                         <td style="font-family: Arial, Calibri, sans-serif; font-size: 11px; font-weight: bold; color: #0A2B43; padding-bottom: 6px;">
-                          Composici&oacute;n de Reportes de Alto Potencial (@{outputs('Ejecutar_script')?['result']?['rep_total_acum']} acumulados)
+                          Composici&oacute;n de Reportes de Alto Potencial (@{outputs('Ejecutar_script')?['body/result']?['rep_total_acum']} acumulados)
                         </td>
                         <td align="right" style="font-family: Arial, Calibri, sans-serif; font-size: 11px; color: #334155; padding-bottom: 6px;">
-                          <strong style="color: #007BC4;">Salud @{outputs('Ejecutar_script')?['result']?['sal_part_pct']}</strong> (@{outputs('Ejecutar_script')?['result']?['sal_rep_acum']}) &nbsp;&middot;&nbsp; <strong style="color: #1C2C5C;">Seguridad @{outputs('Ejecutar_script')?['result']?['seg_part_pct']}</strong> (@{outputs('Ejecutar_script')?['result']?['seg_rep_acum']})
+                          <strong style="color: #007BC4;">Salud @{outputs('Ejecutar_script')?['body/result']?['sal_part_pct']}</strong> (@{outputs('Ejecutar_script')?['body/result']?['sal_rep_acum']}) &nbsp;&middot;&nbsp; <strong style="color: #1C2C5C;">Seguridad @{outputs('Ejecutar_script')?['body/result']?['seg_part_pct']}</strong> (@{outputs('Ejecutar_script')?['body/result']?['seg_rep_acum']})
                         </td>
                       </tr>
                     </table>
                     <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
                       <tr>
-                        <td width="@{outputs('Ejecutar_script')?['result']?['sal_part_int']}%" height="10" bgcolor="#007BC4" style="width: @{outputs('Ejecutar_script')?['result']?['sal_part_int']}%; height: 10px; background-color: #007BC4; font-size: 1px; line-height: 10px; mso-line-height-rule: exactly;">&nbsp;</td>
-                        <td width="@{outputs('Ejecutar_script')?['result']?['seg_part_int']}%" height="10" bgcolor="#1C2C5C" style="width: @{outputs('Ejecutar_script')?['result']?['seg_part_int']}%; height: 10px; background-color: #1C2C5C; font-size: 1px; line-height: 10px; mso-line-height-rule: exactly;">&nbsp;</td>
+                        <td width="@{outputs('Ejecutar_script')?['body/result']?['sal_part_int']}%" height="10" bgcolor="#007BC4" style="width: @{outputs('Ejecutar_script')?['body/result']?['sal_part_int']}%; height: 10px; background-color: #007BC4; font-size: 1px; line-height: 10px; mso-line-height-rule: exactly;">&nbsp;</td>
+                        <td width="@{outputs('Ejecutar_script')?['body/result']?['seg_part_int']}%" height="10" bgcolor="#1C2C5C" style="width: @{outputs('Ejecutar_script')?['body/result']?['seg_part_int']}%; height: 10px; background-color: #1C2C5C; font-size: 1px; line-height: 10px; mso-line-height-rule: exactly;">&nbsp;</td>
                       </tr>
                     </table>
                   </td>
@@ -411,7 +411,7 @@
                           <table role="presentation" border="0" cellpadding="0" cellspacing="0" align="right" style="border-collapse: collapse;">
                             <tr>
                               <td bgcolor="#FEF3C7" style="background-color: #FEF3C7; color: #92400E; font-family: Arial, Calibri, sans-serif; font-size: 10px; font-weight: bold; padding: 3px 8px;">
-                                @{outputs('Ejecutar_script')?['result']?['hito_meta_leyenda']}
+                                @{outputs('Ejecutar_script')?['body/result']?['hito_meta_leyenda']}
                               </td>
                             </tr>
                           </table>
@@ -428,7 +428,7 @@
                         <td width="43%" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; font-weight: bold; color: #007BC4; text-transform: uppercase; padding-bottom: 8px; padding-left: 8px; border-bottom: 1px solid #E2E8F0;">ICA Salud (Acum. / Mes / Meta)</td>
                         <td width="44%" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; font-weight: bold; color: #1C2C5C; text-transform: uppercase; padding-bottom: 8px; padding-left: 12px; border-bottom: 1px solid #E2E8F0;">ICA Seguridad (Acum. / Mes / Meta)</td>
                       </tr>
-                      @{outputs('Ejecutar_script')?['result']?['filas_6m_html']}
+                      @{outputs('Ejecutar_script')?['body/result']?['filas_6m_html']}
                     </table>
                   </td>
                 </tr>
@@ -452,14 +452,14 @@
                         <td width="342" valign="top" style="width: 48%; border-top: 2px solid #007BC4; padding-top: 10px;">
                           <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
                             <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 11px; font-weight: bold; color: #007BC4; text-transform: uppercase; padding-bottom: 5px;">ICA Salud</td></tr>
-                            <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 12px; line-height: 1.55; color: #334155;">@{outputs('Ejecutar_script')?['result']?['analisis_salud']}</td></tr>
+                            <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 12px; line-height: 1.55; color: #334155;">@{outputs('Ejecutar_script')?['body/result']?['analisis_salud']}</td></tr>
                           </table>
                         </td>
                         <td width="20" style="width: 4%; font-size: 1px; line-height: 1px;">&nbsp;</td>
                         <td width="342" valign="top" style="width: 48%; border-top: 2px solid #1C2C5C; padding-top: 10px;">
                           <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
                             <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 11px; font-weight: bold; color: #1C2C5C; text-transform: uppercase; padding-bottom: 5px;">ICA Seguridad</td></tr>
-                            <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 12px; line-height: 1.55; color: #334155;">@{outputs('Ejecutar_script')?['result']?['analisis_seguridad']}</td></tr>
+                            <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 12px; line-height: 1.55; color: #334155;">@{outputs('Ejecutar_script')?['body/result']?['analisis_seguridad']}</td></tr>
                           </table>
                         </td>
                       </tr>
