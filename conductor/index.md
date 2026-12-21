@@ -20,8 +20,8 @@ Centro de navegación del contexto del proyecto.
 
 ## Tracks activos
 
-<!-- Auto-poblado por /conductor-new-track -->
+- [~] [`ica-email-infografia_20261221`](./tracks/ica-email-infografia_20261221/index.md) — Automatización de Correo Infográfico Mensual ICA (Power Automate)
 
 ## Próximo paso
 
-Ejecuta `/conductor-new-track` para especificar y planificar el primer track (por ejemplo, la automatización en Power Automate + correo HTML estilo infografía para el reporte mensual de ICA).
+Ejecuta `/conductor-implement ica-email-infografia_20261221` para comenzar la implementación guiada por fases.
