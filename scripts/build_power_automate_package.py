@@ -431,7 +431,7 @@ def _build_definition(html_body_pa: str) -> dict[str, Any]:
                                 "type": "Wait",
                                 "inputs": {
                                     "interval": {
-                                        "count": 45,
+                                        "count": 60,
                                         "unit": "Second",
                                     }
                                 },
@@ -449,11 +449,6 @@ def _build_definition(html_body_pa: str) -> dict[str, Any]:
                                         "operationId": "DeleteFile",
                                     },
                                     "authentication": "@parameters('$authentication')",
-                                    "retryPolicy": {
-                                        "type": "exponential",
-                                        "count": 4,
-                                        "interval": "PT30S",
-                                    },
                                 },
                             },
                             "Validar_Datos_ICA": {
