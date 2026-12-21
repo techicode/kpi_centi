@@ -7,7 +7,9 @@ Construye la estructura estándar:
 - Microsoft.Flow/flows/<flow_guid>/connectionsMap.json
 - Microsoft.Flow/flows/<flow_guid>/definition.json
 
-y empaqueta todo en `power_automate/kpi_centi_ica_email_flow.zip`.
+Incluye lectura de solo lectura desde SharePoint -> copia temporal en OneDrive for Business
+-> ejecucion de Office Script V2 (/Documents/Scripts de Office/Extraer_ICA_Correo.osts)
+-> limpieza automatica del temporal en OneDrive.
 """
 
 from __future__ import annotations
@@ -25,7 +27,6 @@ PACKAGE_ZIP = Path("power_automate/kpi_centi_ica_email_flow.zip")
 FLOW_GUID = "7c4e91a2-3b8d-4f10-9e62-8a1d5c3e7b20"
 PACKAGE_TELEMETRY_ID = "a92b41d0-6f3e-4c88-8b15-1d9e2c7a4f01"
 
-# GUIDs determinísticos para recursos del manifiesto (mismo formato que los flujos probados)
 API_SHAREPOINT_GUID = "3009ee6a-aa10-4165-8f10-ff115acc8344"
 CONN_SHAREPOINT_GUID = "04d31469-baf2-47c0-87e7-453f47ee7f93"
 
@@ -35,12 +36,20 @@ CONN_APPROVALS_GUID = "8ee2d398-0bf1-48af-af3c-654a0c74c29a"
 API_OFFICE365_GUID = "51ee8fc7-6f8e-4e1a-9d2c-3d8c77a76c26"
 CONN_OFFICE365_GUID = "381f4cc5-69ae-4337-888c-acd754e1dd0e"
 
+API_ONEDRIVE_GUID = "873f7579-b9cd-4004-a26c-b343a79dc085"
+CONN_ONEDRIVE_GUID = "20943b80-a7e6-461e-9d8d-2d0fb868fff2"
+
 API_EXCEL_GUID = "c4b18a20-7d3e-4c91-a210-6f4b8e9c1d30"
 CONN_EXCEL_GUID = "d8f29b31-8e4f-4d02-b321-7a5c9f0d2e41"
 
 SHAREPOINT_SITE = "https://techintingenieria.sharepoint.com/sites/P__CL_CENTINELA-MASS"
+SHAREPOINT_EXCEL_PATH = (
+    "/Documentos compartidos/MASS/1. Gestión Centinela/Gestión 2026/"
+    "06. Reportabilidad/1. Reporte Mensual/260601 - KPI Sustentabilidad Centinela 1.xlsx"
+)
 SHAREPOINT_LIST = "Config_Destinatarios_ICA"
-CREATED_ISO = "2026-12-21T14:15:00.0000000Z"
+OFFICE_SCRIPT_PATH = "/Documents/Scripts de Office/Extraer_ICA_Correo.osts"
+CREATED_ISO = "2026-12-21T14:30:00.0000000Z"
 
 
 def _build_root_manifest() -> dict[str, Any]:
@@ -50,8 +59,8 @@ def _build_root_manifest() -> dict[str, Any]:
             "displayName": "KPI Centinela - Envio Semiautomatico ICA",
             "description": (
                 "Flujo semiautomatico mensual de Reportabilidad Preventiva (ICA Salud y Seguridad): "
-                "lee KPIs via Office Script, envia vista previa HTML estilo infografia al aprobador, "
-                "solicita visto bueno y despacha masivamente usando Config_Destinatarios_ICA."
+                "copia Excel de solo lectura desde SharePoint a OneDrive temporal, ejecuta Office Script, "
+                "envia vista previa HTML estilo infografia al aprobador y despacha masivamente tras visto bueno."
             ),
             "createdTime": CREATED_ISO,
             "packageTelemetryId": PACKAGE_TELEMETRY_ID,
@@ -73,6 +82,8 @@ def _build_root_manifest() -> dict[str, Any]:
                     CONN_APPROVALS_GUID,
                     API_OFFICE365_GUID,
                     CONN_OFFICE365_GUID,
+                    API_ONEDRIVE_GUID,
+                    CONN_ONEDRIVE_GUID,
                     API_EXCEL_GUID,
                     CONN_EXCEL_GUID,
                 ],
@@ -151,6 +162,31 @@ def _build_root_manifest() -> dict[str, Any]:
                 "configurableBy": "User",
                 "hierarchy": "Child",
                 "dependsOn": [API_OFFICE365_GUID],
+            },
+            API_ONEDRIVE_GUID: {
+                "id": "/providers/Microsoft.PowerApps/apis/shared_onedriveforbusiness",
+                "name": "shared_onedriveforbusiness",
+                "type": "Microsoft.PowerApps/apis",
+                "suggestedCreationType": "Existing",
+                "details": {
+                    "displayName": "OneDrive para la Empresa",
+                    "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1827/1.0.1827.4902/onedriveforbusiness/icon.png",
+                },
+                "configurableBy": "System",
+                "hierarchy": "Child",
+                "dependsOn": [],
+            },
+            CONN_ONEDRIVE_GUID: {
+                "type": "Microsoft.PowerApps/apis/connections",
+                "suggestedCreationType": "Existing",
+                "creationType": "Existing",
+                "details": {
+                    "displayName": "luis.saez@techint.com",
+                    "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1827/1.0.1827.4902/onedriveforbusiness/icon.png",
+                },
+                "configurableBy": "User",
+                "hierarchy": "Child",
+                "dependsOn": [API_ONEDRIVE_GUID],
             },
             API_EXCEL_GUID: {
                 "id": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
@@ -331,26 +367,81 @@ def _build_definition(html_body_pa: str) -> dict[str, Any]:
                                 "type": "Scope",
                                 "actions": resolver_actions,
                             },
-                            "Ejecutar_script": {
+                            "Obtener_archivo_KPI_SharePoint": {
                                 "runAfter": {"Resolver_Destinatarios": ["Succeeded"]},
                                 "type": "OpenApiConnection",
                                 "inputs": {
                                     "parameters": {
-                                        "source": SHAREPOINT_SITE,
-                                        "drive": "SELECCIONAR_BIBLIOTECA_DOCUMENTOS_COMPARTIDOS",
-                                        "file": "SELECCIONAR_260601_KPI_SUSTENTABILIDAD_CENTINELA_1_XLSX",
-                                        "scriptId": "SELECCIONAR_SCRIPT_Extraer_ICA_Correo",
+                                        "dataset": SHAREPOINT_SITE,
+                                        "path": SHAREPOINT_EXCEL_PATH,
+                                    },
+                                    "host": {
+                                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                                        "connectionName": "shared_sharepointonline",
+                                        "operationId": "GetFileContentByPath",
+                                    },
+                                    "authentication": "@parameters('$authentication')",
+                                },
+                            },
+                            "Crear_copia_temp_OneDrive": {
+                                "runAfter": {"Obtener_archivo_KPI_SharePoint": ["Succeeded"]},
+                                "type": "OpenApiConnection",
+                                "inputs": {
+                                    "parameters": {
+                                        "folderPath": "/Temp_KPI_ICA",
+                                        "name": "KPI_ICA_@{utcNow('yyyyMMddHHmmss')}.xlsx",
+                                        "body": "@body('Obtener_archivo_KPI_SharePoint')",
+                                    },
+                                    "host": {
+                                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_onedriveforbusiness",
+                                        "connectionName": "shared_onedriveforbusiness",
+                                        "operationId": "CreateFile",
+                                    },
+                                    "authentication": "@parameters('$authentication')",
+                                },
+                                "runtimeConfiguration": {
+                                    "contentTransfer": {"transferMode": "Chunked"}
+                                },
+                            },
+                            "Ejecutar_script": {
+                                "runAfter": {"Crear_copia_temp_OneDrive": ["Succeeded"]},
+                                "type": "OpenApiConnection",
+                                "inputs": {
+                                    "parameters": {
+                                        "source": "me",
+                                        "drive": "me",
+                                        "file": "@outputs('Crear_copia_temp_OneDrive')?['body/Id']",
+                                        "scriptSource": "me",
+                                        "scriptDrive": "me",
+                                        "scriptId": OFFICE_SCRIPT_PATH,
                                     },
                                     "host": {
                                         "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
                                         "connectionName": "shared_excelonlinebusiness",
-                                        "operationId": "RunScriptProd",
+                                        "operationId": "RunScriptProdV2",
+                                    },
+                                    "authentication": "@parameters('$authentication')",
+                                },
+                            },
+                            "Eliminar_copia_temp_OneDrive": {
+                                "runAfter": {
+                                    "Ejecutar_script": ["Succeeded", "Failed", "TimedOut"]
+                                },
+                                "type": "OpenApiConnection",
+                                "inputs": {
+                                    "parameters": {
+                                        "id": "@outputs('Crear_copia_temp_OneDrive')?['body/Id']"
+                                    },
+                                    "host": {
+                                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_onedriveforbusiness",
+                                        "connectionName": "shared_onedriveforbusiness",
+                                        "operationId": "DeleteFile",
                                     },
                                     "authentication": "@parameters('$authentication')",
                                 },
                             },
                             "Validar_Datos_ICA": {
-                                "runAfter": {"Ejecutar_script": ["Succeeded"]},
+                                "runAfter": {"Eliminar_copia_temp_OneDrive": ["Succeeded"]},
                                 "type": "If",
                                 "expression": {
                                     "and": [
@@ -371,13 +462,7 @@ def _build_definition(html_body_pa: str) -> dict[str, Any]:
                                     "Compose_HTML_Preview": {
                                         "runAfter": {"Compose_Reflexion_Inicial": ["Succeeded"]},
                                         "type": "Compose",
-                                        "inputs": html_preview.replace(
-                                            "@outputs('Ejecutar_script')?['result']",
-                                            "@outputs('Ejecutar_script')?['body/result']",
-                                        ).replace(
-                                            "outputs('Ejecutar_script')?['result']",
-                                            "outputs('Ejecutar_script')?['body/result']",
-                                        ),
+                                        "inputs": html_preview,
                                     },
                                     "Enviar_Vista_Previa": {
                                         "runAfter": {"Compose_HTML_Preview": ["Succeeded"]},
@@ -450,10 +535,7 @@ def _build_definition(html_body_pa: str) -> dict[str, Any]:
                                             "Compose_HTML_Final": {
                                                 "runAfter": {"Compose_Reflexion": ["Succeeded"]},
                                                 "type": "Compose",
-                                                "inputs": html_final.replace(
-                                                    "outputs('Ejecutar_script')?['result']",
-                                                    "outputs('Ejecutar_script')?['body/result']",
-                                                ),
+                                                "inputs": html_final,
                                             },
                                             "Condicion_ModoPrueba": {
                                                 "runAfter": {"Compose_HTML_Final": ["Succeeded"]},
@@ -606,6 +688,14 @@ def _build_definition(html_body_pa: str) -> dict[str, Any]:
                     "apiName": "office365",
                     "isProcessSimpleApiReferenceConversionAlreadyDone": False,
                 },
+                "shared_onedriveforbusiness": {
+                    "connectionName": "shared-onedriveforbu-5d802cbf-1e1d-4a7a-9124-1b5314b3ce65",
+                    "source": "Embedded",
+                    "id": "/providers/Microsoft.PowerApps/apis/shared_onedriveforbusiness",
+                    "tier": "NotSpecified",
+                    "apiName": "onedriveforbusiness",
+                    "isProcessSimpleApiReferenceConversionAlreadyDone": False,
+                },
                 "shared_excelonlinebusiness": {
                     "connectionName": "shared-excelonlinebu-9b1c4a2e-7f01-4d32-8a5c-112233445566",
                     "source": "Embedded",
@@ -642,12 +732,14 @@ def build_package(
             "shared_sharepointonline": API_SHAREPOINT_GUID,
             "shared_approvals": API_APPROVALS_GUID,
             "shared_office365": API_OFFICE365_GUID,
+            "shared_onedriveforbusiness": API_ONEDRIVE_GUID,
             "shared_excelonlinebusiness": API_EXCEL_GUID,
         },
         flow_dir / "connectionsMap.json": {
             "shared_sharepointonline": CONN_SHAREPOINT_GUID,
             "shared_approvals": CONN_APPROVALS_GUID,
             "shared_office365": CONN_OFFICE365_GUID,
+            "shared_onedriveforbusiness": CONN_ONEDRIVE_GUID,
             "shared_excelonlinebusiness": CONN_EXCEL_GUID,
         },
         flow_dir / "definition.json": _build_definition(html_body_pa),

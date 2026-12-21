@@ -47,15 +47,19 @@ En tu sitio SharePoint (ajusta la URL si usas `P__CL_CENTINELA` o `P__CL_CENTINE
 
 1. Entra a **Power Automate** → **Mis flujos** → **Importar** → **Importar paquete (heredado)**.
 2. Sube [kpi_centi_ica_email_flow.zip](../power_automate/kpi_centi_ica_email_flow.zip).
-3. En **Recursos relacionados**, asigna tus 4 conexiones existentes:
+3. En **Recursos relacionados**, asigna tus 5 conexiones existentes:
    - `SharePoint` → tu cuenta (`luis.saez@techint.com`)
    - `Aprobaciones estándar` → conexión estándar de aprobaciones
    - `Office 365 Outlook` → tu cuenta (`luis.saez@techint.com`)
+   - `OneDrive para la Empresa` → tu cuenta (`luis.saez@techint.com`)
    - `Excel Online (Business)` → tu cuenta (`luis.saez@techint.com`)
 4. Haz clic en **Importar** y abre el flujo importado (`KPI_Centinela_Reporte_ICA_v1`).
-5. **Únicos 2 ajustes obligatorios tras importar:**
-   - En `Obtener_Destinatarios`: confirma el **Sitio de SharePoint** donde creaste `Config_Destinatarios_ICA` (si la creaste en `P__CL_CENTINELA` en lugar de `P__CL_CENTINELA-MASS`, cámbialo en el desplegable).
-   - En `Ejecutar_script`: selecciona tu **Ubicación** (`Centinela - MASS` / `P__CL_CENTINELA-MASS`), **Biblioteca de documentos**, el archivo `260601 - KPI Sustentabilidad Centinela 1.xlsx` y el script **`Extraer_ICA_Correo`**.
+5. **Ajustes tras importar (al no tener permiso de escritura en el Excel de SharePoint):**
+   - El flujo lee el Excel en modo solo lectura (`Obtener_archivo_KPI_SharePoint`), crea una copia temporal en tu OneDrive (`/Temp_KPI_ICA`), ejecuta el script desde `/Documents/Scripts de Office/Extraer_ICA_Correo.osts` y borra la copia temporal.
+   - En `Obtener_Destinatarios`: confirma el **Sitio de SharePoint** donde creaste `Config_Destinatarios_ICA`.
+   - En `Ejecutar_script`: si aparece aviso en la tarjeta por ID de biblioteca OneDrive, selecciona en los desplegables:
+     - **Ubicación de libro:** `OneDrive for Business` · **Biblioteca:** `Documentos` · **Libro:** contenido dinámico `Id` de `Crear_copia_temp_OneDrive`
+     - **Ubicación del script:** `OneDrive for Business` · **Biblioteca:** `Documentos` · **Script:** `/Documents/Scripts de Office/Extraer_ICA_Correo.osts`
 
 *(Si prefieres armarlo o revisarlo acción por acción manualmente, abajo queda el detalle completo de los pasos incluidos en el `.zip`.)*
 
