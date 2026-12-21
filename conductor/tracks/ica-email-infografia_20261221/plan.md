@@ -36,7 +36,7 @@ Diseñar el flujo completo con conectores estándar (SharePoint / Excel Online B
 
 ### Verification
 
-- [~] Revisar con el usuario el diagrama de flujo (Mermaid) y confirmar el comportamiento de aprobación y destinatarios.
+- [x] Revisar con el usuario el diagrama de flujo (Mermaid) y confirmar el comportamiento de aprobación y destinatarios.
 
 ## Phase 3: Diseño e Iteración de la Infografía HTML Compatible con Outlook
 
@@ -44,14 +44,14 @@ Construir y pulir iterativamente la plantilla HTML estilo infografía alineada a
 
 ### Tasks
 
-- [ ] Task 3.1: Diseñar la maqueta HTML5 + CSS inline basada en `<table>` (banner Techint/Centinela, tarjetas KPI duales ICA Salud / ICA Seguridad con badges y barras HTML de meta, bloque de tendencia/comparativo mensual, análisis dinámico, fórmula normativa y bloque de Reflexión/Compromisos).
-- [ ] Task 3.2: Crear generador de vista previa local en Python (`data/KPI.xlsx` -> HTML renderizado) para iterar visualmente sobre datos reales.
-- [ ] Task 3.3: Realizar rondas de iteración y refinamiento visual con el usuario (`impeccable` + `ui-visual-validator`) ajustando jerarquía, espaciado, colores de alerta/cumplimiento y legibilidad hasta aprobación visual final.
+- [x] Task 3.1: Diseñar la maqueta HTML5 + CSS inline basada en `<table>` (banner Techint/Centinela, tarjetas KPI duales ICA Salud / ICA Seguridad con badges y barras HTML de meta, bloque de tendencia/comparativo mensual, análisis dinámico, fórmula normativa y bloque de Reflexión/Compromisos).
+- [x] Task 3.2: Crear generador de vista previa local en Python (`data/KPI.xlsx` -> HTML renderizado) para iterar visualmente sobre datos reales.
+- [x] Task 3.3: Realizar rondas de iteración y refinamiento visual con el usuario (`impeccable` + `ui-visual-validator`) ajustando jerarquía, espaciado, colores de alerta/cumplimiento y legibilidad hasta aprobación visual final.
 
 ### Verification
 
-- [ ] Verificar auditoría técnica de compatibilidad Outlook (sin `grid`, `flex`, `position`, `<svg>` ni clases CSS dependientes de `<style>`).
-- [ ] Validación visual en navegador (y prueba real en Outlook por parte del usuario si lo desea) hasta dar el OK al diseño.
+- [x] Verificar auditoría técnica de compatibilidad Outlook (sin `grid`, `flex`, `position`, `<svg>` ni clases CSS dependientes de `<style>`).
+- [x] Validación visual en navegador (y prueba real en Outlook por parte del usuario si lo desea) hasta dar el OK al diseño.
 
 ## Phase 4: Plantilla Final Power Automate, Pruebas de Escenarios y Documentación
 
