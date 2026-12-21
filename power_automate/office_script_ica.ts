@@ -142,12 +142,12 @@ function buildGaugeHtml(value: number, meta: number, accentColor: string): strin
     const rightFill = Math.round(surplusRatio * 100);
     const rightRest = 100 - rightFill;
     leftHtml = `<td width="100%" height="8" bgcolor="${fillColor}" style="width: 100%; height: 8px; background-color: ${fillColor}; font-size: 1px; line-height: 8px; mso-line-height-rule: exactly;">&nbsp;</td>`;
-    rightHtml = `<td width="${rightFill}%" height="8" bgcolor="${accentColor}" style="width: ${rightFill}%; height: 8px; background-color: ${accentColor}; font-size: 1px; line-height: 8px; mso-line-height-rule: exactly;">&nbsp;</td><td width="${rightRest}%" height="8" bgcolor="#E9EEF5" style="width: ${rightRest}%; height: 8px; background-color: #E9EEF5; font-size: 1px; line-height: 8px; mso-line-height-rule: exactly;">&nbsp;</td>`;
+    rightHtml = `<td width="${rightFill}%" height="8" bgcolor="${accentColor}" style="width: ${rightFill}%; height: 8px; background-color: ${accentColor}; font-size: 1px; line-height: 8px; mso-line-height-rule: exactly;">&nbsp;</td><td class="ica-bg-track" width="${rightRest}%" height="8" bgcolor="#E9EEF5" style="width: ${rightRest}%; height: 8px; background-color: #E9EEF5; font-size: 1px; line-height: 8px; mso-line-height-rule: exactly;">&nbsp;</td>`;
   } else {
     const leftFill = Math.max(4, Math.min(98, Math.round(ratio * 100)));
     const leftRest = 100 - leftFill;
-    leftHtml = `<td width="${leftFill}%" height="8" bgcolor="${fillColor}" style="width: ${leftFill}%; height: 8px; background-color: ${fillColor}; font-size: 1px; line-height: 8px; mso-line-height-rule: exactly;">&nbsp;</td><td width="${leftRest}%" height="8" bgcolor="#E9EEF5" style="width: ${leftRest}%; height: 8px; background-color: #E9EEF5; font-size: 1px; line-height: 8px; mso-line-height-rule: exactly;">&nbsp;</td>`;
-    rightHtml = `<td width="100%" height="8" bgcolor="#E9EEF5" style="width: 100%; height: 8px; background-color: #E9EEF5; font-size: 1px; line-height: 8px; mso-line-height-rule: exactly;">&nbsp;</td>`;
+    leftHtml = `<td width="${leftFill}%" height="8" bgcolor="${fillColor}" style="width: ${leftFill}%; height: 8px; background-color: ${fillColor}; font-size: 1px; line-height: 8px; mso-line-height-rule: exactly;">&nbsp;</td><td class="ica-bg-track" width="${leftRest}%" height="8" bgcolor="#E9EEF5" style="width: ${leftRest}%; height: 8px; background-color: #E9EEF5; font-size: 1px; line-height: 8px; mso-line-height-rule: exactly;">&nbsp;</td>`;
+    rightHtml = `<td class="ica-bg-track" width="100%" height="8" bgcolor="#E9EEF5" style="width: 100%; height: 8px; background-color: #E9EEF5; font-size: 1px; line-height: 8px; mso-line-height-rule: exactly;">&nbsp;</td>`;
   }
 
   return `<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse; margin-top: 10px;">
@@ -155,7 +155,7 @@ function buildGaugeHtml(value: number, meta: number, accentColor: string): strin
     <td width="49%" valign="middle" style="width: 49%; padding: 0;">
       <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;"><tr>${leftHtml}</tr></table>
     </td>
-    <td width="2" height="12" bgcolor="#0A2B43" style="width: 2px; height: 12px; background-color: #0A2B43; font-size: 1px; line-height: 12px; mso-line-height-rule: exactly;">&nbsp;</td>
+    <td class="ica-bg-navy" width="2" height="12" bgcolor="#0A2B43" style="width: 2px; height: 12px; background-color: #0A2B43; font-size: 1px; line-height: 12px; mso-line-height-rule: exactly;">&nbsp;</td>
     <td width="49%" valign="middle" style="width: 49%; padding: 0;">
       <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;"><tr>${rightHtml}</tr></table>
     </td>
@@ -163,9 +163,9 @@ function buildGaugeHtml(value: number, meta: number, accentColor: string): strin
 </table>
 <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
   <tr>
-    <td width="33%" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #475569; padding-top: 4px;">0</td>
-    <td width="34%" align="center" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; font-weight: bold; color: #0A2B43; padding-top: 4px;">Meta: ${fmtInt(meta)}</td>
-    <td width="33%" align="right" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #475569; padding-top: 4px;">2&times; (${fmtInt(meta * 2)})</td>
+    <td class="ica-tx-muted" width="33%" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #475569; padding-top: 4px;">0</td>
+    <td class="ica-tx-navy" width="34%" align="center" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; font-weight: bold; color: #0A2B43; padding-top: 4px;">Meta: ${fmtInt(meta)}</td>
+    <td class="ica-tx-muted" width="33%" align="right" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #475569; padding-top: 4px;">2&times; (${fmtInt(meta * 2)})</td>
   </tr>
 </table>`;
 }
@@ -381,28 +381,29 @@ function main(workbook: ExcelScript.Workbook): IcaEmailPayload {
     const isLatest = idx === last6.length - 1;
     const metaChanged = (idx > 0 && (p.salMeta !== last6[idx - 1].salMeta || p.segMeta !== last6[idx - 1].segMeta)) || (cambioMetaDesde !== "" && p.mes === cambioMetaDesde);
     const rowBg = isLatest ? "#F1F7FC" : (metaChanged ? "#FFFBEB" : "#FFFFFF");
+    const rowCls = isLatest ? "ica-bg-latest" : (metaChanged ? "ica-bg-hito" : "ica-bg-white");
     const borderBottom = idx < last6.length - 1 ? "1px solid #EEF2F7" : "none";
-    const salW = Math.max(4, Math.min(100, Math.round((p.salMes / maxSal6) * 100)));
-    const segW = Math.max(4, Math.min(100, Math.round((p.segMes / maxSeg6) * 100)));
+    const salW = max(4, min(100, Math.round((p.salMes / maxSal6) * 100)));
+    const segW = max(4, min(100, Math.round((p.segMes / maxSeg6) * 100)));
     const salCol = p.salMes >= p.salMeta ? "#007BC4" : "#D97706";
     const segCol = p.segMes >= p.segMeta ? "#1C2C5C" : "#D97706";
 
     let tagHtml = "";
-    if (metaChanged) tagHtml = "<div style='font-size: 9px; font-weight: bold; color: #B45309; margin-top: 2px;'>ALZA META</div>";
-    else if (isLatest) tagHtml = "<div style='font-size: 9px; font-weight: bold; color: #007BC4; margin-top: 2px;'>CIERRE</div>";
+    if (metaChanged) tagHtml = "<div class='ica-tx-amber' style='font-size: 9px; font-weight: bold; color: #B45309; margin-top: 2px;'>ALZA META</div>";
+    else if (isLatest) tagHtml = "<div class='ica-tx-blue' style='font-size: 9px; font-weight: bold; color: #007BC4; margin-top: 2px;'>CIERRE</div>";
 
-    return `<tr bgcolor="${rowBg}" style="background-color: ${rowBg};">
-  <td valign="middle" style="padding: 8px 4px; border-bottom: ${borderBottom}; font-family: Arial, Calibri, sans-serif; font-size: 11px; font-weight: bold; color: #0A2B43;">${p.mes}${tagHtml}</td>
+    return `<tr class="${rowCls}" bgcolor="${rowBg}" style="background-color: ${rowBg};">
+  <td class="ica-tx-navy" valign="middle" style="padding: 8px 4px; border-bottom: ${borderBottom}; font-family: Arial, Calibri, sans-serif; font-size: 11px; font-weight: bold; color: #0A2B43;">${p.mes}${tagHtml}</td>
   <td valign="middle" style="padding: 8px 8px; border-bottom: ${borderBottom};">
     <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
-      <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 11px; color: #0A2B43; padding-bottom: 3px;">Acum: <strong>${fmtDec(p.salAcum)}</strong> &middot; Mes: ${fmtDec(p.salMes)} <span style="color: #475569;">(Meta ${fmtInt(p.salMeta)})</span></td></tr>
-      <tr><td><table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" bgcolor="#E9EEF5" style="width: 100%; background-color: #E9EEF5; border-collapse: collapse;"><tr><td width="${salW}%" height="5" bgcolor="${salCol}" style="width: ${salW}%; height: 5px; background-color: ${salCol}; font-size: 1px; line-height: 5px; mso-line-height-rule: exactly;">&nbsp;</td><td height="5" style="height: 5px; font-size: 1px; line-height: 5px; mso-line-height-rule: exactly;">&nbsp;</td></tr></table></td></tr>
+      <tr><td class="ica-tx-navy" style="font-family: Arial, Calibri, sans-serif; font-size: 11px; color: #0A2B43; padding-bottom: 3px;">Acum: <strong>${fmtDec(p.salAcum)}</strong> &middot; Mes: ${fmtDec(p.salMes)} <span class="ica-tx-muted" style="color: #475569;">(Meta ${fmtInt(p.salMeta)})</span></td></tr>
+      <tr><td><table class="ica-bg-track" role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" bgcolor="#E9EEF5" style="width: 100%; background-color: #E9EEF5; border-collapse: collapse;"><tr><td width="${salW}%" height="5" bgcolor="${salCol}" style="width: ${salW}%; height: 5px; background-color: ${salCol}; font-size: 1px; line-height: 5px; mso-line-height-rule: exactly;">&nbsp;</td><td height="5" style="height: 5px; font-size: 1px; line-height: 5px; mso-line-height-rule: exactly;">&nbsp;</td></tr></table></td></tr>
     </table>
   </td>
   <td valign="middle" style="padding: 8px 0 8px 12px; border-bottom: ${borderBottom};">
     <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
-      <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 11px; color: #0A2B43; padding-bottom: 3px;">Acum: <strong>${fmtDec(p.segAcum)}</strong> &middot; Mes: ${fmtDec(p.segMes)} <span style="color: #475569;">(Meta ${fmtInt(p.segMeta)})</span></td></tr>
-      <tr><td><table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" bgcolor="#E9EEF5" style="width: 100%; background-color: #E9EEF5; border-collapse: collapse;"><tr><td width="${segW}%" height="5" bgcolor="${segCol}" style="width: ${segW}%; height: 5px; background-color: ${segCol}; font-size: 1px; line-height: 5px; mso-line-height-rule: exactly;">&nbsp;</td><td height="5" style="height: 5px; font-size: 1px; line-height: 5px; mso-line-height-rule: exactly;">&nbsp;</td></tr></table></td></tr>
+      <tr><td class="ica-tx-navy" style="font-family: Arial, Calibri, sans-serif; font-size: 11px; color: #0A2B43; padding-bottom: 3px;">Acum: <strong>${fmtDec(p.segAcum)}</strong> &middot; Mes: ${fmtDec(p.segMes)} <span class="ica-tx-muted" style="color: #475569;">(Meta ${fmtInt(p.segMeta)})</span></td></tr>
+      <tr><td><table class="ica-bg-track" role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" bgcolor="#E9EEF5" style="width: 100%; background-color: #E9EEF5; border-collapse: collapse;"><tr><td width="${segW}%" height="5" bgcolor="${segCol}" style="width: ${segW}%; height: 5px; background-color: ${segCol}; font-size: 1px; line-height: 5px; mso-line-height-rule: exactly;">&nbsp;</td><td height="5" style="height: 5px; font-size: 1px; line-height: 5px; mso-line-height-rule: exactly;">&nbsp;</td></tr></table></td></tr>
     </table>
   </td>
 </tr>`;

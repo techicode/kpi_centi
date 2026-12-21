@@ -56,16 +56,16 @@ def _build_target_gauge_html(value: float, meta: float, accent_color: str) -> st
         left_html = f'<td width="100%" height="8" bgcolor="{fill_color}" style="width: 100%; height: 8px; background-color: {fill_color}; font-size: 1px; line-height: 8px; mso-line-height-rule: exactly;">&nbsp;</td>'
         right_html = (
             f'<td width="{right_fill_w}%" height="8" bgcolor="{accent_color}" style="width: {right_fill_w}%; height: 8px; background-color: {accent_color}; font-size: 1px; line-height: 8px; mso-line-height-rule: exactly;">&nbsp;</td>'
-            f'<td width="{right_rest_w}%" height="8" bgcolor="#E9EEF5" style="width: {right_rest_w}%; height: 8px; background-color: #E9EEF5; font-size: 1px; line-height: 8px; mso-line-height-rule: exactly;">&nbsp;</td>'
+            f'<td class="ica-bg-track" width="{right_rest_w}%" height="8" bgcolor="#E9EEF5" style="width: {right_rest_w}%; height: 8px; background-color: #E9EEF5; font-size: 1px; line-height: 8px; mso-line-height-rule: exactly;">&nbsp;</td>'
         )
     else:
         left_fill_w = max(4, min(98, int(round(pct_vs_meta * 100))))
         left_rest_w = 100 - left_fill_w
         left_html = (
             f'<td width="{left_fill_w}%" height="8" bgcolor="{fill_color}" style="width: {left_fill_w}%; height: 8px; background-color: {fill_color}; font-size: 1px; line-height: 8px; mso-line-height-rule: exactly;">&nbsp;</td>'
-            f'<td width="{left_rest_w}%" height="8" bgcolor="#E9EEF5" style="width: {left_rest_w}%; height: 8px; background-color: #E9EEF5; font-size: 1px; line-height: 8px; mso-line-height-rule: exactly;">&nbsp;</td>'
+            f'<td class="ica-bg-track" width="{left_rest_w}%" height="8" bgcolor="#E9EEF5" style="width: {left_rest_w}%; height: 8px; background-color: #E9EEF5; font-size: 1px; line-height: 8px; mso-line-height-rule: exactly;">&nbsp;</td>'
         )
-        right_html = '<td width="100%" height="8" bgcolor="#E9EEF5" style="width: 100%; height: 8px; background-color: #E9EEF5; font-size: 1px; line-height: 8px; mso-line-height-rule: exactly;">&nbsp;</td>'
+        right_html = '<td class="ica-bg-track" width="100%" height="8" bgcolor="#E9EEF5" style="width: 100%; height: 8px; background-color: #E9EEF5; font-size: 1px; line-height: 8px; mso-line-height-rule: exactly;">&nbsp;</td>'
 
     return f"""<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse; margin-top: 10px;">
   <tr>
@@ -74,7 +74,7 @@ def _build_target_gauge_html(value: float, meta: float, accent_color: str) -> st
         <tr>{left_html}</tr>
       </table>
     </td>
-    <td width="2" height="12" bgcolor="#0A2B43" style="width: 2px; height: 12px; background-color: #0A2B43; font-size: 1px; line-height: 12px; mso-line-height-rule: exactly;">&nbsp;</td>
+    <td class="ica-bg-navy" width="2" height="12" bgcolor="#0A2B43" style="width: 2px; height: 12px; background-color: #0A2B43; font-size: 1px; line-height: 12px; mso-line-height-rule: exactly;">&nbsp;</td>
     <td width="49%" valign="middle" style="width: 49%; padding: 0;">
       <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
         <tr>{right_html}</tr>
@@ -84,9 +84,9 @@ def _build_target_gauge_html(value: float, meta: float, accent_color: str) -> st
 </table>
 <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
   <tr>
-    <td width="33%" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #475569; padding-top: 4px;">0</td>
-    <td width="34%" align="center" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; font-weight: bold; color: #0A2B43; padding-top: 4px;">Meta: {fmt_int(meta)}</td>
-    <td width="33%" align="right" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #475569; padding-top: 4px;">2&times; ({fmt_int(meta * 2)})</td>
+    <td class="ica-tx-muted" width="33%" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #475569; padding-top: 4px;">0</td>
+    <td class="ica-tx-navy" width="34%" align="center" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; font-weight: bold; color: #0A2B43; padding-top: 4px;">Meta: {fmt_int(meta)}</td>
+    <td class="ica-tx-muted" width="33%" align="right" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #475569; padding-top: 4px;">2&times; ({fmt_int(meta * 2)})</td>
   </tr>
 </table>"""
 
@@ -194,6 +194,7 @@ def _build_6m_rows_html(payload: dict[str, Any]) -> str:
             or ps["mes"] == payload["periodo"]["cambio_meta_salud_desde"]
         )
         row_bg = "#F1F7FC" if is_latest else ("#FFFBEB" if meta_changed else "#FFFFFF")
+        row_cls = "ica-bg-latest" if is_latest else ("ica-bg-hito" if meta_changed else "ica-bg-white")
         border_bottom = "1px solid #EEF2F7" if i < len(sal_6m) - 1 else "none"
 
         sal_w = max(4, min(100, int(round(((ps["mensual"] or 0) / max_sal) * 100))))
@@ -203,25 +204,25 @@ def _build_6m_rows_html(payload: dict[str, Any]) -> str:
 
         tag_html = ""
         if meta_changed:
-            tag_html = "<div style='font-size: 9px; font-weight: bold; color: #B45309; margin-top: 2px;'>ALZA META</div>"
+            tag_html = "<div class='ica-tx-amber' style='font-size: 9px; font-weight: bold; color: #B45309; margin-top: 2px;'>ALZA META</div>"
         elif is_latest:
-            tag_html = "<div style='font-size: 9px; font-weight: bold; color: #007BC4; margin-top: 2px;'>CIERRE</div>"
+            tag_html = "<div class='ica-tx-blue' style='font-size: 9px; font-weight: bold; color: #007BC4; margin-top: 2px;'>CIERRE</div>"
 
         rows_html.append(
-            f"""<tr bgcolor="{row_bg}" style="background-color: {row_bg};">
-  <td valign="middle" style="padding: 8px 4px; border-bottom: {border_bottom}; font-family: Arial, Calibri, sans-serif; font-size: 11px; font-weight: bold; color: #0A2B43;">
+            f"""<tr class="{row_cls}" bgcolor="{row_bg}" style="background-color: {row_bg};">
+  <td class="ica-tx-navy" valign="middle" style="padding: 8px 4px; border-bottom: {border_bottom}; font-family: Arial, Calibri, sans-serif; font-size: 11px; font-weight: bold; color: #0A2B43;">
     {ps["mes"]}{tag_html}
   </td>
   <td valign="middle" style="padding: 8px 8px; border-bottom: {border_bottom};">
     <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
       <tr>
-        <td style="font-family: Arial, Calibri, sans-serif; font-size: 11px; color: #0A2B43; padding-bottom: 3px;">
-          Acum: <strong>{fmt_dec(ps["acumulado"])}</strong> &middot; Mes: {fmt_dec(ps["mensual"])} <span style="color: #475569;">(Meta {ps["meta"]})</span>
+        <td class="ica-tx-navy" style="font-family: Arial, Calibri, sans-serif; font-size: 11px; color: #0A2B43; padding-bottom: 3px;">
+          Acum: <strong>{fmt_dec(ps["acumulado"])}</strong> &middot; Mes: {fmt_dec(ps["mensual"])} <span class="ica-tx-muted" style="color: #475569;">(Meta {ps["meta"]})</span>
         </td>
       </tr>
       <tr>
         <td>
-          <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" bgcolor="#E9EEF5" style="width: 100%; background-color: #E9EEF5; border-collapse: collapse;">
+          <table class="ica-bg-track" role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" bgcolor="#E9EEF5" style="width: 100%; background-color: #E9EEF5; border-collapse: collapse;">
             <tr>
               <td width="{sal_w}%" height="5" bgcolor="{sal_bar_col}" style="width: {sal_w}%; height: 5px; background-color: {sal_bar_col}; font-size: 1px; line-height: 5px; mso-line-height-rule: exactly;">&nbsp;</td>
               <td height="5" style="height: 5px; font-size: 1px; line-height: 5px; mso-line-height-rule: exactly;">&nbsp;</td>
@@ -234,13 +235,13 @@ def _build_6m_rows_html(payload: dict[str, Any]) -> str:
   <td valign="middle" style="padding: 8px 0 8px 12px; border-bottom: {border_bottom};">
     <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
       <tr>
-        <td style="font-family: Arial, Calibri, sans-serif; font-size: 11px; color: #0A2B43; padding-bottom: 3px;">
-          Acum: <strong>{fmt_dec(pg["acumulado"])}</strong> &middot; Mes: {fmt_dec(pg["mensual"])} <span style="color: #475569;">(Meta {pg["meta"]})</span>
+        <td class="ica-tx-navy" style="font-family: Arial, Calibri, sans-serif; font-size: 11px; color: #0A2B43; padding-bottom: 3px;">
+          Acum: <strong>{fmt_dec(pg["acumulado"])}</strong> &middot; Mes: {fmt_dec(pg["mensual"])} <span class="ica-tx-muted" style="color: #475569;">(Meta {pg["meta"]})</span>
         </td>
       </tr>
       <tr>
         <td>
-          <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" bgcolor="#E9EEF5" style="width: 100%; background-color: #E9EEF5; border-collapse: collapse;">
+          <table class="ica-bg-track" role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" bgcolor="#E9EEF5" style="width: 100%; background-color: #E9EEF5; border-collapse: collapse;">
             <tr>
               <td width="{seg_w}%" height="5" bgcolor="{seg_bar_col}" style="width: {seg_w}%; height: 5px; background-color: {seg_bar_col}; font-size: 1px; line-height: 5px; mso-line-height-rule: exactly;">&nbsp;</td>
               <td height="5" style="height: 5px; font-size: 1px; line-height: 5px; mso-line-height-rule: exactly;">&nbsp;</td>
@@ -260,11 +261,11 @@ def _build_reflexion_block(reflexion_texto: str | None) -> str:
         return ""
     safe_lines = "<br />".join(html.escape(line.strip()) for line in reflexion_texto.strip().splitlines() if line.strip())
     return f"""<tr>
-  <td style="padding: 14px 28px; background-color: #F6FAEE; border-top: 1px solid #D9E8BC;">
-    <div style="font-family: Arial, Calibri, sans-serif; font-size: 11px; font-weight: bold; color: #3E6B12; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 5px;">
+  <td class="ica-bg-ref" bgcolor="#F6FAEE" style="padding: 14px 28px; background-color: #F6FAEE; border-top: 1px solid #D9E8BC;">
+    <div class="ica-tx-ref" style="font-family: Arial, Calibri, sans-serif; font-size: 11px; font-weight: bold; color: #3E6B12; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 5px;">
       Reflexi&oacute;n y L&iacute;neas de Acci&oacute;n del Per&iacute;odo
     </div>
-    <div style="font-family: Arial, Calibri, sans-serif; font-size: 12px; line-height: 1.55; color: #1E293B;">
+    <div class="ica-tx-body" style="font-family: Arial, Calibri, sans-serif; font-size: 12px; line-height: 1.55; color: #1E293B;">
       {safe_lines}
     </div>
   </td>

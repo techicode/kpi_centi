@@ -15,8 +15,21 @@ SCRIPTS_DIR = ROOT_DIR / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-from build_power_automate_package import FLOW_GUID, build_package
-from build_power_automate_template import TOKEN_TO_FIELD, build_power_automate_html
+from build_power_automate_package import (
+    FLOW_GUID,
+    FLOW_GUID_V2,
+    OFFICE_SCRIPT_ID,
+    SHAREPOINT_LIST_ID,
+    build_package,
+    build_package_v2,
+)
+from build_power_automate_template import (
+    INLINE_LOGO_CID,
+    POWER_AUTOMATE_TEMPLATE_V2,
+    TOKEN_TO_FIELD,
+    build_power_automate_html,
+    extract_logo_base64,
+)
 from extract_ica_metrics import _calc_ica, extract_ica_payload
 from preview_correo_ica import _build_target_gauge_html, render_email_html
 
@@ -64,7 +77,7 @@ class TestIcaEmailPipeline(unittest.TestCase):
         )
         self.assertNotIn("Reflexi&oacute;n y L&iacute;neas de Acci&oacute;n", html_no_ref)
         self.assertNotIn("{{", html_no_ref)
-        self.assertIn("data:image/jpeg;base64,", html_no_ref)
+        self.assertIn("data:image/png;base64,", html_no_ref)
 
         html_with_ref = render_email_html(
             self.real_payload,
@@ -142,7 +155,11 @@ class TestIcaEmailPipeline(unittest.TestCase):
         self.assertEqual(re.findall(r"display\s*:\s*(?:flex|grid|inline-grid)", rendered, re.I), [])
         self.assertEqual(re.findall(r"position\s*:\s*(?:absolute|fixed|relative)", rendered, re.I), [])
         self.assertEqual(re.findall(r"<svg", rendered, re.I), [])
-        self.assertEqual(re.findall(r"<style", rendered, re.I), [])
+        self.assertIn("[data-ogsb] .ica-card", rendered)
+        self.assertIn("[data-ogsc] .ica-tx-navy", rendered)
+        self.assertIn("@media (prefers-color-scheme: dark)", rendered)
+        self.assertNotIn(":root", rendered)
+        self.assertNotIn("[data-ogsb*=", rendered)
         self.assertEqual(re.findall(r"var\(--", rendered, re.I), [])
 
     def test_power_automate_template_and_office_script_sync(self) -> None:
@@ -150,15 +167,27 @@ class TestIcaEmailPipeline(unittest.TestCase):
             source_path=ROOT_DIR / "templates" / "correo_ica_infografia.html",
             output_path=ROOT_DIR / "templates" / "correo_ica_power_automate.html",
         )
+        pa_v2_path = build_power_automate_html(
+            source_path=ROOT_DIR / "templates" / "correo_ica_infografia.html",
+            output_path=ROOT_DIR / "templates" / "correo_ica_power_automate_v2.html",
+            inline_cid=INLINE_LOGO_CID,
+        )
         pa_html = pa_path.read_text(encoding="utf-8")
+        pa_v2_html = pa_v2_path.read_text(encoding="utf-8")
         ts_src = (ROOT_DIR / "power_automate" / "office_script_ica.ts").read_text(encoding="utf-8")
 
         self.assertEqual(re.findall(r"\{\{[A-Z0-9_]+\}\}", pa_html), [])
+        self.assertEqual(re.findall(r"\{\{[A-Z0-9_]+\}\}", pa_v2_html), [])
         self.assertIn("@{outputs('Compose_Reflexion')}", pa_html)
-        self.assertIn("data:image/jpeg;base64,", pa_html)
+        self.assertIn("data:image/png;base64,", pa_html)
+        self.assertIn(f'src="cid:{INLINE_LOGO_CID}"', pa_v2_html)
+        self.assertNotIn("data:image/png;base64,", pa_v2_html)
+        self.assertNotIn("data:image/jpeg;base64,", pa_v2_html)
+        self.assertGreater(len(extract_logo_base64()), 1000)
 
         for field in TOKEN_TO_FIELD.values():
             self.assertIn(f"@{{outputs('Ejecutar_script')?['body/result']?['{field}']}}", pa_html)
+            self.assertIn(f"@{{outputs('Ejecutar_script')?['body/result']?['{field}']}}", pa_v2_html)
             self.assertIn(f"{field}:", ts_src)
 
     def test_power_automate_zip_package_valid(self) -> None:
@@ -184,10 +213,54 @@ class TestIcaEmailPipeline(unittest.TestCase):
             defn = json.loads(zf.read(f"Microsoft.Flow/flows/{FLOW_GUID}/definition.json").decode("utf-8"))
             defn_txt = json.dumps(defn, ensure_ascii=False)
             self.assertIn("Rol/Value", defn_txt)
+            self.assertIn(SHAREPOINT_LIST_ID, defn_txt)
+            self.assertIn(OFFICE_SCRIPT_ID, defn_txt)
             self.assertIn("GetFileContentByPath", defn_txt)
             self.assertIn("RunScriptProdV2", defn_txt)
+            self.assertIn('"Retraso"', defn_txt)
+            self.assertIn("PT20S", defn_txt)
             self.assertIn("StartAndWaitForAnApproval", defn_txt)
             self.assertIn("SendEmailV2", defn_txt)
+            self.assertEqual(re.findall(r"\{\{[A-Z0-9_]+\}\}", defn_txt), [])
+
+    def test_power_automate_v2_http_inline_package_valid(self) -> None:
+        zip_path = build_package_v2(
+            package_dir=ROOT_DIR / "power_automate" / "kpi_centi_ica_email_flow_v2",
+            zip_path=ROOT_DIR / "power_automate" / "kpi_centi_ica_email_flow_v2.zip",
+        )
+        self.assertTrue(zip_path.exists())
+        expected_entries = {
+            "manifest.json",
+            "Microsoft.Flow/flows/manifest.json",
+            f"Microsoft.Flow/flows/{FLOW_GUID_V2}/apisMap.json",
+            f"Microsoft.Flow/flows/{FLOW_GUID_V2}/connectionsMap.json",
+            f"Microsoft.Flow/flows/{FLOW_GUID_V2}/definition.json",
+        }
+        with zipfile.ZipFile(zip_path, "r") as zf:
+            names = set(zf.namelist())
+            self.assertEqual(names, expected_entries)
+            for name in names:
+                parsed = json.loads(zf.read(name).decode("utf-8"))
+                self.assertIsInstance(parsed, dict)
+
+            defn = json.loads(zf.read(f"Microsoft.Flow/flows/{FLOW_GUID_V2}/definition.json").decode("utf-8"))
+            defn_txt = json.dumps(defn, ensure_ascii=False)
+            self.assertIn('"operationId": "HttpRequest"', defn_txt)
+            self.assertIn("https://graph.microsoft.com/v1.0/me/messages", defn_txt)
+            self.assertIn("#microsoft.graph.fileAttachment", defn_txt)
+            self.assertIn("'@odatatype', '@odata.type'", defn_txt)
+            self.assertNotIn("addProperty(outputs('Compose_Logo_Meta'), '@odata.type'", defn_txt)
+            self.assertIn(f'"contentId": "{INLINE_LOGO_CID}"', defn_txt)
+            self.assertIn('"isInline": true', defn_txt)
+            self.assertIn('"contentType": "image/png"', defn_txt)
+            self.assertIn('"name": "techint_logo.png"', defn_txt)
+            self.assertIn(f'src=\\"cid:{INLINE_LOGO_CID}\\"', defn_txt)
+            self.assertIn("Reportabilidad Preventiva - ICA", defn_txt)
+            self.assertIn("Reportabilidad Preventiva ICA (", defn_txt)
+            self.assertNotIn("Reporte de Reportabilidad Preventiva", defn_txt)
+            self.assertNotIn("data:image/png;base64,", defn_txt)
+            self.assertNotIn("data:image/jpeg;base64,", defn_txt)
+            self.assertIn("Select_Graph_Para", defn_txt)
             self.assertEqual(re.findall(r"\{\{[A-Z0-9_]+\}\}", defn_txt), [])
 
     def test_powerbi_sharepoint_connection_untouched(self) -> None:

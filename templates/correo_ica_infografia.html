@@ -3,7 +3,95 @@
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Reporte de Reportabilidad Preventiva — ICA ({{MES_ABR}})</title>
+  <meta name="color-scheme" content="light only" />
+  <meta name="supported-color-schemes" content="light only" />
+  <title>Reportabilidad Preventiva - ICA ({{MES_ABR}})</title>
+  <style type="text/css">
+    @media (prefers-color-scheme: dark) {
+      .ica-outer { background-color: #20242B !important; }
+      .ica-card, .ica-bg-white { background-color: #FFFFFF !important; }
+      .ica-bg-soft { background-color: #F8FAFC !important; }
+      .ica-bg-subcard { background-color: #F4F7FA !important; }
+      .ica-bg-navy { background-color: #0A2B43 !important; }
+      .ica-bg-subnavy { background-color: #133A58 !important; }
+      .ica-bg-lime { background-color: #8CC83C !important; }
+      .ica-bg-blue { background-color: #007BC4 !important; }
+      .ica-bg-deep { background-color: #1C2C5C !important; }
+      .ica-bg-track { background-color: #E9EEF5 !important; }
+      .ica-bg-amber { background-color: #FEF3C7 !important; color: #92400E !important; }
+      .ica-bg-latest { background-color: #F1F7FC !important; }
+      .ica-bg-hito { background-color: #FFFBEB !important; }
+      .ica-bg-ref { background-color: #F6FAEE !important; }
+      .ica-bg-ok { background-color: #E6F6EE !important; color: #06A662 !important; }
+      .ica-bg-bad { background-color: #FDEAEA !important; color: #E82D32 !important; }
+      .ica-bg-warn { background-color: #FEF3C7 !important; color: #B45309 !important; }
+      .ica-6m-tbl tr { background-color: #FFFFFF !important; }
+      .ica-6m-tbl tr.ica-bg-latest { background-color: #F1F7FC !important; }
+      .ica-6m-tbl tr.ica-bg-hito { background-color: #FFFBEB !important; }
+      .ica-6m-tbl td { color: #0A2B43 !important; }
+      .ica-6m-tbl td span { color: #475569 !important; }
+      .ica-gauge-wrap td { color: #475569 !important; }
+      .ica-gauge-wrap .ica-tx-navy { color: #0A2B43 !important; }
+      .ica-tx-navy { color: #0A2B43 !important; }
+      .ica-tx-slate { color: #334155 !important; }
+      .ica-tx-muted { color: #475569 !important; }
+      .ica-tx-blue { color: #007BC4 !important; }
+      .ica-tx-deep { color: #1C2C5C !important; }
+      .ica-tx-formula { color: #2166AC !important; }
+      .ica-tx-white { color: #FFFFFF !important; }
+      .ica-tx-sky { color: #A8C8E4 !important; }
+      .ica-tx-lime { color: #8CC83C !important; }
+      .ica-tx-foot { color: #CBD5E1 !important; }
+      .ica-tx-ref { color: #3E6B12 !important; }
+      .ica-tx-body { color: #1E293B !important; }
+      .ica-tx-green { color: #06A662 !important; }
+      .ica-tx-red { color: #E82D32 !important; }
+      .ica-tx-amber { color: #B45309 !important; }
+    }
+    [data-ogsb] .ica-card, [data-ogab] .ica-card,
+    [data-ogsb] .ica-bg-white, [data-ogab] .ica-bg-white { background-color: #FFFFFF !important; }
+    [data-ogsb] .ica-bg-soft, [data-ogab] .ica-bg-soft { background-color: #F8FAFC !important; }
+    [data-ogsb] .ica-bg-subcard, [data-ogab] .ica-bg-subcard { background-color: #F4F7FA !important; }
+    [data-ogsb] .ica-bg-navy, [data-ogab] .ica-bg-navy { background-color: #0A2B43 !important; }
+    [data-ogsb] .ica-bg-subnavy, [data-ogab] .ica-bg-subnavy { background-color: #133A58 !important; }
+    [data-ogsb] .ica-bg-lime, [data-ogab] .ica-bg-lime { background-color: #8CC83C !important; }
+    [data-ogsb] .ica-bg-blue, [data-ogab] .ica-bg-blue { background-color: #007BC4 !important; }
+    [data-ogsb] .ica-bg-deep, [data-ogab] .ica-bg-deep { background-color: #1C2C5C !important; }
+    [data-ogsb] .ica-bg-track, [data-ogab] .ica-bg-track { background-color: #E9EEF5 !important; }
+    [data-ogsb] .ica-bg-amber, [data-ogab] .ica-bg-amber { background-color: #FEF3C7 !important; }
+    [data-ogsc] .ica-bg-amber, [data-ogac] .ica-bg-amber { color: #92400E !important; }
+    [data-ogsb] .ica-bg-latest, [data-ogab] .ica-bg-latest { background-color: #F1F7FC !important; }
+    [data-ogsb] .ica-bg-hito, [data-ogab] .ica-bg-hito { background-color: #FFFBEB !important; }
+    [data-ogsb] .ica-bg-ref, [data-ogab] .ica-bg-ref { background-color: #F6FAEE !important; }
+    [data-ogsb] .ica-bg-ok, [data-ogab] .ica-bg-ok { background-color: #E6F6EE !important; }
+    [data-ogsc] .ica-bg-ok, [data-ogac] .ica-bg-ok { color: #06A662 !important; }
+    [data-ogsb] .ica-bg-bad, [data-ogab] .ica-bg-bad { background-color: #FDEAEA !important; }
+    [data-ogsc] .ica-bg-bad, [data-ogac] .ica-bg-bad { color: #E82D32 !important; }
+    [data-ogsb] .ica-bg-warn, [data-ogab] .ica-bg-warn { background-color: #FEF3C7 !important; }
+    [data-ogsc] .ica-bg-warn, [data-ogac] .ica-bg-warn { color: #B45309 !important; }
+    [data-ogsb] .ica-6m-tbl tr, [data-ogab] .ica-6m-tbl tr { background-color: #FFFFFF !important; }
+    [data-ogsb] .ica-6m-tbl tr.ica-bg-latest, [data-ogab] .ica-6m-tbl tr.ica-bg-latest { background-color: #F1F7FC !important; }
+    [data-ogsb] .ica-6m-tbl tr.ica-bg-hito, [data-ogab] .ica-6m-tbl tr.ica-bg-hito { background-color: #FFFBEB !important; }
+    [data-ogsc] .ica-6m-tbl td, [data-ogac] .ica-6m-tbl td { color: #0A2B43 !important; }
+    [data-ogsc] .ica-6m-tbl td span, [data-ogac] .ica-6m-tbl td span { color: #475569 !important; }
+    [data-ogsc] .ica-gauge-wrap td, [data-ogac] .ica-gauge-wrap td { color: #475569 !important; }
+    [data-ogsc] .ica-gauge-wrap .ica-tx-navy, [data-ogac] .ica-gauge-wrap .ica-tx-navy { color: #0A2B43 !important; }
+    [data-ogsc] .ica-tx-navy, [data-ogac] .ica-tx-navy { color: #0A2B43 !important; }
+    [data-ogsc] .ica-tx-slate, [data-ogac] .ica-tx-slate { color: #334155 !important; }
+    [data-ogsc] .ica-tx-muted, [data-ogac] .ica-tx-muted { color: #475569 !important; }
+    [data-ogsc] .ica-tx-blue, [data-ogac] .ica-tx-blue { color: #007BC4 !important; }
+    [data-ogsc] .ica-tx-deep, [data-ogac] .ica-tx-deep { color: #1C2C5C !important; }
+    [data-ogsc] .ica-tx-formula, [data-ogac] .ica-tx-formula { color: #2166AC !important; }
+    [data-ogsc] .ica-tx-white, [data-ogac] .ica-tx-white { color: #FFFFFF !important; }
+    [data-ogsc] .ica-tx-sky, [data-ogac] .ica-tx-sky { color: #A8C8E4 !important; }
+    [data-ogsc] .ica-tx-lime, [data-ogac] .ica-tx-lime { color: #8CC83C !important; }
+    [data-ogsc] .ica-tx-foot, [data-ogac] .ica-tx-foot { color: #CBD5E1 !important; }
+    [data-ogsc] .ica-tx-ref, [data-ogac] .ica-tx-ref { color: #3E6B12 !important; }
+    [data-ogsc] .ica-tx-body, [data-ogac] .ica-tx-body { color: #1E293B !important; }
+    [data-ogsc] .ica-tx-green, [data-ogac] .ica-tx-green { color: #06A662 !important; }
+    [data-ogsc] .ica-tx-red, [data-ogac] .ica-tx-red { color: #E82D32 !important; }
+    [data-ogsc] .ica-tx-amber, [data-ogac] .ica-tx-amber { color: #B45309 !important; }
+  </style>
   <!--[if gte mso 9]>
   <xml>
     <o:OfficeDocumentSettings>
@@ -14,19 +102,19 @@
   <![endif]-->
 </head>
 <body style="margin: 0; padding: 0; background-color: #F1F3F6; font-family: Arial, Calibri, sans-serif; color: #0A2B43; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%;">
-  <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" bgcolor="#F1F3F6" style="background-color: #F1F3F6; width: 100%; border-collapse: collapse;">
+  <table class="ica-outer" role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" bgcolor="#F1F3F6" style="background-color: #F1F3F6; width: 100%; border-collapse: collapse;">
     <tr>
       <td align="center" style="padding: 20px 12px 28px 12px;">
         <!--[if mso]><table role="presentation" border="0" cellspacing="0" cellpadding="0" width="760" align="center"><tr><td><![endif]-->
-        <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="760" bgcolor="#FFFFFF" style="width: 100%; max-width: 760px; background-color: #FFFFFF; border: 1px solid #D5DEE8; border-collapse: collapse;">
+        <table class="ica-card" role="presentation" border="0" cellpadding="0" cellspacing="0" width="760" bgcolor="#FFFFFF" style="width: 100%; max-width: 760px; background-color: #FFFFFF; border: 1px solid #D5DEE8; border-collapse: collapse;">
 
           <!-- 1. BANDA DE MARCA SUPERIOR -->
           <tr>
             <td style="padding: 0; font-size: 0; line-height: 0;">
               <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
                 <tr>
-                  <td width="32%" height="5" bgcolor="#8CC83C" style="background-color: #8CC83C; height: 5px; font-size: 1px; line-height: 5px; mso-line-height-rule: exactly;">&nbsp;</td>
-                  <td width="68%" height="5" bgcolor="#007BC4" style="background-color: #007BC4; height: 5px; font-size: 1px; line-height: 5px; mso-line-height-rule: exactly;">&nbsp;</td>
+                  <td class="ica-bg-lime" width="32%" height="5" bgcolor="#8CC83C" style="background-color: #8CC83C; height: 5px; font-size: 1px; line-height: 5px; mso-line-height-rule: exactly;">&nbsp;</td>
+                  <td class="ica-bg-blue" width="68%" height="5" bgcolor="#007BC4" style="background-color: #007BC4; height: 5px; font-size: 1px; line-height: 5px; mso-line-height-rule: exactly;">&nbsp;</td>
                 </tr>
               </table>
             </td>
@@ -34,35 +122,35 @@
 
           <!-- 2A. CABECERA BLANCA CON LOGO TECHINT -->
           <tr>
-            <td bgcolor="#FFFFFF" style="background-color: #FFFFFF; padding: 16px 28px 14px 28px;">
+            <td class="ica-bg-white" bgcolor="#FFFFFF" style="background-color: #FFFFFF; padding: 16px 28px 14px 28px;">
               <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
                 <tr>
-                  <td valign="middle" align="left" style="padding-right: 16px;">
-                    <img src="data:image/jpeg;base64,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" alt="Techint" width="170" style="display: inline-block; width: 170px; height: auto; border: 0;" />
+                  <td class="ica-bg-white" valign="middle" align="left" bgcolor="#FFFFFF" style="background-color: #FFFFFF; padding-right: 16px;">
+                    <img src="data:image/png;base64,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" alt="Techint" width="170" style="display: inline-block; width: 170px; height: auto; border: 0;" />
                   </td>
-                  <td valign="middle" align="right">
+                  <td class="ica-bg-white" valign="middle" align="right" bgcolor="#FFFFFF" style="background-color: #FFFFFF;">
                     <table role="presentation" border="0" cellpadding="0" cellspacing="0" align="right" style="border-collapse: collapse;">
                       <tr>
                         <td align="right" valign="middle" style="padding-right: 12px;">
                           <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
                             <tr>
-                              <td align="right" style="font-family: Arial, Calibri, sans-serif; font-size: 11px; font-weight: bold; color: #0A2B43; line-height: 1.3;">Contrato Centinela &middot; CMASS / HSE</td>
+                              <td class="ica-tx-navy" align="right" style="font-family: Arial, Calibri, sans-serif; font-size: 11px; font-weight: bold; color: #0A2B43; line-height: 1.3;">Contrato Centinela &middot; CMASS / HSE</td>
                             </tr>
                             <tr>
-                              <td align="right" style="font-family: Arial, Calibri, sans-serif; font-size: 11px; color: #475569; padding-top: 2px; line-height: 1.3;">Compromiso Comit&eacute; RECSS</td>
+                              <td class="ica-tx-muted" align="right" style="font-family: Arial, Calibri, sans-serif; font-size: 11px; color: #475569; padding-top: 2px; line-height: 1.3;">Compromiso Comit&eacute; RECSS</td>
                             </tr>
                           </table>
                         </td>
-                        <td align="center" valign="middle" bgcolor="#0A2B43" style="background-color: #0A2B43; padding: 7px 14px;">
+                        <td class="ica-bg-navy" align="center" valign="middle" bgcolor="#0A2B43" style="background-color: #0A2B43; padding: 7px 14px;">
                           <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
                             <tr>
-                              <td align="center" style="font-family: Arial, Calibri, sans-serif; font-size: 9px; color: #A8C8E4; text-transform: uppercase; letter-spacing: 0.6px; line-height: 1.2;">Per&iacute;odo</td>
+                              <td class="ica-tx-sky" align="center" style="font-family: Arial, Calibri, sans-serif; font-size: 9px; color: #A8C8E4; text-transform: uppercase; letter-spacing: 0.6px; line-height: 1.2;">Per&iacute;odo</td>
                             </tr>
                             <tr>
-                              <td align="center" style="font-family: Arial, Calibri, sans-serif; font-size: 16px; font-weight: bold; color: #FFFFFF; padding-top: 2px; line-height: 1.2;">{{MES_ABR}}</td>
+                              <td class="ica-tx-white" align="center" style="font-family: Arial, Calibri, sans-serif; font-size: 16px; font-weight: bold; color: #FFFFFF; padding-top: 2px; line-height: 1.2;">{{MES_ABR}}</td>
                             </tr>
                             <tr>
-                              <td align="center" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #8CC83C; padding-top: 2px; line-height: 1.2;">{{MES_TITULO}}</td>
+                              <td class="ica-tx-lime" align="center" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #8CC83C; padding-top: 2px; line-height: 1.2;">{{MES_TITULO}}</td>
                             </tr>
                           </table>
                         </td>
@@ -76,11 +164,11 @@
 
           <!-- 2B. BANDA DE TÍTULO PRINCIPAL -->
           <tr>
-            <td bgcolor="#0A2B43" style="background-color: #0A2B43; padding: 14px 28px;">
+            <td class="ica-bg-navy" bgcolor="#0A2B43" style="background-color: #0A2B43; padding: 14px 28px;">
               <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse;">
                 <tr>
-                  <td style="font-family: Arial, Calibri, sans-serif; font-size: 20px; font-weight: bold; color: #FFFFFF; line-height: 1.25;">
-                    Reporte de Reportabilidad Preventiva &mdash; ICA
+                  <td class="ica-tx-white" style="font-family: Arial, Calibri, sans-serif; font-size: 20px; font-weight: bold; color: #FFFFFF; line-height: 1.25;">
+                    Reportabilidad Preventiva - ICA
                   </td>
                 </tr>
               </table>
@@ -89,31 +177,31 @@
 
           <!-- 3. CINTA DE CONTEXTO OPERATIVO -->
           <tr>
-            <td bgcolor="#133A58" style="background-color: #133A58; border-top: 1px solid #214E72; padding: 11px 28px;">
+            <td class="ica-bg-subnavy" bgcolor="#133A58" style="background-color: #133A58; border-top: 1px solid #214E72; padding: 11px 28px;">
               <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
                 <tr>
                   <td width="168" valign="top" style="width: 24%; padding-right: 10px; border-right: 1px solid #285980;">
                     <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
-                      <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #A8C8E4; text-transform: uppercase; letter-spacing: 0.5px;">Dotaci&oacute;n Mes</td></tr>
-                      <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 15px; font-weight: bold; color: #FFFFFF; padding-top: 3px;">{{DOTACION_MES}} trab.</td></tr>
+                      <tr><td class="ica-tx-sky" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #A8C8E4; text-transform: uppercase; letter-spacing: 0.5px;">Dotaci&oacute;n Mes</td></tr>
+                      <tr><td class="ica-tx-white" style="font-family: Arial, Calibri, sans-serif; font-size: 15px; font-weight: bold; color: #FFFFFF; padding-top: 3px;">{{DOTACION_MES}} trab.</td></tr>
                     </table>
                   </td>
                   <td width="176" valign="top" style="width: 25%; padding: 0 10px; border-right: 1px solid #285980;">
                     <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
-                      <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #A8C8E4; text-transform: uppercase; letter-spacing: 0.5px;">Horas Hombre Mes</td></tr>
-                      <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 15px; font-weight: bold; color: #FFFFFF; padding-top: 3px;">{{HH_MENSUAL}} HH</td></tr>
+                      <tr><td class="ica-tx-sky" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #A8C8E4; text-transform: uppercase; letter-spacing: 0.5px;">Horas Hombre Mes</td></tr>
+                      <tr><td class="ica-tx-white" style="font-family: Arial, Calibri, sans-serif; font-size: 15px; font-weight: bold; color: #FFFFFF; padding-top: 3px;">{{HH_MENSUAL}} HH</td></tr>
                     </table>
                   </td>
                   <td width="176" valign="top" style="width: 25%; padding: 0 10px; border-right: 1px solid #285980;">
                     <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
-                      <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #A8C8E4; text-transform: uppercase; letter-spacing: 0.5px;">HH Acumuladas</td></tr>
-                      <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 15px; font-weight: bold; color: #FFFFFF; padding-top: 3px;">{{HH_ACUMULADO}} HH</td></tr>
+                      <tr><td class="ica-tx-sky" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #A8C8E4; text-transform: uppercase; letter-spacing: 0.5px;">HH Acumuladas</td></tr>
+                      <tr><td class="ica-tx-white" style="font-family: Arial, Calibri, sans-serif; font-size: 15px; font-weight: bold; color: #FFFFFF; padding-top: 3px;">{{HH_ACUMULADO}} HH</td></tr>
                     </table>
                   </td>
                   <td width="184" valign="top" style="width: 26%; padding-left: 10px;">
                     <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
-                      <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #A8C8E4; text-transform: uppercase; letter-spacing: 0.5px;">Reportes Totales</td></tr>
-                      <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 15px; font-weight: bold; color: #8CC83C; padding-top: 3px;">{{REP_TOTAL_MES}} mes &middot; {{REP_TOTAL_ACUM}} acum.</td></tr>
+                      <tr><td class="ica-tx-sky" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #A8C8E4; text-transform: uppercase; letter-spacing: 0.5px;">Reportes Totales</td></tr>
+                      <tr><td class="ica-tx-lime" style="font-family: Arial, Calibri, sans-serif; font-size: 15px; font-weight: bold; color: #8CC83C; padding-top: 3px;">{{REP_TOTAL_MES}} mes &middot; {{REP_TOTAL_ACUM}} acum.</td></tr>
                     </table>
                   </td>
                 </tr>
@@ -123,7 +211,7 @@
 
           <!-- 4. VEREDICTO EJECUTIVO DINÁMICO -->
           <tr>
-            <td bgcolor="#FFFFFF" style="padding: 18px 28px; background-color: #FFFFFF; border-bottom: 1px solid #E2E8F0;">
+            <td class="ica-bg-white" bgcolor="#FFFFFF" style="padding: 18px 28px; background-color: #FFFFFF; border-bottom: 1px solid #E2E8F0;">
               <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
                 <tr>
                   <td style="padding-bottom: 8px;">
@@ -132,7 +220,7 @@
                         <td bgcolor="{{VEREDICTO_BG}}" style="background-color: {{VEREDICTO_BG}}; color: {{VEREDICTO_COLOR}}; font-family: Arial, Calibri, sans-serif; font-size: 11px; font-weight: bold; padding: 4px 10px; letter-spacing: 0.4px; text-transform: uppercase;">
                           {{VEREDICTO_BADGE}}
                         </td>
-                        <td style="font-family: Arial, Calibri, sans-serif; font-size: 11px; color: #475569; padding-left: 10px;">
+                        <td class="ica-tx-muted" style="font-family: Arial, Calibri, sans-serif; font-size: 11px; color: #475569; padding-left: 10px;">
                           Base 1.000.000 HH &middot; Mayor es mejor
                         </td>
                       </tr>
@@ -140,7 +228,7 @@
                   </td>
                 </tr>
                 <tr>
-                  <td style="font-family: Arial, Calibri, sans-serif; font-size: 14px; line-height: 1.5; color: #0A2B43;">
+                  <td class="ica-tx-navy" style="font-family: Arial, Calibri, sans-serif; font-size: 14px; line-height: 1.5; color: #0A2B43;">
                     {{VEREDICTO_TEXTO}}
                   </td>
                 </tr>
@@ -150,17 +238,17 @@
 
           <!-- 5. BLOQUE PROTAGONISTA DUAL: ICA SALUD & ICA SEGURIDAD -->
           <tr>
-            <td bgcolor="#F8FAFC" style="padding: 20px 28px 12px 28px; background-color: #F8FAFC;">
+            <td class="ica-bg-soft" bgcolor="#F8FAFC" style="padding: 20px 28px 12px 28px; background-color: #F8FAFC;">
               <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
                 <tr>
                   <!-- COLUMNA IZQUIERDA: ICA SALUD (342px) -->
-                  <td width="342" valign="top" bgcolor="#FFFFFF" style="width: 48%; background-color: #FFFFFF; border: 1px solid #D5DEE8; border-top: 4px solid #007BC4; padding: 0;">
+                  <td class="ica-bg-white" width="342" valign="top" bgcolor="#FFFFFF" style="width: 48%; background-color: #FFFFFF; border: 1px solid #D5DEE8; border-top: 4px solid #007BC4; padding: 0;">
                     <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
                       <tr>
                         <td style="padding: 13px 16px 10px 16px; border-bottom: 1px solid #EEF2F7;">
                           <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
                             <tr>
-                              <td valign="middle" style="font-family: Arial, Calibri, sans-serif; font-size: 12px; font-weight: bold; color: #007BC4; letter-spacing: 0.5px;">
+                              <td class="ica-tx-blue" valign="middle" style="font-family: Arial, Calibri, sans-serif; font-size: 12px; font-weight: bold; color: #007BC4; letter-spacing: 0.5px;">
                                 ICA SALUD
                               </td>
                               <td align="right" valign="middle">
@@ -180,7 +268,7 @@
                         <td style="padding: 14px 16px 12px 16px;">
                           <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse;">
                             <tr>
-                              <td style="font-family: Arial, Calibri, sans-serif; font-size: 10px; font-weight: bold; color: #475569; text-transform: uppercase; letter-spacing: 0.4px; padding-bottom: 6px;">
+                              <td class="ica-tx-muted" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; font-weight: bold; color: #475569; text-transform: uppercase; letter-spacing: 0.4px; padding-bottom: 6px;">
                                 Acumulado al cierre ({{MES_ABR}})
                               </td>
                             </tr>
@@ -188,8 +276,8 @@
                           <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
                             <tr>
                               <td valign="bottom">
-                                <span style="font-family: Arial, Calibri, sans-serif; font-size: 36px; font-weight: bold; color: #0A2B43; line-height: 1.0;">{{SAL_ACUM}}</span>
-                                <span style="font-family: Arial, Calibri, sans-serif; font-size: 11px; color: #475569; padding-left: 4px;">/ 1M HH</span>
+                                <span class="ica-tx-navy" style="font-family: Arial, Calibri, sans-serif; font-size: 36px; font-weight: bold; color: #0A2B43; line-height: 1.0;">{{SAL_ACUM}}</span>
+                                <span class="ica-tx-muted" style="font-family: Arial, Calibri, sans-serif; font-size: 11px; color: #475569; padding-left: 4px;">/ 1M HH</span>
                               </td>
                               <td valign="bottom" align="right" style="font-family: Arial, Calibri, sans-serif; font-size: 12px; font-weight: bold; color: {{SAL_BRECHA_COLOR}};">
                                 {{SAL_BRECHA_PCT}} vs meta
@@ -198,20 +286,20 @@
                           </table>
 
                           <!-- Medidor HTML anclado a Meta -->
-                          {{SAL_GAUGE_HTML}}
+                          <div class="ica-gauge-wrap">{{SAL_GAUGE_HTML}}</div>
 
                           <!-- Desglose 2x2 -->
                           <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse; margin-top: 12px; border-top: 1px solid #EEF2F7;">
                             <tr>
                               <td width="50%" style="padding: 9px 6px 8px 0; border-bottom: 1px solid #EEF2F7;">
                                 <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
-                                  <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #475569;">ICA Mensual</td></tr>
-                                  <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 14px; font-weight: bold; color: #0A2B43; padding-top: 2px;">{{SAL_MES}}</td></tr>
+                                  <tr><td class="ica-tx-muted" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #475569;">ICA Mensual</td></tr>
+                                  <tr><td class="ica-tx-navy" style="font-family: Arial, Calibri, sans-serif; font-size: 14px; font-weight: bold; color: #0A2B43; padding-top: 2px;">{{SAL_MES}}</td></tr>
                                 </table>
                               </td>
                               <td width="50%" style="padding: 9px 0 8px 8px; border-bottom: 1px solid #EEF2F7;">
                                 <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
-                                  <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #475569;">Var. vs mes ant.</td></tr>
+                                  <tr><td class="ica-tx-muted" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #475569;">Var. vs mes ant.</td></tr>
                                   <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 14px; font-weight: bold; color: {{SAL_MOM_COLOR}}; padding-top: 2px;">{{SAL_MOM}}</td></tr>
                                 </table>
                               </td>
@@ -219,13 +307,13 @@
                             <tr>
                               <td width="50%" style="padding: 8px 6px 2px 0;">
                                 <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
-                                  <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #475569;">Meta vigente</td></tr>
-                                  <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 14px; font-weight: bold; color: #0A2B43; padding-top: 2px;">{{SAL_META}}</td></tr>
+                                  <tr><td class="ica-tx-muted" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #475569;">Meta vigente</td></tr>
+                                  <tr><td class="ica-tx-navy" style="font-family: Arial, Calibri, sans-serif; font-size: 14px; font-weight: bold; color: #0A2B43; padding-top: 2px;">{{SAL_META}}</td></tr>
                                 </table>
                               </td>
                               <td width="50%" style="padding: 8px 0 2px 8px;">
                                 <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
-                                  <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #475569;">Brecha acum.</td></tr>
+                                  <tr><td class="ica-tx-muted" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #475569;">Brecha acum.</td></tr>
                                   <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 14px; font-weight: bold; color: {{SAL_BRECHA_COLOR}}; padding-top: 2px;">{{SAL_BRECHA_ABS}}</td></tr>
                                 </table>
                               </td>
@@ -235,20 +323,20 @@
                       </tr>
                       <!-- Sub-banda operativa Salud -->
                       <tr>
-                        <td bgcolor="#F4F7FA" style="background-color: #F4F7FA; border-top: 1px solid #E2E8F0; padding: 12px 16px;">
+                        <td class="ica-bg-subcard" bgcolor="#F4F7FA" style="background-color: #F4F7FA; border-top: 1px solid #E2E8F0; padding: 12px 16px;">
                           <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
                             <tr>
                               <td width="42%" valign="middle" style="padding-right: 8px; border-right: 1px solid #D5DEE8;">
                                 <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
-                                  <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 10px; font-weight: bold; color: #475569; text-transform: uppercase;">Reportes Salud</td></tr>
-                                  <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 24px; font-weight: bold; color: #0A2B43; line-height: 1.1; padding-top: 2px;">{{SAL_REP_ACUM}}</td></tr>
-                                  <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #475569;">acumulados</td></tr>
+                                  <tr><td class="ica-tx-muted" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; font-weight: bold; color: #475569; text-transform: uppercase;">Reportes Salud</td></tr>
+                                  <tr><td class="ica-tx-navy" style="font-family: Arial, Calibri, sans-serif; font-size: 24px; font-weight: bold; color: #0A2B43; line-height: 1.1; padding-top: 2px;">{{SAL_REP_ACUM}}</td></tr>
+                                  <tr><td class="ica-tx-muted" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #475569;">acumulados</td></tr>
                                 </table>
                               </td>
-                              <td width="58%" valign="middle" style="padding-left: 12px; font-family: Arial, Calibri, sans-serif; font-size: 11px; color: #334155; line-height: 1.55;">
-                                Mes ({{MES_ABR}}): <strong style="color: #0A2B43;">{{SAL_REP_MES}} rep.</strong><br />
-                                Prom. mensual: <strong style="color: #0A2B43;">{{SAL_REP_PROM}} rep.</strong><br />
-                                Participaci&oacute;n ICA: <strong style="color: #007BC4;">{{SAL_PART_PCT}}</strong>
+                              <td class="ica-tx-slate" width="58%" valign="middle" style="padding-left: 12px; font-family: Arial, Calibri, sans-serif; font-size: 11px; color: #334155; line-height: 1.55;">
+                                Mes ({{MES_ABR}}): <strong class="ica-tx-navy" style="color: #0A2B43;">{{SAL_REP_MES}} rep.</strong><br />
+                                Prom. mensual: <strong class="ica-tx-navy" style="color: #0A2B43;">{{SAL_REP_PROM}} rep.</strong><br />
+                                Participaci&oacute;n ICA: <strong class="ica-tx-blue" style="color: #007BC4;">{{SAL_PART_PCT}}</strong>
                               </td>
                             </tr>
                           </table>
@@ -261,13 +349,13 @@
                   <td width="20" style="width: 4%; font-size: 1px; line-height: 1px;">&nbsp;</td>
 
                   <!-- COLUMNA DERECHA: ICA SEGURIDAD (342px) -->
-                  <td width="342" valign="top" bgcolor="#FFFFFF" style="width: 48%; background-color: #FFFFFF; border: 1px solid #D5DEE8; border-top: 4px solid #1C2C5C; padding: 0;">
+                  <td class="ica-bg-white" width="342" valign="top" bgcolor="#FFFFFF" style="width: 48%; background-color: #FFFFFF; border: 1px solid #D5DEE8; border-top: 4px solid #1C2C5C; padding: 0;">
                     <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
                       <tr>
                         <td style="padding: 13px 16px 10px 16px; border-bottom: 1px solid #EEF2F7;">
                           <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
                             <tr>
-                              <td valign="middle" style="font-family: Arial, Calibri, sans-serif; font-size: 12px; font-weight: bold; color: #1C2C5C; letter-spacing: 0.5px;">
+                              <td class="ica-tx-deep" valign="middle" style="font-family: Arial, Calibri, sans-serif; font-size: 12px; font-weight: bold; color: #1C2C5C; letter-spacing: 0.5px;">
                                 ICA SEGURIDAD
                               </td>
                               <td align="right" valign="middle">
@@ -287,7 +375,7 @@
                         <td style="padding: 14px 16px 12px 16px;">
                           <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse;">
                             <tr>
-                              <td style="font-family: Arial, Calibri, sans-serif; font-size: 10px; font-weight: bold; color: #475569; text-transform: uppercase; letter-spacing: 0.4px; padding-bottom: 6px;">
+                              <td class="ica-tx-muted" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; font-weight: bold; color: #475569; text-transform: uppercase; letter-spacing: 0.4px; padding-bottom: 6px;">
                                 Acumulado al cierre ({{MES_ABR}})
                               </td>
                             </tr>
@@ -295,8 +383,8 @@
                           <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
                             <tr>
                               <td valign="bottom">
-                                <span style="font-family: Arial, Calibri, sans-serif; font-size: 36px; font-weight: bold; color: #0A2B43; line-height: 1.0;">{{SEG_ACUM}}</span>
-                                <span style="font-family: Arial, Calibri, sans-serif; font-size: 11px; color: #475569; padding-left: 4px;">/ 1M HH</span>
+                                <span class="ica-tx-navy" style="font-family: Arial, Calibri, sans-serif; font-size: 36px; font-weight: bold; color: #0A2B43; line-height: 1.0;">{{SEG_ACUM}}</span>
+                                <span class="ica-tx-muted" style="font-family: Arial, Calibri, sans-serif; font-size: 11px; color: #475569; padding-left: 4px;">/ 1M HH</span>
                               </td>
                               <td valign="bottom" align="right" style="font-family: Arial, Calibri, sans-serif; font-size: 12px; font-weight: bold; color: {{SEG_BRECHA_COLOR}};">
                                 {{SEG_BRECHA_PCT}} vs meta
@@ -305,20 +393,20 @@
                           </table>
 
                           <!-- Medidor HTML anclado a Meta -->
-                          {{SEG_GAUGE_HTML}}
+                          <div class="ica-gauge-wrap">{{SEG_GAUGE_HTML}}</div>
 
                           <!-- Desglose 2x2 -->
                           <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse; margin-top: 12px; border-top: 1px solid #EEF2F7;">
                             <tr>
                               <td width="50%" style="padding: 9px 6px 8px 0; border-bottom: 1px solid #EEF2F7;">
                                 <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
-                                  <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #475569;">ICA Mensual</td></tr>
-                                  <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 14px; font-weight: bold; color: #0A2B43; padding-top: 2px;">{{SEG_MES}}</td></tr>
+                                  <tr><td class="ica-tx-muted" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #475569;">ICA Mensual</td></tr>
+                                  <tr><td class="ica-tx-navy" style="font-family: Arial, Calibri, sans-serif; font-size: 14px; font-weight: bold; color: #0A2B43; padding-top: 2px;">{{SEG_MES}}</td></tr>
                                 </table>
                               </td>
                               <td width="50%" style="padding: 9px 0 8px 8px; border-bottom: 1px solid #EEF2F7;">
                                 <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
-                                  <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #475569;">Var. vs mes ant.</td></tr>
+                                  <tr><td class="ica-tx-muted" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #475569;">Var. vs mes ant.</td></tr>
                                   <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 14px; font-weight: bold; color: {{SEG_MOM_COLOR}}; padding-top: 2px;">{{SEG_MOM}}</td></tr>
                                 </table>
                               </td>
@@ -326,13 +414,13 @@
                             <tr>
                               <td width="50%" style="padding: 8px 6px 2px 0;">
                                 <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
-                                  <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #475569;">Meta vigente</td></tr>
-                                  <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 14px; font-weight: bold; color: #0A2B43; padding-top: 2px;">{{SEG_META}}</td></tr>
+                                  <tr><td class="ica-tx-muted" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #475569;">Meta vigente</td></tr>
+                                  <tr><td class="ica-tx-navy" style="font-family: Arial, Calibri, sans-serif; font-size: 14px; font-weight: bold; color: #0A2B43; padding-top: 2px;">{{SEG_META}}</td></tr>
                                 </table>
                               </td>
                               <td width="50%" style="padding: 8px 0 2px 8px;">
                                 <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
-                                  <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #475569;">Brecha acum.</td></tr>
+                                  <tr><td class="ica-tx-muted" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #475569;">Brecha acum.</td></tr>
                                   <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 14px; font-weight: bold; color: {{SEG_BRECHA_COLOR}}; padding-top: 2px;">{{SEG_BRECHA_ABS}}</td></tr>
                                 </table>
                               </td>
@@ -342,20 +430,20 @@
                       </tr>
                       <!-- Sub-banda operativa Seguridad -->
                       <tr>
-                        <td bgcolor="#F4F7FA" style="background-color: #F4F7FA; border-top: 1px solid #E2E8F0; padding: 12px 16px;">
+                        <td class="ica-bg-subcard" bgcolor="#F4F7FA" style="background-color: #F4F7FA; border-top: 1px solid #E2E8F0; padding: 12px 16px;">
                           <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
                             <tr>
                               <td width="42%" valign="middle" style="padding-right: 8px; border-right: 1px solid #D5DEE8;">
                                 <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
-                                  <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 10px; font-weight: bold; color: #475569; text-transform: uppercase;">Reportes Seg.</td></tr>
-                                  <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 24px; font-weight: bold; color: #0A2B43; line-height: 1.1; padding-top: 2px;">{{SEG_REP_ACUM}}</td></tr>
-                                  <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #475569;">acumulados</td></tr>
+                                  <tr><td class="ica-tx-muted" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; font-weight: bold; color: #475569; text-transform: uppercase;">Reportes Seg.</td></tr>
+                                  <tr><td class="ica-tx-navy" style="font-family: Arial, Calibri, sans-serif; font-size: 24px; font-weight: bold; color: #0A2B43; line-height: 1.1; padding-top: 2px;">{{SEG_REP_ACUM}}</td></tr>
+                                  <tr><td class="ica-tx-muted" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #475569;">acumulados</td></tr>
                                 </table>
                               </td>
-                              <td width="58%" valign="middle" style="padding-left: 12px; font-family: Arial, Calibri, sans-serif; font-size: 11px; color: #334155; line-height: 1.55;">
-                                Mes ({{MES_ABR}}): <strong style="color: #0A2B43;">{{SEG_REP_MES}} rep.</strong><br />
-                                Por 100 trab.: <strong style="color: #0A2B43;">{{SEG_REP_X100}}</strong><br />
-                                Participaci&oacute;n ICA: <strong style="color: #1C2C5C;">{{SEG_PART_PCT}}</strong>
+                              <td class="ica-tx-slate" width="58%" valign="middle" style="padding-left: 12px; font-family: Arial, Calibri, sans-serif; font-size: 11px; color: #334155; line-height: 1.55;">
+                                Mes ({{MES_ABR}}): <strong class="ica-tx-navy" style="color: #0A2B43;">{{SEG_REP_MES}} rep.</strong><br />
+                                Por 100 trab.: <strong class="ica-tx-navy" style="color: #0A2B43;">{{SEG_REP_X100}}</strong><br />
+                                Participaci&oacute;n ICA: <strong class="ica-tx-deep" style="color: #1C2C5C;">{{SEG_PART_PCT}}</strong>
                               </td>
                             </tr>
                           </table>
@@ -370,24 +458,24 @@
 
           <!-- 6. COMPOSICIÓN DEL PORTAFOLIO PREVENTIVO -->
           <tr>
-            <td bgcolor="#F8FAFC" style="padding: 4px 28px 12px 28px; background-color: #F8FAFC;">
-              <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" bgcolor="#FFFFFF" style="width: 100%; background-color: #FFFFFF; border: 1px solid #D5DEE8; border-collapse: collapse;">
+            <td class="ica-bg-soft" bgcolor="#F8FAFC" style="padding: 4px 28px 12px 28px; background-color: #F8FAFC;">
+              <table class="ica-bg-white" role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" bgcolor="#FFFFFF" style="width: 100%; background-color: #FFFFFF; border: 1px solid #D5DEE8; border-collapse: collapse;">
                 <tr>
                   <td style="padding: 12px 18px;">
                     <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
                       <tr>
-                        <td style="font-family: Arial, Calibri, sans-serif; font-size: 11px; font-weight: bold; color: #0A2B43; padding-bottom: 6px;">
+                        <td class="ica-tx-navy" style="font-family: Arial, Calibri, sans-serif; font-size: 11px; font-weight: bold; color: #0A2B43; padding-bottom: 6px;">
                           Composici&oacute;n de Reportes de Alto Potencial ({{REP_TOTAL_ACUM}} acumulados)
                         </td>
-                        <td align="right" style="font-family: Arial, Calibri, sans-serif; font-size: 11px; color: #334155; padding-bottom: 6px;">
-                          <strong style="color: #007BC4;">Salud {{SAL_PART_PCT}}</strong> ({{SAL_REP_ACUM}}) &nbsp;&middot;&nbsp; <strong style="color: #1C2C5C;">Seguridad {{SEG_PART_PCT}}</strong> ({{SEG_REP_ACUM}})
+                        <td class="ica-tx-slate" align="right" style="font-family: Arial, Calibri, sans-serif; font-size: 11px; color: #334155; padding-bottom: 6px;">
+                          <strong class="ica-tx-blue" style="color: #007BC4;">Salud {{SAL_PART_PCT}}</strong> ({{SAL_REP_ACUM}}) &nbsp;&middot;&nbsp; <strong class="ica-tx-deep" style="color: #1C2C5C;">Seguridad {{SEG_PART_PCT}}</strong> ({{SEG_REP_ACUM}})
                         </td>
                       </tr>
                     </table>
                     <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
                       <tr>
-                        <td width="{{SAL_PART_INT}}%" height="10" bgcolor="#007BC4" style="width: {{SAL_PART_INT}}%; height: 10px; background-color: #007BC4; font-size: 1px; line-height: 10px; mso-line-height-rule: exactly;">&nbsp;</td>
-                        <td width="{{SEG_PART_INT}}%" height="10" bgcolor="#1C2C5C" style="width: {{SEG_PART_INT}}%; height: 10px; background-color: #1C2C5C; font-size: 1px; line-height: 10px; mso-line-height-rule: exactly;">&nbsp;</td>
+                        <td class="ica-bg-blue" width="{{SAL_PART_INT}}%" height="10" bgcolor="#007BC4" style="width: {{SAL_PART_INT}}%; height: 10px; background-color: #007BC4; font-size: 1px; line-height: 10px; mso-line-height-rule: exactly;">&nbsp;</td>
+                        <td class="ica-bg-deep" width="{{SEG_PART_INT}}%" height="10" bgcolor="#1C2C5C" style="width: {{SEG_PART_INT}}%; height: 10px; background-color: #1C2C5C; font-size: 1px; line-height: 10px; mso-line-height-rule: exactly;">&nbsp;</td>
                       </tr>
                     </table>
                   </td>
@@ -398,19 +486,19 @@
 
           <!-- 7. INFOGRAFÍA DE TENDENCIA RECIENTE (ÚLTIMOS 6 MESES) -->
           <tr>
-            <td bgcolor="#F8FAFC" style="padding: 0 28px 20px 28px; background-color: #F8FAFC;">
-              <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" bgcolor="#FFFFFF" style="width: 100%; background-color: #FFFFFF; border: 1px solid #D5DEE8; border-collapse: collapse;">
+            <td class="ica-bg-soft" bgcolor="#F8FAFC" style="padding: 0 28px 20px 28px; background-color: #F8FAFC;">
+              <table class="ica-bg-white" role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" bgcolor="#FFFFFF" style="width: 100%; background-color: #FFFFFF; border: 1px solid #D5DEE8; border-collapse: collapse;">
                 <tr>
                   <td style="padding: 13px 18px 10px 18px; border-bottom: 1px solid #E2E8F0;">
                     <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
                       <tr>
-                        <td valign="middle" style="font-family: Arial, Calibri, sans-serif; font-size: 13px; font-weight: bold; color: #0A2B43;">
+                        <td class="ica-tx-navy" valign="middle" style="font-family: Arial, Calibri, sans-serif; font-size: 13px; font-weight: bold; color: #0A2B43;">
                           Evoluci&oacute;n &Uacute;ltimos 6 Meses (Acumulado vs. Mensual)
                         </td>
                         <td align="right" valign="middle">
                           <table role="presentation" border="0" cellpadding="0" cellspacing="0" align="right" style="border-collapse: collapse;">
                             <tr>
-                              <td bgcolor="#FEF3C7" style="background-color: #FEF3C7; color: #92400E; font-family: Arial, Calibri, sans-serif; font-size: 10px; font-weight: bold; padding: 3px 8px;">
+                              <td class="ica-bg-amber" bgcolor="#FEF3C7" style="background-color: #FEF3C7; color: #92400E; font-family: Arial, Calibri, sans-serif; font-size: 10px; font-weight: bold; padding: 3px 8px;">
                                 {{HITO_META_LEYENDA}}
                               </td>
                             </tr>
@@ -422,11 +510,11 @@
                 </tr>
                 <tr>
                   <td style="padding: 10px 18px 14px 18px;">
-                    <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
+                    <table class="ica-6m-tbl" role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
                       <tr>
-                        <td width="13%" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; font-weight: bold; color: #475569; text-transform: uppercase; padding-bottom: 8px; border-bottom: 1px solid #E2E8F0;">Mes</td>
-                        <td width="43%" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; font-weight: bold; color: #007BC4; text-transform: uppercase; padding-bottom: 8px; padding-left: 8px; border-bottom: 1px solid #E2E8F0;">ICA Salud (Acum. / Mes / Meta)</td>
-                        <td width="44%" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; font-weight: bold; color: #1C2C5C; text-transform: uppercase; padding-bottom: 8px; padding-left: 12px; border-bottom: 1px solid #E2E8F0;">ICA Seguridad (Acum. / Mes / Meta)</td>
+                        <td class="ica-tx-muted" width="13%" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; font-weight: bold; color: #475569; text-transform: uppercase; padding-bottom: 8px; border-bottom: 1px solid #E2E8F0;">Mes</td>
+                        <td class="ica-tx-blue" width="43%" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; font-weight: bold; color: #007BC4; text-transform: uppercase; padding-bottom: 8px; padding-left: 8px; border-bottom: 1px solid #E2E8F0;">ICA Salud (Acum. / Mes / Meta)</td>
+                        <td class="ica-tx-deep" width="44%" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; font-weight: bold; color: #1C2C5C; text-transform: uppercase; padding-bottom: 8px; padding-left: 12px; border-bottom: 1px solid #E2E8F0;">ICA Seguridad (Acum. / Mes / Meta)</td>
                       </tr>
                       {{FILAS_6M_HTML}}
                     </table>
@@ -438,10 +526,10 @@
 
           <!-- 8. LECTURA ANALÍTICA -->
           <tr>
-            <td bgcolor="#FFFFFF" style="padding: 18px 28px; background-color: #FFFFFF; border-top: 1px solid #E2E8F0;">
+            <td class="ica-bg-white" bgcolor="#FFFFFF" style="padding: 18px 28px; background-color: #FFFFFF; border-top: 1px solid #E2E8F0;">
               <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
                 <tr>
-                  <td style="font-family: Arial, Calibri, sans-serif; font-size: 13px; font-weight: bold; color: #0A2B43; padding-bottom: 12px;">
+                  <td class="ica-tx-navy" style="font-family: Arial, Calibri, sans-serif; font-size: 13px; font-weight: bold; color: #0A2B43; padding-bottom: 12px;">
                     Lectura Anal&iacute;tica del Per&iacute;odo
                   </td>
                 </tr>
@@ -451,15 +539,15 @@
                       <tr>
                         <td width="342" valign="top" style="width: 48%; border-top: 2px solid #007BC4; padding-top: 10px;">
                           <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
-                            <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 11px; font-weight: bold; color: #007BC4; text-transform: uppercase; padding-bottom: 5px;">ICA Salud</td></tr>
-                            <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 12px; line-height: 1.55; color: #334155;">{{ANALISIS_SALUD}}</td></tr>
+                            <tr><td class="ica-tx-blue" style="font-family: Arial, Calibri, sans-serif; font-size: 11px; font-weight: bold; color: #007BC4; text-transform: uppercase; padding-bottom: 5px;">ICA Salud</td></tr>
+                            <tr><td class="ica-tx-slate" style="font-family: Arial, Calibri, sans-serif; font-size: 12px; line-height: 1.55; color: #334155;">{{ANALISIS_SALUD}}</td></tr>
                           </table>
                         </td>
                         <td width="20" style="width: 4%; font-size: 1px; line-height: 1px;">&nbsp;</td>
                         <td width="342" valign="top" style="width: 48%; border-top: 2px solid #1C2C5C; padding-top: 10px;">
                           <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
-                            <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 11px; font-weight: bold; color: #1C2C5C; text-transform: uppercase; padding-bottom: 5px;">ICA Seguridad</td></tr>
-                            <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 12px; line-height: 1.55; color: #334155;">{{ANALISIS_SEGURIDAD}}</td></tr>
+                            <tr><td class="ica-tx-deep" style="font-family: Arial, Calibri, sans-serif; font-size: 11px; font-weight: bold; color: #1C2C5C; text-transform: uppercase; padding-bottom: 5px;">ICA Seguridad</td></tr>
+                            <tr><td class="ica-tx-slate" style="font-family: Arial, Calibri, sans-serif; font-size: 12px; line-height: 1.55; color: #334155;">{{ANALISIS_SEGURIDAD}}</td></tr>
                           </table>
                         </td>
                       </tr>
@@ -475,17 +563,17 @@
 
           <!-- 10. MARCO NORMATIVO Y FÓRMULA -->
           <tr>
-            <td bgcolor="#F8FAFC" style="padding: 14px 28px; background-color: #F8FAFC; border-top: 1px solid #E2E8F0;">
+            <td class="ica-bg-soft" bgcolor="#F8FAFC" style="padding: 14px 28px; background-color: #F8FAFC; border-top: 1px solid #E2E8F0;">
               <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
                 <tr>
                   <td width="42%" valign="middle" style="padding-right: 12px; border-right: 1px solid #D5DEE8;">
                     <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
-                      <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 10px; font-weight: bold; color: #475569; text-transform: uppercase; letter-spacing: 0.4px;">F&oacute;rmula de C&aacute;lculo</td></tr>
-                      <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 13px; font-weight: bold; color: #0A2B43; padding-top: 4px;">ICA = <span style="color: #2166AC;">(CAP + HAP) &times; 1.000.000</span> / HH</td></tr>
+                      <tr><td class="ica-tx-muted" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; font-weight: bold; color: #475569; text-transform: uppercase; letter-spacing: 0.4px;">F&oacute;rmula de C&aacute;lculo</td></tr>
+                      <tr><td class="ica-tx-navy" style="font-family: Arial, Calibri, sans-serif; font-size: 13px; font-weight: bold; color: #0A2B43; padding-top: 4px;">ICA = <span class="ica-tx-formula" style="color: #2166AC;">(CAP + HAP) &times; 1.000.000</span> / HH</td></tr>
                     </table>
                   </td>
-                  <td width="58%" valign="middle" style="padding-left: 14px; font-family: Arial, Calibri, sans-serif; font-size: 11px; line-height: 1.45; color: #334155;">
-                    <strong style="color: #0A2B43;">Criterio Minera Centinela:</strong> Medici&oacute;n conforme al Est&aacute;ndar de Requisitos y Obligaciones de Seguridad y Salud Ocupacional para Empresas Contratistas. Solo se contabilizan hallazgos y cuasi accidentes de Alto Potencial con tareas creadas en SAP.
+                  <td class="ica-tx-slate" width="58%" valign="middle" style="padding-left: 14px; font-family: Arial, Calibri, sans-serif; font-size: 11px; line-height: 1.45; color: #334155;">
+                    <strong class="ica-tx-navy" style="color: #0A2B43;">Criterio Minera Centinela:</strong> Medici&oacute;n conforme al Est&aacute;ndar de Requisitos y Obligaciones de Seguridad y Salud Ocupacional para Empresas Contratistas. Solo se contabilizan hallazgos y cuasi accidentes de Alto Potencial con tareas creadas en SAP.
                   </td>
                 </tr>
               </table>
@@ -494,13 +582,13 @@
 
           <!-- 11. PIE DE FIRMA INSTITUCIONAL -->
           <tr>
-            <td bgcolor="#0A2B43" style="padding: 14px 28px; background-color: #0A2B43; color: #CBD5E1; font-family: Arial, Calibri, sans-serif; font-size: 11px; line-height: 1.5;">
+            <td class="ica-bg-navy ica-tx-foot" bgcolor="#0A2B43" style="padding: 14px 28px; background-color: #0A2B43; color: #CBD5E1; font-family: Arial, Calibri, sans-serif; font-size: 11px; line-height: 1.5;">
               <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
                 <tr>
-                  <td valign="middle" style="color: #CBD5E1;">
-                    <strong style="color: #FFFFFF;">&Aacute;rea de Prevenci&oacute;n de Riesgos / MASS</strong> &middot; Techint E&amp;C Chile &mdash; Contrato Centinela
+                  <td class="ica-tx-foot" valign="middle" style="color: #CBD5E1;">
+                    <strong class="ica-tx-white" style="color: #FFFFFF;">&Aacute;rea de Prevenci&oacute;n de Riesgos / MASS</strong> &middot; Techint E&amp;C Chile &mdash; Contrato Centinela
                   </td>
-                  <td valign="middle" align="right" style="color: #8CC83C; font-weight: bold;">
+                  <td class="ica-tx-lime" valign="middle" align="right" style="color: #8CC83C; font-weight: bold;">
                     KPI Sustentabilidad Centinela
                   </td>
                 </tr>

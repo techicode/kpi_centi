@@ -1,0 +1,1459 @@
+{
+  "name": "c7d41e82-9a3b-4f65-8d12-3b7e9a5c1f40",
+  "id": "/providers/Microsoft.Flow/flows/c7d41e82-9a3b-4f65-8d12-3b7e9a5c1f40",
+  "type": "Microsoft.Flow/flows",
+  "properties": {
+    "apiId": "/providers/Microsoft.PowerApps/apis/shared_logicflows",
+    "displayName": "Resolicitar_Libre_Deuda",
+    "definition": {
+      "metadata": {
+        "workflowEntityId": null,
+        "processAdvisorMetadata": null,
+        "flowChargedByPaygo": null,
+        "flowclientsuspensionreason": "None",
+        "flowclientsuspensiontime": null,
+        "flowclientsuspensionreasondetails": null,
+        "creator": {
+          "id": "5755d397-4ef3-46e9-a0c8-6527f5072485",
+          "type": "User",
+          "tenantId": "4bcc43e4-aa52-413f-b308-6d2c7d119d8c"
+        },
+        "provisioningMethod": "FromDefinition",
+        "failureAlertSubscription": true,
+        "clientLastModifiedTime": "2026-12-08T13:00:00.0000000Z",
+        "lastModifiedBy": "5755d397-4ef3-46e9-a0c8-6527f5072485",
+        "connectionKeySavedTimeKey": "2026-12-08T13:00:00.0000000Z",
+        "creationSource": "Portal",
+        "modifiedSources": "Portal"
+      },
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "915b10c6-bfa2-5b07-8cdb-23f4a5d4bab4"
+          },
+          "type": "Request",
+          "kind": "PowerAppV2",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "number": {
+                  "title": "ID_Solicitud",
+                  "type": "number",
+                  "x-ms-dynamically-added": true,
+                  "description": "ID del registro en Libre_Adeudo",
+                  "x-ms-content-hint": "NUMBER"
+                }
+              },
+              "required": [
+                "number"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "Obtener_Destinatarios": {
+          "runAfter": {
+            "Responder_a_PowerApp": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "fde302d7-a16f-51f7-a8cf-05ef2e2c15ed"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "dataset": "https://techintingenieria.sharepoint.com/sites/P__CL_CENTINELA",
+              "table": "Config_Destinatarios",
+              "$filter": "Activo eq 1"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "GetItems"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Resolver_Destinatarios": {
+          "actions": {
+            "Filtrar_Dest_Sistemas": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "cd4dfaab-2069-510f-b2f4-cd4585f6525c"
+              },
+              "type": "Query",
+              "inputs": {
+                "from": "@outputs('Obtener_Destinatarios')?['body/value']",
+                "where": "@and(equals(item()?['Area_Tipo/Value'], 'Sistemas'), not(empty(item()?['Correo'])))"
+              }
+            },
+            "Select_Dest_Sistemas": {
+              "runAfter": {
+                "Filtrar_Dest_Sistemas": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "5092442d-bd25-58f2-88ff-e551d59616da"
+              },
+              "type": "Select",
+              "inputs": {
+                "from": "@body('Filtrar_Dest_Sistemas')",
+                "select": "@toLower(trim(item()?['Correo']))"
+              }
+            },
+            "Dest_Sistemas": {
+              "runAfter": {
+                "Select_Dest_Sistemas": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "31e788d4-1774-5794-82af-73d8fbe6ecaf"
+              },
+              "type": "Compose",
+              "inputs": "@join(union(body('Select_Dest_Sistemas'), body('Select_Dest_Sistemas')), ';')"
+            },
+            "Filtrar_Dest_Finanzas": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "83b74866-7e2c-5619-8d25-79f80edc0354"
+              },
+              "type": "Query",
+              "inputs": {
+                "from": "@outputs('Obtener_Destinatarios')?['body/value']",
+                "where": "@and(equals(item()?['Area_Tipo/Value'], 'Finanzas'), not(empty(item()?['Correo'])))"
+              }
+            },
+            "Select_Dest_Finanzas": {
+              "runAfter": {
+                "Filtrar_Dest_Finanzas": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "c66dc153-03e7-5bd9-90c7-8830828bc7d5"
+              },
+              "type": "Select",
+              "inputs": {
+                "from": "@body('Filtrar_Dest_Finanzas')",
+                "select": "@toLower(trim(item()?['Correo']))"
+              }
+            },
+            "Dest_Finanzas": {
+              "runAfter": {
+                "Select_Dest_Finanzas": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "ee5548a8-a6a8-57ac-8898-6427cf8a7271"
+              },
+              "type": "Compose",
+              "inputs": "@join(union(body('Select_Dest_Finanzas'), body('Select_Dest_Finanzas')), ';')"
+            },
+            "Filtrar_Dest_Bodega": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "6df32b90-4738-5cc2-adaa-9a1fd3c30e09"
+              },
+              "type": "Query",
+              "inputs": {
+                "from": "@outputs('Obtener_Destinatarios')?['body/value']",
+                "where": "@and(equals(item()?['Area_Tipo/Value'], 'Bodega'), not(empty(item()?['Correo'])))"
+              }
+            },
+            "Select_Dest_Bodega": {
+              "runAfter": {
+                "Filtrar_Dest_Bodega": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "a3dff5d6-ce92-5e13-a31b-ae7c543df01c"
+              },
+              "type": "Select",
+              "inputs": {
+                "from": "@body('Filtrar_Dest_Bodega')",
+                "select": "@toLower(trim(item()?['Correo']))"
+              }
+            },
+            "Dest_Bodega": {
+              "runAfter": {
+                "Select_Dest_Bodega": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "c41bbec1-b34c-5e5d-8d93-419a23a7e621"
+              },
+              "type": "Compose",
+              "inputs": "@join(union(body('Select_Dest_Bodega'), body('Select_Dest_Bodega')), ';')"
+            },
+            "Filtrar_Dest_RRHH_Alertas": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "1094acde-ef21-5b5d-8e99-9b3fbe3d318f"
+              },
+              "type": "Query",
+              "inputs": {
+                "from": "@outputs('Obtener_Destinatarios')?['body/value']",
+                "where": "@and(equals(item()?['Area_Tipo/Value'], 'RRHH_Alertas'), not(empty(item()?['Correo'])))"
+              }
+            },
+            "Select_Dest_RRHH_Alertas": {
+              "runAfter": {
+                "Filtrar_Dest_RRHH_Alertas": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "b4698a3b-b997-56e1-bdd0-aae43346e4b7"
+              },
+              "type": "Select",
+              "inputs": {
+                "from": "@body('Filtrar_Dest_RRHH_Alertas')",
+                "select": "@toLower(trim(item()?['Correo']))"
+              }
+            },
+            "Dest_RRHH_Alertas": {
+              "runAfter": {
+                "Select_Dest_RRHH_Alertas": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "4c72c500-991f-567c-8dfe-3fb6749ff305"
+              },
+              "type": "Compose",
+              "inputs": "@join(union(body('Select_Dest_RRHH_Alertas'), body('Select_Dest_RRHH_Alertas')), ';')"
+            },
+            "Filtrar_Dest_RRHH_Cierre": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "bae1876b-06d5-5626-a490-09f819760d6b"
+              },
+              "type": "Query",
+              "inputs": {
+                "from": "@outputs('Obtener_Destinatarios')?['body/value']",
+                "where": "@and(equals(item()?['Area_Tipo/Value'], 'RRHH_Cierre'), not(empty(item()?['Correo'])))"
+              }
+            },
+            "Select_Dest_RRHH_Cierre": {
+              "runAfter": {
+                "Filtrar_Dest_RRHH_Cierre": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "7858e8af-bfb8-5cbc-8950-ed3699ccf3a4"
+              },
+              "type": "Select",
+              "inputs": {
+                "from": "@body('Filtrar_Dest_RRHH_Cierre')",
+                "select": "@toLower(trim(item()?['Correo']))"
+              }
+            },
+            "Dest_RRHH_Cierre": {
+              "runAfter": {
+                "Select_Dest_RRHH_Cierre": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "5d4168c1-121a-57e5-ae70-2bb7b24968fc"
+              },
+              "type": "Compose",
+              "inputs": "@join(union(body('Select_Dest_RRHH_Cierre'), body('Select_Dest_RRHH_Cierre')), ';')"
+            }
+          },
+          "runAfter": {
+            "Obtener_Destinatarios": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "f728e606-2a18-52ba-b55e-f0222d48249d"
+          },
+          "type": "Scope"
+        },
+        "Validar_Destinatarios": {
+          "actions": {},
+          "runAfter": {
+            "Resolver_Destinatarios": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Terminar_sin_destinatarios": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "77a369a8-0200-5c48-bdf0-334607151d01"
+                },
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Failed",
+                  "runError": {
+                    "code": "MISSING_RECIPIENTS",
+                    "message": "Una o más categorías en Config_Destinatarios no tienen correos activos. Verifique la lista en SharePoint."
+                  }
+                }
+              }
+            }
+          },
+          "expression": {
+            "and": [
+              {
+                "not": {
+                  "equals": [
+                    "@outputs('Dest_Sistemas')",
+                    ""
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "equals": [
+                    "@outputs('Dest_Finanzas')",
+                    ""
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "equals": [
+                    "@outputs('Dest_Bodega')",
+                    ""
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "equals": [
+                    "@outputs('Dest_RRHH_Alertas')",
+                    ""
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "equals": [
+                    "@outputs('Dest_RRHH_Cierre')",
+                    ""
+                  ]
+                }
+              }
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "674e8132-e144-5ad5-ac36-5430ab17b438"
+          },
+          "type": "If"
+        },
+        "Obtener_elemento": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "2f1f6069-f842-56e6-8ffe-af25909a1d40"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "dataset": "https://techintingenieria.sharepoint.com/sites/P__CL_CENTINELA",
+              "table": "d7108c90-c68e-476b-9252-5d928f06b059",
+              "id": "@triggerBody()['number']"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "GetItem"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Config_Timeouts": {
+          "runAfter": {
+            "Obtener_elemento": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "1ac42494-4531-5de1-ba3e-4fa87aaf2cd2"
+          },
+          "type": "Compose",
+          "inputs": {
+            "Almacen": "PT3M",
+            "Finanzas": "PT4M",
+            "Sistemas": "PT5M",
+            "Almacen_Prod": "@concat('PT', string(max(120, sub(2880, div(sub(ticks(utcNow()), ticks(outputs('Obtener_elemento')?['body/Created'])), 600000000)))), 'M')",
+            "Finanzas_Prod": "@concat('PT', string(add(max(120, sub(2880, div(sub(ticks(utcNow()), ticks(outputs('Obtener_elemento')?['body/Created'])), 600000000))), 1)), 'M')",
+            "Sistemas_Prod": "@concat('PT', string(add(max(120, sub(2880, div(sub(ticks(utcNow()), ticks(outputs('Obtener_elemento')?['body/Created'])), 600000000))), 2)), 'M')"
+          }
+        },
+        "Reiniciar_areas_rechazadas": {
+          "runAfter": {
+            "Config_Timeouts": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "035cb500-1bd5-5918-94a4-6563fcbf7c6f"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "dataset": "https://techintingenieria.sharepoint.com/sites/P__CL_CENTINELA",
+              "table": "d7108c90-c68e-476b-9252-5d928f06b059",
+              "id": "@outputs('Obtener_elemento')?['body/ID']",
+              "item/RUT": "@outputs('Obtener_elemento')?['body/RUT']",
+              "item/Estado_Proceso/Value": "En Proceso",
+              "item/Estado_Sistemas/Value": "@if(equals(outputs('Obtener_elemento')?['body/Estado_Sistemas/Value'], 'Rechazado'), 'Pendiente', outputs('Obtener_elemento')?['body/Estado_Sistemas/Value'])",
+              "item/Estado_Finanzas/Value": "@if(equals(outputs('Obtener_elemento')?['body/Estado_Finanzas/Value'], 'Rechazado'), 'Pendiente', outputs('Obtener_elemento')?['body/Estado_Finanzas/Value'])",
+              "item/Estado_Bodega/Value": "@if(equals(outputs('Obtener_elemento')?['body/Estado_Bodega/Value'], 'Rechazado'), 'Pendiente', outputs('Obtener_elemento')?['body/Estado_Bodega/Value'])"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "PatchItem"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Responder_a_PowerApp": {
+          "runAfter": {
+            "Reiniciar_areas_rechazadas": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "80861480-34cb-53e2-b5f5-a18d10fdbf33"
+          },
+          "type": "Response",
+          "kind": "PowerApp",
+          "inputs": {
+            "statusCode": 200,
+            "body": {
+              "estado": "En Proceso",
+              "id_solicitud": "@outputs('Obtener_elemento')?['body/ID']"
+            },
+            "schema": {
+              "type": "object",
+              "properties": {
+                "estado": {
+                  "title": "Estado",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "id_solicitud": {
+                  "title": "ID_Solicitud",
+                  "x-ms-dynamically-added": true,
+                  "type": "number"
+                }
+              }
+            }
+          }
+        },
+        "Evaluar_resolicitud_Sistemas": {
+          "runAfter": {
+            "Validar_Destinatarios": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "2c3ed169-7e48-5748-968c-31f4661260dc"
+          },
+          "type": "If",
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@outputs('Obtener_elemento')?['body/Estado_Sistemas/Value']",
+                  "Rechazado"
+                ]
+              }
+            ]
+          },
+          "actions": {
+            "Iniciar_y_esperar_aprobación_Sistemas": {
+              "runAfter": {},
+              "limit": {
+                "timeout": "PT5M"
+              },
+              "metadata": {
+                "operationMetadataId": "d45c11ae-a5cf-534f-86c7-3e1c3682b193"
+              },
+              "type": "OpenApiConnectionWebhook",
+              "inputs": {
+                "parameters": {
+                  "approvalType": "CustomResponse",
+                  "WebhookApprovalCreationInput/responseOptions": [
+                    "Liberar",
+                    "No Liberar"
+                  ],
+                  "WebhookApprovalCreationInput/title": "RE-SOLICITUD Libre Deuda (Sistemas): @{outputs('Obtener_elemento')?['body/Nombre']}",
+                  "WebhookApprovalCreationInput/assignedTo": "@outputs('Dest_Sistemas')",
+                  "WebhookApprovalCreationInput/details": "## Re-solicitud de Liberación para el área de Sistemas\nRR.HH. ha gestionado las observaciones previas y solicita una nueva revisión para liberar al siguiente trabajador:\n\n---\n* **Nombre:** @{outputs('Obtener_elemento')?['body/Nombre']}\n* **RUT:** @{outputs('Obtener_elemento')?['body/RUT']}\n* **Cargo:** @{outputs('Obtener_elemento')?['body/Cargo']}\n* **Lugar de Desvinculación:** @{outputs('Obtener_elemento')?['body/Lugar_Desvinculacion/Value']}\n* **Observación de rechazo anterior:** @{outputs('Obtener_elemento')?['body/Comentario_Sistemas']}\n---\n\n**Acción requerida:**\nPor favor, verifique nuevamente sus registros e indique si el trabajador aún mantiene equipos o accesos pendientes.\nSi selecciona **No Liberar**, es obligatorio ingresar el detalle en la caja de comentarios.",
+                  "WebhookApprovalCreationInput/requestor": "sistema.centinela@techint.com",
+                  "WebhookApprovalCreationInput/enableNotifications": true,
+                  "WebhookApprovalCreationInput/enableReassignment": false
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_approvals",
+                  "connectionName": "shared_approvals",
+                  "operationId": "StartAndWaitForAnApproval"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Condición_Sistemas": {
+              "runAfter": {
+                "Iniciar_y_esperar_aprobación_Sistemas": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "727e08f5-e278-5013-be58-b4aa2728df71"
+              },
+              "type": "If",
+              "expression": {
+                "and": [
+                  {
+                    "equals": [
+                      "@outputs('Iniciar_y_esperar_aprobación_Sistemas')?['body/outcome']",
+                      "Liberar"
+                    ]
+                  }
+                ]
+              },
+              "actions": {
+                "For_each_Liberar_Sistemas": {
+                  "foreach": "@outputs('Iniciar_y_esperar_aprobación_Sistemas')?['body/responses']",
+                  "metadata": {
+                    "operationMetadataId": "f69f8254-946e-5265-8482-98c58c786c04"
+                  },
+                  "type": "Foreach",
+                  "actions": {
+                    "Actualizar_aprobación_Sistemas": {
+                      "metadata": {
+                        "operationMetadataId": "aea909c0-18e3-5379-a720-5789d5a5248d"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "parameters": {
+                          "dataset": "https://techintingenieria.sharepoint.com/sites/P__CL_CENTINELA",
+                          "table": "d7108c90-c68e-476b-9252-5d928f06b059",
+                          "id": "@outputs('Obtener_elemento')?['body/ID']",
+                          "item/RUT": "@outputs('Obtener_elemento')?['body/RUT']",
+                          "item/Estado_Sistemas/Value": "Liberado",
+                          "item/Aprobador_Sistemas": "@items('For_each_Liberar_Sistemas')?['responder/email']",
+                          "item/Fecha_Sistemas": "@outputs('Iniciar_y_esperar_aprobación_Sistemas')?['body/completionDate']",
+                          "item/Comentario_Sistemas": "@coalesce(items('For_each_Liberar_Sistemas')?['comments'], '')"
+                        },
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                          "connectionName": "shared_sharepointonline",
+                          "operationId": "PatchItem"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    }
+                  }
+                }
+              },
+              "else": {
+                "actions": {
+                  "For_each_Rechazar_Sistemas": {
+                    "foreach": "@outputs('Iniciar_y_esperar_aprobación_Sistemas')?['body/responses']",
+                    "metadata": {
+                      "operationMetadataId": "96e6fb99-822e-5b26-b424-d9efbd465cc5"
+                    },
+                    "type": "Foreach",
+                    "actions": {
+                      "Actualizar_Rechazo_Sistemas": {
+                        "metadata": {
+                          "operationMetadataId": "5e457570-0e27-592c-883b-82029854b493"
+                        },
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "parameters": {
+                            "dataset": "https://techintingenieria.sharepoint.com/sites/P__CL_CENTINELA",
+                            "table": "d7108c90-c68e-476b-9252-5d928f06b059",
+                            "id": "@outputs('Obtener_elemento')?['body/ID']",
+                            "item/RUT": "@outputs('Obtener_elemento')?['body/RUT']",
+                            "item/Estado_Sistemas/Value": "Rechazado",
+                            "item/Aprobador_Sistemas": "@items('For_each_Rechazar_Sistemas')?['responder/email']",
+                            "item/Fecha_Sistemas": "@outputs('Iniciar_y_esperar_aprobación_Sistemas')?['body/completionDate']",
+                            "item/Comentario_Sistemas": "@coalesce(items('For_each_Rechazar_Sistemas')?['comments'], '')"
+                          },
+                          "host": {
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                            "connectionName": "shared_sharepointonline",
+                            "operationId": "PatchItem"
+                          },
+                          "authentication": "@parameters('$authentication')"
+                        }
+                      },
+                      "Correo_alerta_Rechazo_Sistemas": {
+                        "runAfter": {
+                          "Actualizar_Rechazo_Sistemas": [
+                            "Succeeded"
+                          ]
+                        },
+                        "metadata": {
+                          "operationMetadataId": "7efe0379-c1a0-5bc6-8b21-4b7330e55352"
+                        },
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "parameters": {
+                            "emailMessage/To": "@outputs('Dest_RRHH_Alertas')",
+                            "emailMessage/Subject": "ALERTA: Rechazo en Re-solicitud Libre Deuda (Sistemas) - [@{outputs('Actualizar_Rechazo_Sistemas')?['body/Nombre']}]",
+                            "emailMessage/Body": "<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"background-color: #f5f5f5; width: 100%;\">\n    <tbody>\n        <tr>\n            <td>\n                <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"background-color: #ffffff; margin-top: 20px; margin-bottom: 20px; max-width: 800px; width: 100%;\">\n                    <tbody>\n                        <tr>\n                            <td style=\"padding: 22.5pt 37.5pt 22.5pt 37.5pt;\">\n                                <p style=\"text-align: center; font-size: 21pt; font-family: Calibri, sans-serif; color: #8CC83C; font-weight: bold; margin: 0;\">\n                                    Alerta de Rechazo en Re-solicitud de Libre Deuda\n                                </p>\n                                <p style=\"font-size: 11pt; line-height: 18pt;\">&nbsp;</p>\n                                <p style=\"font-size: 11pt; color: black; font-family: Calibri, sans-serif; margin-bottom: 15px;\">\n                                    Estimados, <br><br>\n                                    El área de <strong>Sistemas</strong> ha mantenido o registrado un nuevo rechazo en la re-solicitud de liberación del siguiente trabajador:\n                                </p>\n                                <div style=\"background-color: #fff8f8; border-left: 4px solid #cc0000; padding: 15px; margin-bottom: 20px;\">\n                                    <p style=\"font-size: 11pt; color: black; font-family: Calibri, sans-serif; margin: 0 0 5px 0;\">\n                                        <strong>Trabajador:</strong> @{outputs('Actualizar_Rechazo_Sistemas')?['body/Nombre']}\n                                    </p>\n                                    <p style=\"font-size: 11pt; color: black; font-family: Calibri, sans-serif; margin: 0 0 5px 0;\">\n                                        <strong>RUT:</strong> @{outputs('Actualizar_Rechazo_Sistemas')?['body/RUT']}\n                                    </p>\n                                    <p style=\"font-size: 11pt; color: black; font-family: Calibri, sans-serif; margin: 0 0 5px 0;\">\n                                        <strong>Área que rechaza:</strong> Sistemas\n                                    </p>\n                                    <p style=\"font-size: 11pt; color: black; font-family: Calibri, sans-serif; margin: 0 0 15px 0;\">\n                                        <strong>Rechazado por:</strong> @{outputs('Actualizar_Rechazo_Sistemas')?['body/Aprobador_Sistemas']}\n                                    </p>\n                                    <p style=\"font-size: 11pt; color: #cc0000; font-family: Calibri, sans-serif; margin: 0 0 5px 0;\">\n                                        <strong>Motivo del rechazo:</strong>\n                                    </p>\n                                    <p style=\"font-size: 11pt; color: black; font-family: Calibri, sans-serif; font-style: italic; margin: 0;\">\n                                        \"@{outputs('Actualizar_Rechazo_Sistemas')?['body/Comentario_Sistemas']}\"\n                                    </p>\n                                </div>\n                                <p style=\"font-size: 11pt; color: black; font-family: Calibri, sans-serif;\">\n                                    Por favor, gestione la regularización pendiente o evalúe el cierre correspondiente desde la aplicación Centinela.\n                                </p>\n                                <p style=\"font-size: 11pt; line-height: 18pt;\">&nbsp;</p>\n                                <p style=\"font-size: 11pt; color: black; font-weight: bold; font-family: Calibri, sans-serif; margin: 0;\">Atentamente,</p>\n                                <p style=\"font-size: 11pt; color: black; font-weight: bold; font-family: Calibri, sans-serif; margin: 0;\">Departamento de Sistemas</p>\n                                <p style=\"font-size: 11pt; color: black; font-weight: bold; font-family: Calibri, sans-serif; margin: 0;\">Techint E&amp;C Chile</p>\n                            </td>\n                        </tr>\n                    </tbody>\n                </table>\n            </td>\n        </tr>\n    </tbody>\n</table>",
+                            "emailMessage/From": "sistema.centinela@techint.com",
+                            "emailMessage/Importance": "Normal"
+                          },
+                          "host": {
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                            "connectionName": "shared_office365",
+                            "operationId": "SendEmailV2"
+                          },
+                          "authentication": "@parameters('$authentication')"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "Actualizar_Sistemas_por_Timeout": {
+              "runAfter": {
+                "Iniciar_y_esperar_aprobación_Sistemas": [
+                  "TimedOut"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "ee05d526-8021-5b43-a724-ebdb90bf9c33"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "dataset": "https://techintingenieria.sharepoint.com/sites/P__CL_CENTINELA",
+                  "table": "d7108c90-c68e-476b-9252-5d928f06b059",
+                  "id": "@outputs('Obtener_elemento')?['body/ID']",
+                  "item/RUT": "@outputs('Obtener_elemento')?['body/RUT']",
+                  "item/Estado_Sistemas/Value": "Liberado",
+                  "item/Aprobador_Sistemas": "",
+                  "item/Fecha_Sistemas": "@utcNow()",
+                  "item/Comentario_Sistemas": "Liberación automática por tiempo agotado (48h)"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "connectionName": "shared_sharepointonline",
+                  "operationId": "PatchItem"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "else": {
+            "actions": {}
+          }
+        },
+        "Evaluar_resolicitud_Finanzas": {
+          "runAfter": {
+            "Validar_Destinatarios": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "8d8cc3e2-51c6-599c-a2b6-2b69889bc05e"
+          },
+          "type": "If",
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@outputs('Obtener_elemento')?['body/Estado_Finanzas/Value']",
+                  "Rechazado"
+                ]
+              }
+            ]
+          },
+          "actions": {
+            "Iniciar_y_esperar_aprobación_Finanzas": {
+              "runAfter": {},
+              "limit": {
+                "timeout": "PT4M"
+              },
+              "metadata": {
+                "operationMetadataId": "b2bc0411-7c45-535c-a496-fce6a12bfd90"
+              },
+              "type": "OpenApiConnectionWebhook",
+              "inputs": {
+                "parameters": {
+                  "approvalType": "CustomResponse",
+                  "WebhookApprovalCreationInput/responseOptions": [
+                    "Liberar",
+                    "No Liberar"
+                  ],
+                  "WebhookApprovalCreationInput/title": "RE-SOLICITUD Libre Deuda (Finanzas): @{outputs('Obtener_elemento')?['body/Nombre']}",
+                  "WebhookApprovalCreationInput/assignedTo": "@outputs('Dest_Finanzas')",
+                  "WebhookApprovalCreationInput/details": "## Re-solicitud de Liberación para el área de Finanzas\nRR.HH. ha gestionado las observaciones previas y solicita una nueva revisión para liberar al siguiente trabajador:\n\n---\n* **Nombre:** @{outputs('Obtener_elemento')?['body/Nombre']}\n* **RUT:** @{outputs('Obtener_elemento')?['body/RUT']}\n* **Cargo:** @{outputs('Obtener_elemento')?['body/Cargo']}\n* **Lugar de Desvinculación:** @{outputs('Obtener_elemento')?['body/Lugar_Desvinculacion/Value']}\n* **Observación de rechazo anterior:** @{outputs('Obtener_elemento')?['body/Comentario_Finanzas']}\n---\n\n**Acción requerida:**\nPor favor, verifique nuevamente sus registros e indique si el trabajador aún mantiene rendiciones o deudas pendientes.\nSi selecciona **No Liberar**, es obligatorio ingresar el detalle en la caja de comentarios.",
+                  "WebhookApprovalCreationInput/requestor": "sistema.centinela@techint.com",
+                  "WebhookApprovalCreationInput/enableNotifications": true,
+                  "WebhookApprovalCreationInput/enableReassignment": false
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_approvals",
+                  "connectionName": "shared_approvals",
+                  "operationId": "StartAndWaitForAnApproval"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Condición_Finanzas": {
+              "runAfter": {
+                "Iniciar_y_esperar_aprobación_Finanzas": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "915d0ca6-453f-543c-9aeb-7bf5e47c9dc6"
+              },
+              "type": "If",
+              "expression": {
+                "and": [
+                  {
+                    "equals": [
+                      "@outputs('Iniciar_y_esperar_aprobación_Finanzas')?['body/outcome']",
+                      "Liberar"
+                    ]
+                  }
+                ]
+              },
+              "actions": {
+                "For_each_Liberar_Finanzas": {
+                  "foreach": "@outputs('Iniciar_y_esperar_aprobación_Finanzas')?['body/responses']",
+                  "metadata": {
+                    "operationMetadataId": "1cb0e020-8133-54e1-bd8f-aa2ea60d75f6"
+                  },
+                  "type": "Foreach",
+                  "actions": {
+                    "Actualizar_aprobación_Finanzas": {
+                      "metadata": {
+                        "operationMetadataId": "e4df7e05-80f1-50fb-a3d3-78185c230177"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "parameters": {
+                          "dataset": "https://techintingenieria.sharepoint.com/sites/P__CL_CENTINELA",
+                          "table": "d7108c90-c68e-476b-9252-5d928f06b059",
+                          "id": "@outputs('Obtener_elemento')?['body/ID']",
+                          "item/RUT": "@outputs('Obtener_elemento')?['body/RUT']",
+                          "item/Estado_Finanzas/Value": "Liberado",
+                          "item/Aprobador_Finanzas": "@items('For_each_Liberar_Finanzas')?['responder/email']",
+                          "item/Fecha_Finanzas": "@outputs('Iniciar_y_esperar_aprobación_Finanzas')?['body/completionDate']",
+                          "item/Comentario_Finanzas": "@coalesce(items('For_each_Liberar_Finanzas')?['comments'], '')"
+                        },
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                          "connectionName": "shared_sharepointonline",
+                          "operationId": "PatchItem"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    }
+                  }
+                }
+              },
+              "else": {
+                "actions": {
+                  "For_each_Rechazar_Finanzas": {
+                    "foreach": "@outputs('Iniciar_y_esperar_aprobación_Finanzas')?['body/responses']",
+                    "metadata": {
+                      "operationMetadataId": "57011a19-6f0f-5d62-9c8a-f76dacaaf0a7"
+                    },
+                    "type": "Foreach",
+                    "actions": {
+                      "Actualizar_Rechazo_Finanzas": {
+                        "metadata": {
+                          "operationMetadataId": "7a27a8ac-9367-5aeb-9c73-2b482b8a36c7"
+                        },
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "parameters": {
+                            "dataset": "https://techintingenieria.sharepoint.com/sites/P__CL_CENTINELA",
+                            "table": "d7108c90-c68e-476b-9252-5d928f06b059",
+                            "id": "@outputs('Obtener_elemento')?['body/ID']",
+                            "item/RUT": "@outputs('Obtener_elemento')?['body/RUT']",
+                            "item/Estado_Finanzas/Value": "Rechazado",
+                            "item/Aprobador_Finanzas": "@items('For_each_Rechazar_Finanzas')?['responder/email']",
+                            "item/Fecha_Finanzas": "@outputs('Iniciar_y_esperar_aprobación_Finanzas')?['body/completionDate']",
+                            "item/Comentario_Finanzas": "@coalesce(items('For_each_Rechazar_Finanzas')?['comments'], '')"
+                          },
+                          "host": {
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                            "connectionName": "shared_sharepointonline",
+                            "operationId": "PatchItem"
+                          },
+                          "authentication": "@parameters('$authentication')"
+                        }
+                      },
+                      "Correo_alerta_Rechazo_Finanzas": {
+                        "runAfter": {
+                          "Actualizar_Rechazo_Finanzas": [
+                            "Succeeded"
+                          ]
+                        },
+                        "metadata": {
+                          "operationMetadataId": "7bed7bfc-b3c6-550e-a0f4-c6c9530c4572"
+                        },
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "parameters": {
+                            "emailMessage/To": "@outputs('Dest_RRHH_Alertas')",
+                            "emailMessage/Subject": "ALERTA: Rechazo en Re-solicitud Libre Deuda (Finanzas) - [@{outputs('Actualizar_Rechazo_Finanzas')?['body/Nombre']}]",
+                            "emailMessage/Body": "<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"background-color: #f5f5f5; width: 100%;\">\n    <tbody>\n        <tr>\n            <td>\n                <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"background-color: #ffffff; margin-top: 20px; margin-bottom: 20px; max-width: 800px; width: 100%;\">\n                    <tbody>\n                        <tr>\n                            <td style=\"padding: 22.5pt 37.5pt 22.5pt 37.5pt;\">\n                                <p style=\"text-align: center; font-size: 21pt; font-family: Calibri, sans-serif; color: #8CC83C; font-weight: bold; margin: 0;\">\n                                    Alerta de Rechazo en Re-solicitud de Libre Deuda\n                                </p>\n                                <p style=\"font-size: 11pt; line-height: 18pt;\">&nbsp;</p>\n                                <p style=\"font-size: 11pt; color: black; font-family: Calibri, sans-serif; margin-bottom: 15px;\">\n                                    Estimados, <br><br>\n                                    El área de <strong>Finanzas</strong> ha mantenido o registrado un nuevo rechazo en la re-solicitud de liberación del siguiente trabajador:\n                                </p>\n                                <div style=\"background-color: #fff8f8; border-left: 4px solid #cc0000; padding: 15px; margin-bottom: 20px;\">\n                                    <p style=\"font-size: 11pt; color: black; font-family: Calibri, sans-serif; margin: 0 0 5px 0;\">\n                                        <strong>Trabajador:</strong> @{outputs('Actualizar_Rechazo_Finanzas')?['body/Nombre']}\n                                    </p>\n                                    <p style=\"font-size: 11pt; color: black; font-family: Calibri, sans-serif; margin: 0 0 5px 0;\">\n                                        <strong>RUT:</strong> @{outputs('Actualizar_Rechazo_Finanzas')?['body/RUT']}\n                                    </p>\n                                    <p style=\"font-size: 11pt; color: black; font-family: Calibri, sans-serif; margin: 0 0 5px 0;\">\n                                        <strong>Área que rechaza:</strong> Finanzas\n                                    </p>\n                                    <p style=\"font-size: 11pt; color: black; font-family: Calibri, sans-serif; margin: 0 0 15px 0;\">\n                                        <strong>Rechazado por:</strong> @{outputs('Actualizar_Rechazo_Finanzas')?['body/Aprobador_Finanzas']}\n                                    </p>\n                                    <p style=\"font-size: 11pt; color: #cc0000; font-family: Calibri, sans-serif; margin: 0 0 5px 0;\">\n                                        <strong>Motivo del rechazo:</strong>\n                                    </p>\n                                    <p style=\"font-size: 11pt; color: black; font-family: Calibri, sans-serif; font-style: italic; margin: 0;\">\n                                        \"@{outputs('Actualizar_Rechazo_Finanzas')?['body/Comentario_Finanzas']}\"\n                                    </p>\n                                </div>\n                                <p style=\"font-size: 11pt; color: black; font-family: Calibri, sans-serif;\">\n                                    Por favor, gestione la regularización pendiente o evalúe el cierre correspondiente desde la aplicación Centinela.\n                                </p>\n                                <p style=\"font-size: 11pt; line-height: 18pt;\">&nbsp;</p>\n                                <p style=\"font-size: 11pt; color: black; font-weight: bold; font-family: Calibri, sans-serif; margin: 0;\">Atentamente,</p>\n                                <p style=\"font-size: 11pt; color: black; font-weight: bold; font-family: Calibri, sans-serif; margin: 0;\">Departamento de Finanzas</p>\n                                <p style=\"font-size: 11pt; color: black; font-weight: bold; font-family: Calibri, sans-serif; margin: 0;\">Techint E&amp;C Chile</p>\n                            </td>\n                        </tr>\n                    </tbody>\n                </table>\n            </td>\n        </tr>\n    </tbody>\n</table>",
+                            "emailMessage/From": "sistema.centinela@techint.com",
+                            "emailMessage/Importance": "Normal"
+                          },
+                          "host": {
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                            "connectionName": "shared_office365",
+                            "operationId": "SendEmailV2"
+                          },
+                          "authentication": "@parameters('$authentication')"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "Actualizar_Finanzas_por_Timeout": {
+              "runAfter": {
+                "Iniciar_y_esperar_aprobación_Finanzas": [
+                  "TimedOut"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "31fe6254-70ad-5fe3-8524-fe8c7fd71a9a"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "dataset": "https://techintingenieria.sharepoint.com/sites/P__CL_CENTINELA",
+                  "table": "d7108c90-c68e-476b-9252-5d928f06b059",
+                  "id": "@outputs('Obtener_elemento')?['body/ID']",
+                  "item/RUT": "@outputs('Obtener_elemento')?['body/RUT']",
+                  "item/Estado_Finanzas/Value": "Liberado",
+                  "item/Aprobador_Finanzas": "",
+                  "item/Fecha_Finanzas": "@utcNow()",
+                  "item/Comentario_Finanzas": "Liberación automática por tiempo agotado (48h)"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "connectionName": "shared_sharepointonline",
+                  "operationId": "PatchItem"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "else": {
+            "actions": {}
+          }
+        },
+        "Evaluar_resolicitud_Almacén": {
+          "runAfter": {
+            "Validar_Destinatarios": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "f14cddec-03a7-5b40-9581-053a066a5e49"
+          },
+          "type": "If",
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@outputs('Obtener_elemento')?['body/Estado_Bodega/Value']",
+                  "Rechazado"
+                ]
+              }
+            ]
+          },
+          "actions": {
+            "Iniciar_y_esperar_aprobación_Almacén": {
+              "runAfter": {},
+              "limit": {
+                "timeout": "PT3M"
+              },
+              "metadata": {
+                "operationMetadataId": "493cc577-d2ae-56cb-9bb0-1e3c430e1a27"
+              },
+              "type": "OpenApiConnectionWebhook",
+              "inputs": {
+                "parameters": {
+                  "approvalType": "CustomResponse",
+                  "WebhookApprovalCreationInput/responseOptions": [
+                    "Liberar",
+                    "No Liberar"
+                  ],
+                  "WebhookApprovalCreationInput/title": "RE-SOLICITUD Libre Deuda (Almacén): @{outputs('Obtener_elemento')?['body/Nombre']}",
+                  "WebhookApprovalCreationInput/assignedTo": "@outputs('Dest_Bodega')",
+                  "WebhookApprovalCreationInput/details": "## Re-solicitud de Liberación para el área de Almacén\nRR.HH. ha gestionado las observaciones previas y solicita una nueva revisión para liberar al siguiente trabajador:\n\n---\n* **Nombre:** @{outputs('Obtener_elemento')?['body/Nombre']}\n* **RUT:** @{outputs('Obtener_elemento')?['body/RUT']}\n* **Cargo:** @{outputs('Obtener_elemento')?['body/Cargo']}\n* **Lugar de Desvinculación:** @{outputs('Obtener_elemento')?['body/Lugar_Desvinculacion/Value']}\n* **Observación de rechazo anterior:** @{outputs('Obtener_elemento')?['body/Comentario_Bodega']}\n---\n\n**Acción requerida:**\nPor favor, verifique nuevamente sus registros e indique si el trabajador aún mantiene herramientas o equipamiento sin devolver.\nSi selecciona **No Liberar**, es obligatorio ingresar el detalle en la caja de comentarios.",
+                  "WebhookApprovalCreationInput/requestor": "sistema.centinela@techint.com",
+                  "WebhookApprovalCreationInput/enableNotifications": true,
+                  "WebhookApprovalCreationInput/enableReassignment": false
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_approvals",
+                  "connectionName": "shared_approvals",
+                  "operationId": "StartAndWaitForAnApproval"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Condición_Almacén": {
+              "runAfter": {
+                "Iniciar_y_esperar_aprobación_Almacén": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "16e8e0ce-b425-57e3-b3d7-567dcacb9bac"
+              },
+              "type": "If",
+              "expression": {
+                "and": [
+                  {
+                    "equals": [
+                      "@outputs('Iniciar_y_esperar_aprobación_Almacén')?['body/outcome']",
+                      "Liberar"
+                    ]
+                  }
+                ]
+              },
+              "actions": {
+                "For_each_Liberar_Almacén": {
+                  "foreach": "@outputs('Iniciar_y_esperar_aprobación_Almacén')?['body/responses']",
+                  "metadata": {
+                    "operationMetadataId": "cd60292f-2bd2-51cf-a19b-8f0187d1a9c5"
+                  },
+                  "type": "Foreach",
+                  "actions": {
+                    "Actualizar_aprobación_Almacén": {
+                      "metadata": {
+                        "operationMetadataId": "abd1def9-54b6-50a5-bab7-1b7ac96b3605"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "parameters": {
+                          "dataset": "https://techintingenieria.sharepoint.com/sites/P__CL_CENTINELA",
+                          "table": "d7108c90-c68e-476b-9252-5d928f06b059",
+                          "id": "@outputs('Obtener_elemento')?['body/ID']",
+                          "item/RUT": "@outputs('Obtener_elemento')?['body/RUT']",
+                          "item/Estado_Bodega/Value": "Liberado",
+                          "item/Aprobador_Bodega": "@items('For_each_Liberar_Almacén')?['responder/email']",
+                          "item/Fecha_Bodega": "@outputs('Iniciar_y_esperar_aprobación_Almacén')?['body/completionDate']",
+                          "item/Comentario_Bodega": "@coalesce(items('For_each_Liberar_Almacén')?['comments'], '')"
+                        },
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                          "connectionName": "shared_sharepointonline",
+                          "operationId": "PatchItem"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    }
+                  }
+                }
+              },
+              "else": {
+                "actions": {
+                  "For_each_Rechazar_Almacén": {
+                    "foreach": "@outputs('Iniciar_y_esperar_aprobación_Almacén')?['body/responses']",
+                    "metadata": {
+                      "operationMetadataId": "b7ff5e86-9ea8-5e41-b09a-cddb3ca3e006"
+                    },
+                    "type": "Foreach",
+                    "actions": {
+                      "Actualizar_Rechazo_Almacén": {
+                        "metadata": {
+                          "operationMetadataId": "94af303e-0c2e-5921-abd4-7594ef231f97"
+                        },
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "parameters": {
+                            "dataset": "https://techintingenieria.sharepoint.com/sites/P__CL_CENTINELA",
+                            "table": "d7108c90-c68e-476b-9252-5d928f06b059",
+                            "id": "@outputs('Obtener_elemento')?['body/ID']",
+                            "item/RUT": "@outputs('Obtener_elemento')?['body/RUT']",
+                            "item/Estado_Bodega/Value": "Rechazado",
+                            "item/Aprobador_Bodega": "@items('For_each_Rechazar_Almacén')?['responder/email']",
+                            "item/Fecha_Bodega": "@outputs('Iniciar_y_esperar_aprobación_Almacén')?['body/completionDate']",
+                            "item/Comentario_Bodega": "@coalesce(items('For_each_Rechazar_Almacén')?['comments'], '')"
+                          },
+                          "host": {
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                            "connectionName": "shared_sharepointonline",
+                            "operationId": "PatchItem"
+                          },
+                          "authentication": "@parameters('$authentication')"
+                        }
+                      },
+                      "Correo_alerta_Rechazo_Almacén": {
+                        "runAfter": {
+                          "Actualizar_Rechazo_Almacén": [
+                            "Succeeded"
+                          ]
+                        },
+                        "metadata": {
+                          "operationMetadataId": "d03bb0ad-9a90-5c10-8f9d-bbd764ab691f"
+                        },
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "parameters": {
+                            "emailMessage/To": "@outputs('Dest_RRHH_Alertas')",
+                            "emailMessage/Subject": "ALERTA: Rechazo en Re-solicitud Libre Deuda (Almacén) - [@{outputs('Actualizar_Rechazo_Almacén')?['body/Nombre']}]",
+                            "emailMessage/Body": "<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"background-color: #f5f5f5; width: 100%;\">\n    <tbody>\n        <tr>\n            <td>\n                <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"background-color: #ffffff; margin-top: 20px; margin-bottom: 20px; max-width: 800px; width: 100%;\">\n                    <tbody>\n                        <tr>\n                            <td style=\"padding: 22.5pt 37.5pt 22.5pt 37.5pt;\">\n                                <p style=\"text-align: center; font-size: 21pt; font-family: Calibri, sans-serif; color: #8CC83C; font-weight: bold; margin: 0;\">\n                                    Alerta de Rechazo en Re-solicitud de Libre Deuda\n                                </p>\n                                <p style=\"font-size: 11pt; line-height: 18pt;\">&nbsp;</p>\n                                <p style=\"font-size: 11pt; color: black; font-family: Calibri, sans-serif; margin-bottom: 15px;\">\n                                    Estimados, <br><br>\n                                    El área de <strong>Almacén</strong> ha mantenido o registrado un nuevo rechazo en la re-solicitud de liberación del siguiente trabajador:\n                                </p>\n                                <div style=\"background-color: #fff8f8; border-left: 4px solid #cc0000; padding: 15px; margin-bottom: 20px;\">\n                                    <p style=\"font-size: 11pt; color: black; font-family: Calibri, sans-serif; margin: 0 0 5px 0;\">\n                                        <strong>Trabajador:</strong> @{outputs('Actualizar_Rechazo_Almacén')?['body/Nombre']}\n                                    </p>\n                                    <p style=\"font-size: 11pt; color: black; font-family: Calibri, sans-serif; margin: 0 0 5px 0;\">\n                                        <strong>RUT:</strong> @{outputs('Actualizar_Rechazo_Almacén')?['body/RUT']}\n                                    </p>\n                                    <p style=\"font-size: 11pt; color: black; font-family: Calibri, sans-serif; margin: 0 0 5px 0;\">\n                                        <strong>Área que rechaza:</strong> Almacén\n                                    </p>\n                                    <p style=\"font-size: 11pt; color: black; font-family: Calibri, sans-serif; margin: 0 0 15px 0;\">\n                                        <strong>Rechazado por:</strong> @{outputs('Actualizar_Rechazo_Almacén')?['body/Aprobador_Bodega']}\n                                    </p>\n                                    <p style=\"font-size: 11pt; color: #cc0000; font-family: Calibri, sans-serif; margin: 0 0 5px 0;\">\n                                        <strong>Motivo del rechazo:</strong>\n                                    </p>\n                                    <p style=\"font-size: 11pt; color: black; font-family: Calibri, sans-serif; font-style: italic; margin: 0;\">\n                                        \"@{outputs('Actualizar_Rechazo_Almacén')?['body/Comentario_Bodega']}\"\n                                    </p>\n                                </div>\n                                <p style=\"font-size: 11pt; color: black; font-family: Calibri, sans-serif;\">\n                                    Por favor, gestione la regularización pendiente o evalúe el cierre correspondiente desde la aplicación Centinela.\n                                </p>\n                                <p style=\"font-size: 11pt; line-height: 18pt;\">&nbsp;</p>\n                                <p style=\"font-size: 11pt; color: black; font-weight: bold; font-family: Calibri, sans-serif; margin: 0;\">Atentamente,</p>\n                                <p style=\"font-size: 11pt; color: black; font-weight: bold; font-family: Calibri, sans-serif; margin: 0;\">Departamento de Almacén</p>\n                                <p style=\"font-size: 11pt; color: black; font-weight: bold; font-family: Calibri, sans-serif; margin: 0;\">Techint E&amp;C Chile</p>\n                            </td>\n                        </tr>\n                    </tbody>\n                </table>\n            </td>\n        </tr>\n    </tbody>\n</table>",
+                            "emailMessage/From": "sistema.centinela@techint.com",
+                            "emailMessage/Importance": "Normal"
+                          },
+                          "host": {
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                            "connectionName": "shared_office365",
+                            "operationId": "SendEmailV2"
+                          },
+                          "authentication": "@parameters('$authentication')"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "Actualizar_Almacén_por_Timeout": {
+              "runAfter": {
+                "Iniciar_y_esperar_aprobación_Almacén": [
+                  "TimedOut"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "5c6ab8e5-8d6c-57b6-90d4-1383c4f8dba2"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "dataset": "https://techintingenieria.sharepoint.com/sites/P__CL_CENTINELA",
+                  "table": "d7108c90-c68e-476b-9252-5d928f06b059",
+                  "id": "@outputs('Obtener_elemento')?['body/ID']",
+                  "item/RUT": "@outputs('Obtener_elemento')?['body/RUT']",
+                  "item/Estado_Bodega/Value": "Liberado",
+                  "item/Aprobador_Bodega": "",
+                  "item/Fecha_Bodega": "@utcNow()",
+                  "item/Comentario_Bodega": "Liberación automática por tiempo agotado (48h)"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "connectionName": "shared_sharepointonline",
+                  "operationId": "PatchItem"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "else": {
+            "actions": {}
+          }
+        },
+        "Convergencia_resolicitud": {
+          "runAfter": {
+            "Evaluar_resolicitud_Sistemas": [
+              "Succeeded",
+              "Skipped",
+              "TimedOut",
+              "Failed"
+            ],
+            "Evaluar_resolicitud_Finanzas": [
+              "Succeeded",
+              "Skipped",
+              "TimedOut",
+              "Failed"
+            ],
+            "Evaluar_resolicitud_Almacén": [
+              "Succeeded",
+              "Skipped",
+              "TimedOut",
+              "Failed"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "a0dc9c88-84a7-5643-a58d-ccce1037a9a5"
+          },
+          "type": "Compose",
+          "inputs": "@outputs('Obtener_elemento')?['body/ID']"
+        },
+        "Obtener_elemento_actualizado": {
+          "runAfter": {
+            "Convergencia_resolicitud": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "092280a0-7471-56be-8e9d-298d9de8b909"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "dataset": "https://techintingenieria.sharepoint.com/sites/P__CL_CENTINELA",
+              "table": "d7108c90-c68e-476b-9252-5d928f06b059",
+              "id": "@outputs('Obtener_elemento')?['body/ID']"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "GetItem"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Condición_cierre_global": {
+          "runAfter": {
+            "Obtener_elemento_actualizado": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "0361dd19-94ec-5ca7-bb00-73b0b8553a2f"
+          },
+          "type": "If",
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@outputs('Obtener_elemento_actualizado')?['body/Estado_Sistemas/Value']",
+                  "Liberado"
+                ]
+              },
+              {
+                "equals": [
+                  "@outputs('Obtener_elemento_actualizado')?['body/Estado_Finanzas/Value']",
+                  "Liberado"
+                ]
+              },
+              {
+                "equals": [
+                  "@outputs('Obtener_elemento_actualizado')?['body/Estado_Bodega/Value']",
+                  "Liberado"
+                ]
+              }
+            ]
+          },
+          "actions": {
+            "Actualizar_estado_completado": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "4ef9cec9-d3dc-5fb2-b68e-09ff1a487244"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "dataset": "https://techintingenieria.sharepoint.com/sites/P__CL_CENTINELA",
+                  "table": "d7108c90-c68e-476b-9252-5d928f06b059",
+                  "id": "@outputs('Obtener_elemento_actualizado')?['body/ID']",
+                  "item/RUT": "@outputs('Obtener_elemento_actualizado')?['body/RUT']",
+                  "item/Estado_Proceso/Value": "Completado",
+                  "item/Fecha_Cierre": "@utcNow()"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "connectionName": "shared_sharepointonline",
+                  "operationId": "PatchItem"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Redactar_certificado_HTML": {
+              "runAfter": {
+                "Actualizar_estado_completado": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "fab34df8-e98e-55fa-8adb-87282ea89f60"
+              },
+              "type": "Compose",
+              "inputs": "<div style=\"font-family: Calibri, sans-serif; max-width: 800px; margin: 0 auto; padding: 40px; color: #333333; background-color: #ffffff;\">\n    <!-- ENCABEZADO CORPORATIVO -->\n    <div style=\"border-bottom: 4px solid #8CC83C; padding-bottom: 15px; margin-bottom: 30px;\">\n        <table style=\"width: 100%; border-collapse: collapse;\">\n            <tr>\n                <td style=\"vertical-align: middle; text-align: left; padding: 0;\">\n                    <h1 style=\"color: #333333; margin: 0; font-size: 24pt;\">Certificado de Libre Deuda</h1>\n                    <p style=\"color: #666666; margin: 5px 0 0 0; font-size: 12pt; font-weight: bold;\">Techint E&amp;C Chile</p>\n                </td>\n                <td style=\"vertical-align: middle; text-align: right; padding: 0; width: 185px;\">\n                    <img src=\"data:image/jpeg;base64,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\" alt=\"Techint\" width=\"170\" style=\"display: inline-block; width: 170px; height: auto; border: 0;\" />\n                </td>\n            </tr>\n        </table>\n    </div>\n    <!-- PÁRRAFO LEGAL -->\n    <p style=\"font-size: 11pt; line-height: 1.5; text-align: justify; margin-bottom: 30px;\">\n        Por medio del presente documento, se emite el reporte oficial de revisión de activos, herramientas y compromisos pendientes del trabajador detallado a continuación, correspondientes a las áreas operativas de soporte.\n    </p>\n    <!-- DATOS DEL TRABAJADOR -->\n    <div style=\"background-color: #f8f9fa; border-left: 4px solid #8CC83C; padding: 15px; margin-bottom: 30px;\">\n        <h2 style=\"font-size: 12pt; color: #333333; margin-top: 0; margin-bottom: 15px;\">Antecedentes del Trabajador</h2>\n        <table style=\"width: 100%; font-size: 11pt; border-collapse: collapse;\">\n            <tr>\n                <td style=\"padding-bottom: 8px; width: 120px;\"><strong>Nombre:</strong></td>\n                <td style=\"padding-bottom: 8px;\">@{outputs('Obtener_elemento_actualizado')?['body/Nombre']}</td>\n            </tr>\n            <tr>\n                <td style=\"padding-bottom: 8px;\"><strong>RUT:</strong></td>\n                <td style=\"padding-bottom: 8px;\">@{outputs('Obtener_elemento_actualizado')?['body/RUT']}</td>\n            </tr>\n            <tr>\n                <td style=\"padding-bottom: 8px;\"><strong>Cargo:</strong></td>\n                <td style=\"padding-bottom: 8px;\">@{outputs('Obtener_elemento_actualizado')?['body/Cargo']}</td>\n            </tr>\n            <tr>\n                <td><strong>Ubicación:</strong></td>\n                <td>@{outputs('Obtener_elemento_actualizado')?['body/Lugar_Desvinculacion/Value']}</td>\n            </tr>\n        </table>\n    </div>\n    <!-- DETALLE DE EVALUACIÓN POR ÁREAS -->\n    <h2 style=\"font-size: 12pt; color: #333333; margin-bottom: 15px;\">Detalle de Evaluación por Áreas</h2>\n    <table style=\"width: 100%; font-size: 10pt; border-collapse: collapse; margin-bottom: 30px; text-align: left;\">\n        <thead>\n            <tr style=\"background-color: #f0f0f0; border-bottom: 2px solid #cccccc;\">\n                <th style=\"padding: 10px; width: 15%;\">Área</th>\n                <th style=\"padding: 10px; width: 15%;\">Resolución</th>\n                <th style=\"padding: 10px; width: 25%;\">Responsable</th>\n                <th style=\"padding: 10px; width: 20%;\">Fecha Registro</th>\n                <th style=\"padding: 10px; width: 25%;\">Observaciones</th>\n            </tr>\n        </thead>\n        <tbody>\n            <tr style=\"border-bottom: 1px solid #eeeeee;\">\n                <td style=\"padding: 10px;\"><strong>Sistemas</strong></td>\n                <td style=\"padding: 10px;\">@{outputs('Obtener_elemento_actualizado')?['body/Estado_Sistemas/Value']}</td>\n                <td style=\"padding: 10px; word-break: break-all;\">@{outputs('Obtener_elemento_actualizado')?['body/Aprobador_Sistemas']}</td>\n                <td style=\"padding: 10px; white-space: nowrap;\">@{if(empty(outputs('Obtener_elemento_actualizado')?['body/Fecha_Sistemas']), '', convertFromUtc(outputs('Obtener_elemento_actualizado')?['body/Fecha_Sistemas'], 'Pacific SA Standard Time', 'dd-MM-yyyy HH:mm'))}</td>\n                <td style=\"padding: 10px;\">@{outputs('Obtener_elemento_actualizado')?['body/Comentario_Sistemas']}</td>\n            </tr>\n            <tr style=\"border-bottom: 1px solid #eeeeee;\">\n                <td style=\"padding: 10px;\"><strong>Finanzas</strong></td>\n                <td style=\"padding: 10px;\">@{outputs('Obtener_elemento_actualizado')?['body/Estado_Finanzas/Value']}</td>\n                <td style=\"padding: 10px; word-break: break-all;\">@{outputs('Obtener_elemento_actualizado')?['body/Aprobador_Finanzas']}</td>\n                <td style=\"padding: 10px; white-space: nowrap;\">@{if(empty(outputs('Obtener_elemento_actualizado')?['body/Fecha_Finanzas']), '', convertFromUtc(outputs('Obtener_elemento_actualizado')?['body/Fecha_Finanzas'], 'Pacific SA Standard Time', 'dd-MM-yyyy HH:mm'))}</td>\n                <td style=\"padding: 10px;\">@{outputs('Obtener_elemento_actualizado')?['body/Comentario_Finanzas']}</td>\n            </tr>\n            <tr style=\"border-bottom: 1px solid #eeeeee;\">\n                <td style=\"padding: 10px;\"><strong>Almacén</strong></td>\n                <td style=\"padding: 10px;\">@{outputs('Obtener_elemento_actualizado')?['body/Estado_Bodega/Value']}</td>\n                <td style=\"padding: 10px; word-break: break-all;\">@{outputs('Obtener_elemento_actualizado')?['body/Aprobador_Bodega']}</td>\n                <td style=\"padding: 10px; white-space: nowrap;\">@{if(empty(outputs('Obtener_elemento_actualizado')?['body/Fecha_Bodega']), '', convertFromUtc(outputs('Obtener_elemento_actualizado')?['body/Fecha_Bodega'], 'Pacific SA Standard Time', 'dd-MM-yyyy HH:mm'))}</td>\n                <td style=\"padding: 10px;\">@{outputs('Obtener_elemento_actualizado')?['body/Comentario_Bodega']}</td>\n            </tr>\n        </tbody>\n    </table>\n    <!-- ESTADO GLOBAL Y PIE DE PÁGINA -->\n    <div style=\"border-top: 1px solid #cccccc; padding-top: 20px; margin-top: 40px;\">\n        <p style=\"font-size: 11pt; margin: 0 0 10px 0;\">\n            <strong>ESTADO GLOBAL DEL PROCESO:</strong> @{outputs('Actualizar_estado_completado')?['body/Estado_Proceso/Value']}\n        </p>\n        <p style=\"font-size: 9pt; color: #888888; font-style: italic; margin: 0;\">\n            * Documento generado de forma automatizada por Sistema Centinela. <br>\n            * ID de Registro: @{outputs('Obtener_elemento_actualizado')?['body/Title']}\n        </p>\n    </div>\n</div>"
+            },
+            "Crear_archivo": {
+              "runAfter": {
+                "Redactar_certificado_HTML": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "cb2da525-b5f9-514c-b7a6-34a2bf27c58a"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "folderPath": "/docs_libredeudo",
+                  "name": "@{outputs('Obtener_elemento_actualizado')?['body/ID']}_resolicitud.html",
+                  "body": "@outputs('Redactar_certificado_HTML')"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_onedriveforbusiness",
+                  "connectionName": "shared_onedriveforbusiness",
+                  "operationId": "CreateFile"
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "runtimeConfiguration": {
+                "contentTransfer": {
+                  "transferMode": "Chunked"
+                }
+              }
+            },
+            "Convertir_un_archivo": {
+              "runAfter": {
+                "Crear_archivo": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "7806f5ca-c167-52fc-9091-038721b917e3"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "id": "@outputs('Crear_archivo')?['body/Id']",
+                  "type": "PDF"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_onedriveforbusiness",
+                  "connectionName": "shared_onedriveforbusiness",
+                  "operationId": "ConvertFile"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Crear_archivo_1": {
+              "runAfter": {
+                "Convertir_un_archivo": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "6403958d-ce64-5626-84de-aea5cb7d121b"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "dataset": "https://techintingenieria.sharepoint.com/sites/P__CL_CENTINELA",
+                  "folderPath": "/Documentos de Solicitudes",
+                  "name": "cert_libredeuda_@{outputs('Obtener_elemento_actualizado')?['body/Title']}.pdf",
+                  "body": "@body('Convertir_un_archivo')"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "connectionName": "shared_sharepointonline",
+                  "operationId": "CreateFile"
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "runtimeConfiguration": {
+                "contentTransfer": {
+                  "transferMode": "Chunked"
+                }
+              }
+            },
+            "Obtener_propiedades_del_archivo": {
+              "runAfter": {
+                "Crear_archivo_1": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "3f77db45-9846-53b5-924e-6a4754733da0"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "dataset": "https://techintingenieria.sharepoint.com/sites/P__CL_CENTINELA",
+                  "table": "3b85e0cc-d91b-4b2f-9a0e-6100a16a78b6",
+                  "id": "@outputs('Crear_archivo_1')?['body/ItemId']"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "connectionName": "shared_sharepointonline",
+                  "operationId": "GetFileItem"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Actualizar_enlace_PDF": {
+              "runAfter": {
+                "Obtener_propiedades_del_archivo": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "99e2a1ca-1a7e-5b24-88e4-4e3bee439cd2"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "dataset": "https://techintingenieria.sharepoint.com/sites/P__CL_CENTINELA",
+                  "table": "d7108c90-c68e-476b-9252-5d928f06b059",
+                  "id": "@outputs('Obtener_elemento_actualizado')?['body/ID']",
+                  "item/RUT": "@outputs('Obtener_elemento_actualizado')?['body/RUT']",
+                  "item/Enlace_PDF": "@outputs('Obtener_propiedades_del_archivo')?['body/{Link}']"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "connectionName": "shared_sharepointonline",
+                  "operationId": "PatchItem"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Enviar_correo_electrónico_(V2)": {
+              "runAfter": {
+                "Actualizar_enlace_PDF": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "10c86396-cec7-5221-9f63-62b2b1ce7a69"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "emailMessage/To": "@outputs('Dest_RRHH_Cierre')",
+                  "emailMessage/Subject": "COMPLETADO: Proceso Libre Deuda - @{outputs('Obtener_elemento_actualizado')?['body/Nombre']}",
+                  "emailMessage/Body": "<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"background-color: #f5f5f5; width: 100%;\">\n    <tbody>\n        <tr>\n            <td>\n                <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"background-color: #ffffff; margin-top: 20px; margin-bottom: 20px; max-width: 800px; width: 100%;\">\n                    <tbody>\n                        <tr>\n                            <td style=\"padding: 22.5pt 37.5pt 22.5pt 37.5pt;\">\n                                <p style=\"text-align: center; font-size: 21pt; font-family: Calibri, sans-serif; color: #8CC83C; font-weight: bold; margin: 0;\">\n                                    Proceso Finalizado: Libre Deuda\n                                </p>\n                                <p style=\"font-size: 11pt; line-height: 18pt;\">&nbsp;</p>\n                                <p style=\"font-size: 11pt; color: black; font-family: Calibri, sans-serif; margin-bottom: 15px;\">\n                                    Estimados, <br><br>\n                                    Les informamos que, tras la re-solicitud gestionada, el proceso de revisión de Libre Deuda ha concluido satisfactoriamente. Todas las áreas operativas (Sistemas, Finanzas y Almacén) han liberado al siguiente trabajador:\n                                </p>\n                                <div style=\"background-color: #f8f9fa; border-left: 4px solid #8CC83C; padding: 15px; margin-bottom: 20px;\">\n                                    <p style=\"font-size: 11pt; color: black; font-family: Calibri, sans-serif; margin: 0 0 5px 0;\">\n                                        <strong>Trabajador:</strong> @{outputs('Obtener_elemento_actualizado')?['body/Nombre']}\n                                    </p>\n                                    <p style=\"font-size: 11pt; color: black; font-family: Calibri, sans-serif; margin: 0 0 5px 0;\">\n                                        <strong>RUT:</strong> @{outputs('Obtener_elemento_actualizado')?['body/RUT']}\n                                    </p>\n                                    <p style=\"font-size: 11pt; color: black; font-family: Calibri, sans-serif; margin: 0;\">\n                                        <strong>Cargo:</strong> @{outputs('Obtener_elemento_actualizado')?['body/Cargo']}\n                                    </p>\n                                </div>\n                                <p style=\"font-size: 11pt; color: black; font-family: Calibri, sans-serif;\">\n                                    Adjunto a este correo encontrarán el <strong>Certificado Oficial en formato PDF</strong> con el detalle completo de las liberaciones registradas.<br><br>\n                                    El documento también ha sido respaldado automáticamente en la biblioteca oficial de SharePoint.\n                                </p>\n                                <p style=\"font-size: 11pt; line-height: 18pt;\">&nbsp;</p>\n                                <p style=\"font-size: 11pt; color: black; font-weight: bold; font-family: Calibri, sans-serif; margin: 0;\">Sistema Centinela</p>\n                                <p style=\"font-size: 11pt; color: black; font-weight: bold; font-family: Calibri, sans-serif; margin: 0;\">Techint E&amp;C Chile</p>\n                            </td>\n                        </tr>\n                    </tbody>\n                </table>\n            </td>\n        </tr>\n    </tbody>\n</table>",
+                  "emailMessage/From": "sistema.centinela@techint.com",
+                  "emailMessage/Attachments": [
+                    {
+                      "Name": "cert_libredeuda_@{outputs('Obtener_elemento_actualizado')?['body/Title']}.pdf",
+                      "ContentBytes": "@body('Convertir_un_archivo')"
+                    }
+                  ],
+                  "emailMessage/Importance": "Normal"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                  "connectionName": "shared_office365",
+                  "operationId": "SendEmailV2"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Eliminar_archivo_temporal_HTML": {
+              "runAfter": {
+                "Enviar_correo_electrónico_(V2)": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "d7c82da0-9429-5c46-8bea-770c03c59174"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "id": "@outputs('Crear_archivo')?['body/Id']"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_onedriveforbusiness",
+                  "connectionName": "shared_onedriveforbusiness",
+                  "operationId": "DeleteFile"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "else": {
+            "actions": {
+              "Finalizar_proceso_con_observaciones": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "ac83392a-6c61-5ea7-ae9d-b270080127c9"
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "parameters": {
+                    "dataset": "https://techintingenieria.sharepoint.com/sites/P__CL_CENTINELA",
+                    "table": "d7108c90-c68e-476b-9252-5d928f06b059",
+                    "id": "@outputs('Obtener_elemento_actualizado')?['body/ID']",
+                    "item/RUT": "@outputs('Obtener_elemento_actualizado')?['body/RUT']",
+                    "item/Estado_Proceso/Value": "Con Observaciones"
+                  },
+                  "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                    "connectionName": "shared_sharepointonline",
+                    "operationId": "PatchItem"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              }
+            }
+          }
+        }
+      },
+      "outputs": {}
+    },
+    "connectionReferences": {
+      "shared_sharepointonline": {
+        "connectionName": "4601808a8f7e45548e5b2bdd03142ea7",
+        "source": "Embedded",
+        "id": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+        "tier": "NotSpecified",
+        "apiName": "sharepointonline",
+        "isProcessSimpleApiReferenceConversionAlreadyDone": false
+      },
+      "shared_approvals": {
+        "connectionName": "shared-approvals-12f26132-3365-454d-838f-f289ab91beaf",
+        "source": "Embedded",
+        "id": "/providers/Microsoft.PowerApps/apis/shared_approvals",
+        "tier": "NotSpecified",
+        "apiName": "approvals",
+        "isProcessSimpleApiReferenceConversionAlreadyDone": false
+      },
+      "shared_office365": {
+        "connectionName": "shared-office365-daa3fd63-c497-4ce0-96f0-d253400378fd",
+        "source": "Embedded",
+        "id": "/providers/Microsoft.PowerApps/apis/shared_office365",
+        "tier": "NotSpecified",
+        "apiName": "office365",
+        "isProcessSimpleApiReferenceConversionAlreadyDone": false
+      },
+      "shared_onedriveforbusiness": {
+        "connectionName": "shared-onedriveforbu-5d802cbf-1e1d-4a7a-9124-1b5314b3ce65",
+        "source": "Embedded",
+        "id": "/providers/Microsoft.PowerApps/apis/shared_onedriveforbusiness",
+        "tier": "NotSpecified",
+        "apiName": "onedriveforbusiness",
+        "isProcessSimpleApiReferenceConversionAlreadyDone": false
+      }
+    },
+    "flowFailureAlertSubscribed": false,
+    "isManaged": false
+  }
+}

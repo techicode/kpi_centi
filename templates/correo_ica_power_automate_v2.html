@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="es" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light only" />
+  <meta name="supported-color-schemes" content="light only" />
+  <title>Reportabilidad Preventiva - ICA (@{outputs('Ejecutar_script')?['body/result']?['mes_abr']})</title>
+  <style type="text/css">
+    @media (prefers-color-scheme: dark) {
+      .ica-outer { background-color: #20242B !important; }
+      .ica-card, .ica-bg-white { background-color: #FFFFFF !important; }
+      .ica-bg-soft { background-color: #F8FAFC !important; }
+      .ica-bg-subcard { background-color: #F4F7FA !important; }
+      .ica-bg-navy { background-color: #0A2B43 !important; }
+      .ica-bg-subnavy { background-color: #133A58 !important; }
+      .ica-bg-lime { background-color: #8CC83C !important; }
+      .ica-bg-blue { background-color: #007BC4 !important; }
+      .ica-bg-deep { background-color: #1C2C5C !important; }
+      .ica-bg-track { background-color: #E9EEF5 !important; }
+      .ica-bg-amber { background-color: #FEF3C7 !important; color: #92400E !important; }
+      .ica-bg-latest { background-color: #F1F7FC !important; }
+      .ica-bg-hito { background-color: #FFFBEB !important; }
+      .ica-bg-ref { background-color: #F6FAEE !important; }
+      .ica-bg-ok { background-color: #E6F6EE !important; color: #06A662 !important; }
+      .ica-bg-bad { background-color: #FDEAEA !important; color: #E82D32 !important; }
+      .ica-bg-warn { background-color: #FEF3C7 !important; color: #B45309 !important; }
+      .ica-6m-tbl tr { background-color: #FFFFFF !important; }
+      .ica-6m-tbl tr.ica-bg-latest { background-color: #F1F7FC !important; }
+      .ica-6m-tbl tr.ica-bg-hito { background-color: #FFFBEB !important; }
+      .ica-6m-tbl td { color: #0A2B43 !important; }
+      .ica-6m-tbl td span { color: #475569 !important; }
+      .ica-gauge-wrap td { color: #475569 !important; }
+      .ica-gauge-wrap .ica-tx-navy { color: #0A2B43 !important; }
+      .ica-tx-navy { color: #0A2B43 !important; }
+      .ica-tx-slate { color: #334155 !important; }
+      .ica-tx-muted { color: #475569 !important; }
+      .ica-tx-blue { color: #007BC4 !important; }
+      .ica-tx-deep { color: #1C2C5C !important; }
+      .ica-tx-formula { color: #2166AC !important; }
+      .ica-tx-white { color: #FFFFFF !important; }
+      .ica-tx-sky { color: #A8C8E4 !important; }
+      .ica-tx-lime { color: #8CC83C !important; }
+      .ica-tx-foot { color: #CBD5E1 !important; }
+      .ica-tx-ref { color: #3E6B12 !important; }
+      .ica-tx-body { color: #1E293B !important; }
+      .ica-tx-green { color: #06A662 !important; }
+      .ica-tx-red { color: #E82D32 !important; }
+      .ica-tx-amber { color: #B45309 !important; }
+    }
+    [data-ogsb] .ica-card, [data-ogab] .ica-card,
+    [data-ogsb] .ica-bg-white, [data-ogab] .ica-bg-white { background-color: #FFFFFF !important; }
+    [data-ogsb] .ica-bg-soft, [data-ogab] .ica-bg-soft { background-color: #F8FAFC !important; }
+    [data-ogsb] .ica-bg-subcard, [data-ogab] .ica-bg-subcard { background-color: #F4F7FA !important; }
+    [data-ogsb] .ica-bg-navy, [data-ogab] .ica-bg-navy { background-color: #0A2B43 !important; }
+    [data-ogsb] .ica-bg-subnavy, [data-ogab] .ica-bg-subnavy { background-color: #133A58 !important; }
+    [data-ogsb] .ica-bg-lime, [data-ogab] .ica-bg-lime { background-color: #8CC83C !important; }
+    [data-ogsb] .ica-bg-blue, [data-ogab] .ica-bg-blue { background-color: #007BC4 !important; }
+    [data-ogsb] .ica-bg-deep, [data-ogab] .ica-bg-deep { background-color: #1C2C5C !important; }
+    [data-ogsb] .ica-bg-track, [data-ogab] .ica-bg-track { background-color: #E9EEF5 !important; }
+    [data-ogsb] .ica-bg-amber, [data-ogab] .ica-bg-amber { background-color: #FEF3C7 !important; }
+    [data-ogsc] .ica-bg-amber, [data-ogac] .ica-bg-amber { color: #92400E !important; }
+    [data-ogsb] .ica-bg-latest, [data-ogab] .ica-bg-latest { background-color: #F1F7FC !important; }
+    [data-ogsb] .ica-bg-hito, [data-ogab] .ica-bg-hito { background-color: #FFFBEB !important; }
+    [data-ogsb] .ica-bg-ref, [data-ogab] .ica-bg-ref { background-color: #F6FAEE !important; }
+    [data-ogsb] .ica-bg-ok, [data-ogab] .ica-bg-ok { background-color: #E6F6EE !important; }
+    [data-ogsc] .ica-bg-ok, [data-ogac] .ica-bg-ok { color: #06A662 !important; }
+    [data-ogsb] .ica-bg-bad, [data-ogab] .ica-bg-bad { background-color: #FDEAEA !important; }
+    [data-ogsc] .ica-bg-bad, [data-ogac] .ica-bg-bad { color: #E82D32 !important; }
+    [data-ogsb] .ica-bg-warn, [data-ogab] .ica-bg-warn { background-color: #FEF3C7 !important; }
+    [data-ogsc] .ica-bg-warn, [data-ogac] .ica-bg-warn { color: #B45309 !important; }
+    [data-ogsb] .ica-6m-tbl tr, [data-ogab] .ica-6m-tbl tr { background-color: #FFFFFF !important; }
+    [data-ogsb] .ica-6m-tbl tr.ica-bg-latest, [data-ogab] .ica-6m-tbl tr.ica-bg-latest { background-color: #F1F7FC !important; }
+    [data-ogsb] .ica-6m-tbl tr.ica-bg-hito, [data-ogab] .ica-6m-tbl tr.ica-bg-hito { background-color: #FFFBEB !important; }
+    [data-ogsc] .ica-6m-tbl td, [data-ogac] .ica-6m-tbl td { color: #0A2B43 !important; }
+    [data-ogsc] .ica-6m-tbl td span, [data-ogac] .ica-6m-tbl td span { color: #475569 !important; }
+    [data-ogsc] .ica-gauge-wrap td, [data-ogac] .ica-gauge-wrap td { color: #475569 !important; }
+    [data-ogsc] .ica-gauge-wrap .ica-tx-navy, [data-ogac] .ica-gauge-wrap .ica-tx-navy { color: #0A2B43 !important; }
+    [data-ogsc] .ica-tx-navy, [data-ogac] .ica-tx-navy { color: #0A2B43 !important; }
+    [data-ogsc] .ica-tx-slate, [data-ogac] .ica-tx-slate { color: #334155 !important; }
+    [data-ogsc] .ica-tx-muted, [data-ogac] .ica-tx-muted { color: #475569 !important; }
+    [data-ogsc] .ica-tx-blue, [data-ogac] .ica-tx-blue { color: #007BC4 !important; }
+    [data-ogsc] .ica-tx-deep, [data-ogac] .ica-tx-deep { color: #1C2C5C !important; }
+    [data-ogsc] .ica-tx-formula, [data-ogac] .ica-tx-formula { color: #2166AC !important; }
+    [data-ogsc] .ica-tx-white, [data-ogac] .ica-tx-white { color: #FFFFFF !important; }
+    [data-ogsc] .ica-tx-sky, [data-ogac] .ica-tx-sky { color: #A8C8E4 !important; }
+    [data-ogsc] .ica-tx-lime, [data-ogac] .ica-tx-lime { color: #8CC83C !important; }
+    [data-ogsc] .ica-tx-foot, [data-ogac] .ica-tx-foot { color: #CBD5E1 !important; }
+    [data-ogsc] .ica-tx-ref, [data-ogac] .ica-tx-ref { color: #3E6B12 !important; }
+    [data-ogsc] .ica-tx-body, [data-ogac] .ica-tx-body { color: #1E293B !important; }
+    [data-ogsc] .ica-tx-green, [data-ogac] .ica-tx-green { color: #06A662 !important; }
+    [data-ogsc] .ica-tx-red, [data-ogac] .ica-tx-red { color: #E82D32 !important; }
+    [data-ogsc] .ica-tx-amber, [data-ogac] .ica-tx-amber { color: #B45309 !important; }
+  </style>
+  <!--[if gte mso 9]>
+  <xml>
+    <o:OfficeDocumentSettings>
+      <o:AllowPNG/>
+      <o:PixelsPerInch>96</o:PixelsPerInch>
+    </o:OfficeDocumentSettings>
+  </xml>
+  <![endif]-->
+</head>
+<body style="margin: 0; padding: 0; background-color: #F1F3F6; font-family: Arial, Calibri, sans-serif; color: #0A2B43; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%;">
+  <table class="ica-outer" role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" bgcolor="#F1F3F6" style="background-color: #F1F3F6; width: 100%; border-collapse: collapse;">
+    <tr>
+      <td align="center" style="padding: 20px 12px 28px 12px;">
+        <!--[if mso]><table role="presentation" border="0" cellspacing="0" cellpadding="0" width="760" align="center"><tr><td><![endif]-->
+        <table class="ica-card" role="presentation" border="0" cellpadding="0" cellspacing="0" width="760" bgcolor="#FFFFFF" style="width: 100%; max-width: 760px; background-color: #FFFFFF; border: 1px solid #D5DEE8; border-collapse: collapse;">
+
+          <!-- 1. BANDA DE MARCA SUPERIOR -->
+          <tr>
+            <td style="padding: 0; font-size: 0; line-height: 0;">
+              <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
+                <tr>
+                  <td class="ica-bg-lime" width="32%" height="5" bgcolor="#8CC83C" style="background-color: #8CC83C; height: 5px; font-size: 1px; line-height: 5px; mso-line-height-rule: exactly;">&nbsp;</td>
+                  <td class="ica-bg-blue" width="68%" height="5" bgcolor="#007BC4" style="background-color: #007BC4; height: 5px; font-size: 1px; line-height: 5px; mso-line-height-rule: exactly;">&nbsp;</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- 2A. CABECERA BLANCA CON LOGO TECHINT -->
+          <tr>
+            <td class="ica-bg-white" bgcolor="#FFFFFF" style="background-color: #FFFFFF; padding: 16px 28px 14px 28px;">
+              <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
+                <tr>
+                  <td class="ica-bg-white" valign="middle" align="left" bgcolor="#FFFFFF" style="background-color: #FFFFFF; padding-right: 16px;">
+                    <img src="cid:techint_logo" alt="Techint" width="170" style="display: inline-block; width: 170px; height: auto; border: 0;" />
+                  </td>
+                  <td class="ica-bg-white" valign="middle" align="right" bgcolor="#FFFFFF" style="background-color: #FFFFFF;">
+                    <table role="presentation" border="0" cellpadding="0" cellspacing="0" align="right" style="border-collapse: collapse;">
+                      <tr>
+                        <td align="right" valign="middle" style="padding-right: 12px;">
+                          <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
+                            <tr>
+                              <td class="ica-tx-navy" align="right" style="font-family: Arial, Calibri, sans-serif; font-size: 11px; font-weight: bold; color: #0A2B43; line-height: 1.3;">Contrato Centinela &middot; CMASS / HSE</td>
+                            </tr>
+                            <tr>
+                              <td class="ica-tx-muted" align="right" style="font-family: Arial, Calibri, sans-serif; font-size: 11px; color: #475569; padding-top: 2px; line-height: 1.3;">Compromiso Comit&eacute; RECSS</td>
+                            </tr>
+                          </table>
+                        </td>
+                        <td class="ica-bg-navy" align="center" valign="middle" bgcolor="#0A2B43" style="background-color: #0A2B43; padding: 7px 14px;">
+                          <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
+                            <tr>
+                              <td class="ica-tx-sky" align="center" style="font-family: Arial, Calibri, sans-serif; font-size: 9px; color: #A8C8E4; text-transform: uppercase; letter-spacing: 0.6px; line-height: 1.2;">Per&iacute;odo</td>
+                            </tr>
+                            <tr>
+                              <td class="ica-tx-white" align="center" style="font-family: Arial, Calibri, sans-serif; font-size: 16px; font-weight: bold; color: #FFFFFF; padding-top: 2px; line-height: 1.2;">@{outputs('Ejecutar_script')?['body/result']?['mes_abr']}</td>
+                            </tr>
+                            <tr>
+                              <td class="ica-tx-lime" align="center" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #8CC83C; padding-top: 2px; line-height: 1.2;">@{outputs('Ejecutar_script')?['body/result']?['mes_titulo']}</td>
+                            </tr>
+                          </table>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- 2B. BANDA DE TÍTULO PRINCIPAL -->
+          <tr>
+            <td class="ica-bg-navy" bgcolor="#0A2B43" style="background-color: #0A2B43; padding: 14px 28px;">
+              <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse;">
+                <tr>
+                  <td class="ica-tx-white" style="font-family: Arial, Calibri, sans-serif; font-size: 20px; font-weight: bold; color: #FFFFFF; line-height: 1.25;">
+                    Reportabilidad Preventiva - ICA
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- 3. CINTA DE CONTEXTO OPERATIVO -->
+          <tr>
+            <td class="ica-bg-subnavy" bgcolor="#133A58" style="background-color: #133A58; border-top: 1px solid #214E72; padding: 11px 28px;">
+              <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
+                <tr>
+                  <td width="168" valign="top" style="width: 24%; padding-right: 10px; border-right: 1px solid #285980;">
+                    <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
+                      <tr><td class="ica-tx-sky" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #A8C8E4; text-transform: uppercase; letter-spacing: 0.5px;">Dotaci&oacute;n Mes</td></tr>
+                      <tr><td class="ica-tx-white" style="font-family: Arial, Calibri, sans-serif; font-size: 15px; font-weight: bold; color: #FFFFFF; padding-top: 3px;">@{outputs('Ejecutar_script')?['body/result']?['dotacion_mes']} trab.</td></tr>
+                    </table>
+                  </td>
+                  <td width="176" valign="top" style="width: 25%; padding: 0 10px; border-right: 1px solid #285980;">
+                    <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
+                      <tr><td class="ica-tx-sky" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #A8C8E4; text-transform: uppercase; letter-spacing: 0.5px;">Horas Hombre Mes</td></tr>
+                      <tr><td class="ica-tx-white" style="font-family: Arial, Calibri, sans-serif; font-size: 15px; font-weight: bold; color: #FFFFFF; padding-top: 3px;">@{outputs('Ejecutar_script')?['body/result']?['hh_mensual']} HH</td></tr>
+                    </table>
+                  </td>
+                  <td width="176" valign="top" style="width: 25%; padding: 0 10px; border-right: 1px solid #285980;">
+                    <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
+                      <tr><td class="ica-tx-sky" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #A8C8E4; text-transform: uppercase; letter-spacing: 0.5px;">HH Acumuladas</td></tr>
+                      <tr><td class="ica-tx-white" style="font-family: Arial, Calibri, sans-serif; font-size: 15px; font-weight: bold; color: #FFFFFF; padding-top: 3px;">@{outputs('Ejecutar_script')?['body/result']?['hh_acumulado']} HH</td></tr>
+                    </table>
+                  </td>
+                  <td width="184" valign="top" style="width: 26%; padding-left: 10px;">
+                    <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
+                      <tr><td class="ica-tx-sky" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #A8C8E4; text-transform: uppercase; letter-spacing: 0.5px;">Reportes Totales</td></tr>
+                      <tr><td class="ica-tx-lime" style="font-family: Arial, Calibri, sans-serif; font-size: 15px; font-weight: bold; color: #8CC83C; padding-top: 3px;">@{outputs('Ejecutar_script')?['body/result']?['rep_total_mes']} mes &middot; @{outputs('Ejecutar_script')?['body/result']?['rep_total_acum']} acum.</td></tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- 4. VEREDICTO EJECUTIVO DINÁMICO -->
+          <tr>
+            <td class="ica-bg-white" bgcolor="#FFFFFF" style="padding: 18px 28px; background-color: #FFFFFF; border-bottom: 1px solid #E2E8F0;">
+              <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
+                <tr>
+                  <td style="padding-bottom: 8px;">
+                    <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
+                      <tr>
+                        <td bgcolor="@{outputs('Ejecutar_script')?['body/result']?['veredicto_bg']}" style="background-color: @{outputs('Ejecutar_script')?['body/result']?['veredicto_bg']}; color: @{outputs('Ejecutar_script')?['body/result']?['veredicto_color']}; font-family: Arial, Calibri, sans-serif; font-size: 11px; font-weight: bold; padding: 4px 10px; letter-spacing: 0.4px; text-transform: uppercase;">
+                          @{outputs('Ejecutar_script')?['body/result']?['veredicto_badge']}
+                        </td>
+                        <td class="ica-tx-muted" style="font-family: Arial, Calibri, sans-serif; font-size: 11px; color: #475569; padding-left: 10px;">
+                          Base 1.000.000 HH &middot; Mayor es mejor
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ica-tx-navy" style="font-family: Arial, Calibri, sans-serif; font-size: 14px; line-height: 1.5; color: #0A2B43;">
+                    @{outputs('Ejecutar_script')?['body/result']?['veredicto_texto']}
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- 5. BLOQUE PROTAGONISTA DUAL: ICA SALUD & ICA SEGURIDAD -->
+          <tr>
+            <td class="ica-bg-soft" bgcolor="#F8FAFC" style="padding: 20px 28px 12px 28px; background-color: #F8FAFC;">
+              <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
+                <tr>
+                  <!-- COLUMNA IZQUIERDA: ICA SALUD (342px) -->
+                  <td class="ica-bg-white" width="342" valign="top" bgcolor="#FFFFFF" style="width: 48%; background-color: #FFFFFF; border: 1px solid #D5DEE8; border-top: 4px solid #007BC4; padding: 0;">
+                    <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
+                      <tr>
+                        <td style="padding: 13px 16px 10px 16px; border-bottom: 1px solid #EEF2F7;">
+                          <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
+                            <tr>
+                              <td class="ica-tx-blue" valign="middle" style="font-family: Arial, Calibri, sans-serif; font-size: 12px; font-weight: bold; color: #007BC4; letter-spacing: 0.5px;">
+                                ICA SALUD
+                              </td>
+                              <td align="right" valign="middle">
+                                <table role="presentation" border="0" cellpadding="0" cellspacing="0" align="right" style="border-collapse: collapse;">
+                                  <tr>
+                                    <td bgcolor="@{outputs('Ejecutar_script')?['body/result']?['sal_pill_bg']}" style="background-color: @{outputs('Ejecutar_script')?['body/result']?['sal_pill_bg']}; color: @{outputs('Ejecutar_script')?['body/result']?['sal_pill_color']}; font-family: Arial, Calibri, sans-serif; font-size: 10px; font-weight: bold; padding: 3px 8px;">
+                                      @{outputs('Ejecutar_script')?['body/result']?['sal_pill_txt']}
+                                    </td>
+                                  </tr>
+                                </table>
+                              </td>
+                            </tr>
+                          </table>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="padding: 14px 16px 12px 16px;">
+                          <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse;">
+                            <tr>
+                              <td class="ica-tx-muted" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; font-weight: bold; color: #475569; text-transform: uppercase; letter-spacing: 0.4px; padding-bottom: 6px;">
+                                Acumulado al cierre (@{outputs('Ejecutar_script')?['body/result']?['mes_abr']})
+                              </td>
+                            </tr>
+                          </table>
+                          <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
+                            <tr>
+                              <td valign="bottom">
+                                <span class="ica-tx-navy" style="font-family: Arial, Calibri, sans-serif; font-size: 36px; font-weight: bold; color: #0A2B43; line-height: 1.0;">@{outputs('Ejecutar_script')?['body/result']?['sal_acum']}</span>
+                                <span class="ica-tx-muted" style="font-family: Arial, Calibri, sans-serif; font-size: 11px; color: #475569; padding-left: 4px;">/ 1M HH</span>
+                              </td>
+                              <td valign="bottom" align="right" style="font-family: Arial, Calibri, sans-serif; font-size: 12px; font-weight: bold; color: @{outputs('Ejecutar_script')?['body/result']?['sal_brecha_color']};">
+                                @{outputs('Ejecutar_script')?['body/result']?['sal_brecha_pct']} vs meta
+                              </td>
+                            </tr>
+                          </table>
+
+                          <!-- Medidor HTML anclado a Meta -->
+                          <div class="ica-gauge-wrap">@{outputs('Ejecutar_script')?['body/result']?['sal_gauge_html']}</div>
+
+                          <!-- Desglose 2x2 -->
+                          <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse; margin-top: 12px; border-top: 1px solid #EEF2F7;">
+                            <tr>
+                              <td width="50%" style="padding: 9px 6px 8px 0; border-bottom: 1px solid #EEF2F7;">
+                                <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
+                                  <tr><td class="ica-tx-muted" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #475569;">ICA Mensual</td></tr>
+                                  <tr><td class="ica-tx-navy" style="font-family: Arial, Calibri, sans-serif; font-size: 14px; font-weight: bold; color: #0A2B43; padding-top: 2px;">@{outputs('Ejecutar_script')?['body/result']?['sal_mes']}</td></tr>
+                                </table>
+                              </td>
+                              <td width="50%" style="padding: 9px 0 8px 8px; border-bottom: 1px solid #EEF2F7;">
+                                <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
+                                  <tr><td class="ica-tx-muted" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #475569;">Var. vs mes ant.</td></tr>
+                                  <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 14px; font-weight: bold; color: @{outputs('Ejecutar_script')?['body/result']?['sal_mom_color']}; padding-top: 2px;">@{outputs('Ejecutar_script')?['body/result']?['sal_mom']}</td></tr>
+                                </table>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td width="50%" style="padding: 8px 6px 2px 0;">
+                                <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
+                                  <tr><td class="ica-tx-muted" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #475569;">Meta vigente</td></tr>
+                                  <tr><td class="ica-tx-navy" style="font-family: Arial, Calibri, sans-serif; font-size: 14px; font-weight: bold; color: #0A2B43; padding-top: 2px;">@{outputs('Ejecutar_script')?['body/result']?['sal_meta']}</td></tr>
+                                </table>
+                              </td>
+                              <td width="50%" style="padding: 8px 0 2px 8px;">
+                                <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
+                                  <tr><td class="ica-tx-muted" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #475569;">Brecha acum.</td></tr>
+                                  <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 14px; font-weight: bold; color: @{outputs('Ejecutar_script')?['body/result']?['sal_brecha_color']}; padding-top: 2px;">@{outputs('Ejecutar_script')?['body/result']?['sal_brecha_abs']}</td></tr>
+                                </table>
+                              </td>
+                            </tr>
+                          </table>
+                        </td>
+                      </tr>
+                      <!-- Sub-banda operativa Salud -->
+                      <tr>
+                        <td class="ica-bg-subcard" bgcolor="#F4F7FA" style="background-color: #F4F7FA; border-top: 1px solid #E2E8F0; padding: 12px 16px;">
+                          <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
+                            <tr>
+                              <td width="42%" valign="middle" style="padding-right: 8px; border-right: 1px solid #D5DEE8;">
+                                <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
+                                  <tr><td class="ica-tx-muted" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; font-weight: bold; color: #475569; text-transform: uppercase;">Reportes Salud</td></tr>
+                                  <tr><td class="ica-tx-navy" style="font-family: Arial, Calibri, sans-serif; font-size: 24px; font-weight: bold; color: #0A2B43; line-height: 1.1; padding-top: 2px;">@{outputs('Ejecutar_script')?['body/result']?['sal_rep_acum']}</td></tr>
+                                  <tr><td class="ica-tx-muted" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #475569;">acumulados</td></tr>
+                                </table>
+                              </td>
+                              <td class="ica-tx-slate" width="58%" valign="middle" style="padding-left: 12px; font-family: Arial, Calibri, sans-serif; font-size: 11px; color: #334155; line-height: 1.55;">
+                                Mes (@{outputs('Ejecutar_script')?['body/result']?['mes_abr']}): <strong class="ica-tx-navy" style="color: #0A2B43;">@{outputs('Ejecutar_script')?['body/result']?['sal_rep_mes']} rep.</strong><br />
+                                Prom. mensual: <strong class="ica-tx-navy" style="color: #0A2B43;">@{outputs('Ejecutar_script')?['body/result']?['sal_rep_prom']} rep.</strong><br />
+                                Participaci&oacute;n ICA: <strong class="ica-tx-blue" style="color: #007BC4;">@{outputs('Ejecutar_script')?['body/result']?['sal_part_pct']}</strong>
+                              </td>
+                            </tr>
+                          </table>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+
+                  <!-- ESPACIADOR CENTRAL (20px) -->
+                  <td width="20" style="width: 4%; font-size: 1px; line-height: 1px;">&nbsp;</td>
+
+                  <!-- COLUMNA DERECHA: ICA SEGURIDAD (342px) -->
+                  <td class="ica-bg-white" width="342" valign="top" bgcolor="#FFFFFF" style="width: 48%; background-color: #FFFFFF; border: 1px solid #D5DEE8; border-top: 4px solid #1C2C5C; padding: 0;">
+                    <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
+                      <tr>
+                        <td style="padding: 13px 16px 10px 16px; border-bottom: 1px solid #EEF2F7;">
+                          <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
+                            <tr>
+                              <td class="ica-tx-deep" valign="middle" style="font-family: Arial, Calibri, sans-serif; font-size: 12px; font-weight: bold; color: #1C2C5C; letter-spacing: 0.5px;">
+                                ICA SEGURIDAD
+                              </td>
+                              <td align="right" valign="middle">
+                                <table role="presentation" border="0" cellpadding="0" cellspacing="0" align="right" style="border-collapse: collapse;">
+                                  <tr>
+                                    <td bgcolor="@{outputs('Ejecutar_script')?['body/result']?['seg_pill_bg']}" style="background-color: @{outputs('Ejecutar_script')?['body/result']?['seg_pill_bg']}; color: @{outputs('Ejecutar_script')?['body/result']?['seg_pill_color']}; font-family: Arial, Calibri, sans-serif; font-size: 10px; font-weight: bold; padding: 3px 8px;">
+                                      @{outputs('Ejecutar_script')?['body/result']?['seg_pill_txt']}
+                                    </td>
+                                  </tr>
+                                </table>
+                              </td>
+                            </tr>
+                          </table>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="padding: 14px 16px 12px 16px;">
+                          <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse;">
+                            <tr>
+                              <td class="ica-tx-muted" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; font-weight: bold; color: #475569; text-transform: uppercase; letter-spacing: 0.4px; padding-bottom: 6px;">
+                                Acumulado al cierre (@{outputs('Ejecutar_script')?['body/result']?['mes_abr']})
+                              </td>
+                            </tr>
+                          </table>
+                          <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
+                            <tr>
+                              <td valign="bottom">
+                                <span class="ica-tx-navy" style="font-family: Arial, Calibri, sans-serif; font-size: 36px; font-weight: bold; color: #0A2B43; line-height: 1.0;">@{outputs('Ejecutar_script')?['body/result']?['seg_acum']}</span>
+                                <span class="ica-tx-muted" style="font-family: Arial, Calibri, sans-serif; font-size: 11px; color: #475569; padding-left: 4px;">/ 1M HH</span>
+                              </td>
+                              <td valign="bottom" align="right" style="font-family: Arial, Calibri, sans-serif; font-size: 12px; font-weight: bold; color: @{outputs('Ejecutar_script')?['body/result']?['seg_brecha_color']};">
+                                @{outputs('Ejecutar_script')?['body/result']?['seg_brecha_pct']} vs meta
+                              </td>
+                            </tr>
+                          </table>
+
+                          <!-- Medidor HTML anclado a Meta -->
+                          <div class="ica-gauge-wrap">@{outputs('Ejecutar_script')?['body/result']?['seg_gauge_html']}</div>
+
+                          <!-- Desglose 2x2 -->
+                          <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse; margin-top: 12px; border-top: 1px solid #EEF2F7;">
+                            <tr>
+                              <td width="50%" style="padding: 9px 6px 8px 0; border-bottom: 1px solid #EEF2F7;">
+                                <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
+                                  <tr><td class="ica-tx-muted" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #475569;">ICA Mensual</td></tr>
+                                  <tr><td class="ica-tx-navy" style="font-family: Arial, Calibri, sans-serif; font-size: 14px; font-weight: bold; color: #0A2B43; padding-top: 2px;">@{outputs('Ejecutar_script')?['body/result']?['seg_mes']}</td></tr>
+                                </table>
+                              </td>
+                              <td width="50%" style="padding: 9px 0 8px 8px; border-bottom: 1px solid #EEF2F7;">
+                                <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
+                                  <tr><td class="ica-tx-muted" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #475569;">Var. vs mes ant.</td></tr>
+                                  <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 14px; font-weight: bold; color: @{outputs('Ejecutar_script')?['body/result']?['seg_mom_color']}; padding-top: 2px;">@{outputs('Ejecutar_script')?['body/result']?['seg_mom']}</td></tr>
+                                </table>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td width="50%" style="padding: 8px 6px 2px 0;">
+                                <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
+                                  <tr><td class="ica-tx-muted" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #475569;">Meta vigente</td></tr>
+                                  <tr><td class="ica-tx-navy" style="font-family: Arial, Calibri, sans-serif; font-size: 14px; font-weight: bold; color: #0A2B43; padding-top: 2px;">@{outputs('Ejecutar_script')?['body/result']?['seg_meta']}</td></tr>
+                                </table>
+                              </td>
+                              <td width="50%" style="padding: 8px 0 2px 8px;">
+                                <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
+                                  <tr><td class="ica-tx-muted" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #475569;">Brecha acum.</td></tr>
+                                  <tr><td style="font-family: Arial, Calibri, sans-serif; font-size: 14px; font-weight: bold; color: @{outputs('Ejecutar_script')?['body/result']?['seg_brecha_color']}; padding-top: 2px;">@{outputs('Ejecutar_script')?['body/result']?['seg_brecha_abs']}</td></tr>
+                                </table>
+                              </td>
+                            </tr>
+                          </table>
+                        </td>
+                      </tr>
+                      <!-- Sub-banda operativa Seguridad -->
+                      <tr>
+                        <td class="ica-bg-subcard" bgcolor="#F4F7FA" style="background-color: #F4F7FA; border-top: 1px solid #E2E8F0; padding: 12px 16px;">
+                          <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
+                            <tr>
+                              <td width="42%" valign="middle" style="padding-right: 8px; border-right: 1px solid #D5DEE8;">
+                                <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
+                                  <tr><td class="ica-tx-muted" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; font-weight: bold; color: #475569; text-transform: uppercase;">Reportes Seg.</td></tr>
+                                  <tr><td class="ica-tx-navy" style="font-family: Arial, Calibri, sans-serif; font-size: 24px; font-weight: bold; color: #0A2B43; line-height: 1.1; padding-top: 2px;">@{outputs('Ejecutar_script')?['body/result']?['seg_rep_acum']}</td></tr>
+                                  <tr><td class="ica-tx-muted" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; color: #475569;">acumulados</td></tr>
+                                </table>
+                              </td>
+                              <td class="ica-tx-slate" width="58%" valign="middle" style="padding-left: 12px; font-family: Arial, Calibri, sans-serif; font-size: 11px; color: #334155; line-height: 1.55;">
+                                Mes (@{outputs('Ejecutar_script')?['body/result']?['mes_abr']}): <strong class="ica-tx-navy" style="color: #0A2B43;">@{outputs('Ejecutar_script')?['body/result']?['seg_rep_mes']} rep.</strong><br />
+                                Por 100 trab.: <strong class="ica-tx-navy" style="color: #0A2B43;">@{outputs('Ejecutar_script')?['body/result']?['seg_rep_x100']}</strong><br />
+                                Participaci&oacute;n ICA: <strong class="ica-tx-deep" style="color: #1C2C5C;">@{outputs('Ejecutar_script')?['body/result']?['seg_part_pct']}</strong>
+                              </td>
+                            </tr>
+                          </table>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- 6. COMPOSICIÓN DEL PORTAFOLIO PREVENTIVO -->
+          <tr>
+            <td class="ica-bg-soft" bgcolor="#F8FAFC" style="padding: 4px 28px 12px 28px; background-color: #F8FAFC;">
+              <table class="ica-bg-white" role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" bgcolor="#FFFFFF" style="width: 100%; background-color: #FFFFFF; border: 1px solid #D5DEE8; border-collapse: collapse;">
+                <tr>
+                  <td style="padding: 12px 18px;">
+                    <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
+                      <tr>
+                        <td class="ica-tx-navy" style="font-family: Arial, Calibri, sans-serif; font-size: 11px; font-weight: bold; color: #0A2B43; padding-bottom: 6px;">
+                          Composici&oacute;n de Reportes de Alto Potencial (@{outputs('Ejecutar_script')?['body/result']?['rep_total_acum']} acumulados)
+                        </td>
+                        <td class="ica-tx-slate" align="right" style="font-family: Arial, Calibri, sans-serif; font-size: 11px; color: #334155; padding-bottom: 6px;">
+                          <strong class="ica-tx-blue" style="color: #007BC4;">Salud @{outputs('Ejecutar_script')?['body/result']?['sal_part_pct']}</strong> (@{outputs('Ejecutar_script')?['body/result']?['sal_rep_acum']}) &nbsp;&middot;&nbsp; <strong class="ica-tx-deep" style="color: #1C2C5C;">Seguridad @{outputs('Ejecutar_script')?['body/result']?['seg_part_pct']}</strong> (@{outputs('Ejecutar_script')?['body/result']?['seg_rep_acum']})
+                        </td>
+                      </tr>
+                    </table>
+                    <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
+                      <tr>
+                        <td class="ica-bg-blue" width="@{outputs('Ejecutar_script')?['body/result']?['sal_part_int']}%" height="10" bgcolor="#007BC4" style="width: @{outputs('Ejecutar_script')?['body/result']?['sal_part_int']}%; height: 10px; background-color: #007BC4; font-size: 1px; line-height: 10px; mso-line-height-rule: exactly;">&nbsp;</td>
+                        <td class="ica-bg-deep" width="@{outputs('Ejecutar_script')?['body/result']?['seg_part_int']}%" height="10" bgcolor="#1C2C5C" style="width: @{outputs('Ejecutar_script')?['body/result']?['seg_part_int']}%; height: 10px; background-color: #1C2C5C; font-size: 1px; line-height: 10px; mso-line-height-rule: exactly;">&nbsp;</td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- 7. INFOGRAFÍA DE TENDENCIA RECIENTE (ÚLTIMOS 6 MESES) -->
+          <tr>
+            <td class="ica-bg-soft" bgcolor="#F8FAFC" style="padding: 0 28px 20px 28px; background-color: #F8FAFC;">
+              <table class="ica-bg-white" role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" bgcolor="#FFFFFF" style="width: 100%; background-color: #FFFFFF; border: 1px solid #D5DEE8; border-collapse: collapse;">
+                <tr>
+                  <td style="padding: 13px 18px 10px 18px; border-bottom: 1px solid #E2E8F0;">
+                    <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
+                      <tr>
+                        <td class="ica-tx-navy" valign="middle" style="font-family: Arial, Calibri, sans-serif; font-size: 13px; font-weight: bold; color: #0A2B43;">
+                          Evoluci&oacute;n &Uacute;ltimos 6 Meses (Acumulado vs. Mensual)
+                        </td>
+                        <td align="right" valign="middle">
+                          <table role="presentation" border="0" cellpadding="0" cellspacing="0" align="right" style="border-collapse: collapse;">
+                            <tr>
+                              <td class="ica-bg-amber" bgcolor="#FEF3C7" style="background-color: #FEF3C7; color: #92400E; font-family: Arial, Calibri, sans-serif; font-size: 10px; font-weight: bold; padding: 3px 8px;">
+                                @{outputs('Ejecutar_script')?['body/result']?['hito_meta_leyenda']}
+                              </td>
+                            </tr>
+                          </table>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding: 10px 18px 14px 18px;">
+                    <table class="ica-6m-tbl" role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
+                      <tr>
+                        <td class="ica-tx-muted" width="13%" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; font-weight: bold; color: #475569; text-transform: uppercase; padding-bottom: 8px; border-bottom: 1px solid #E2E8F0;">Mes</td>
+                        <td class="ica-tx-blue" width="43%" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; font-weight: bold; color: #007BC4; text-transform: uppercase; padding-bottom: 8px; padding-left: 8px; border-bottom: 1px solid #E2E8F0;">ICA Salud (Acum. / Mes / Meta)</td>
+                        <td class="ica-tx-deep" width="44%" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; font-weight: bold; color: #1C2C5C; text-transform: uppercase; padding-bottom: 8px; padding-left: 12px; border-bottom: 1px solid #E2E8F0;">ICA Seguridad (Acum. / Mes / Meta)</td>
+                      </tr>
+                      @{outputs('Ejecutar_script')?['body/result']?['filas_6m_html']}
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- 8. LECTURA ANALÍTICA -->
+          <tr>
+            <td class="ica-bg-white" bgcolor="#FFFFFF" style="padding: 18px 28px; background-color: #FFFFFF; border-top: 1px solid #E2E8F0;">
+              <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
+                <tr>
+                  <td class="ica-tx-navy" style="font-family: Arial, Calibri, sans-serif; font-size: 13px; font-weight: bold; color: #0A2B43; padding-bottom: 12px;">
+                    Lectura Anal&iacute;tica del Per&iacute;odo
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
+                      <tr>
+                        <td width="342" valign="top" style="width: 48%; border-top: 2px solid #007BC4; padding-top: 10px;">
+                          <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
+                            <tr><td class="ica-tx-blue" style="font-family: Arial, Calibri, sans-serif; font-size: 11px; font-weight: bold; color: #007BC4; text-transform: uppercase; padding-bottom: 5px;">ICA Salud</td></tr>
+                            <tr><td class="ica-tx-slate" style="font-family: Arial, Calibri, sans-serif; font-size: 12px; line-height: 1.55; color: #334155;">@{outputs('Ejecutar_script')?['body/result']?['analisis_salud']}</td></tr>
+                          </table>
+                        </td>
+                        <td width="20" style="width: 4%; font-size: 1px; line-height: 1px;">&nbsp;</td>
+                        <td width="342" valign="top" style="width: 48%; border-top: 2px solid #1C2C5C; padding-top: 10px;">
+                          <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
+                            <tr><td class="ica-tx-deep" style="font-family: Arial, Calibri, sans-serif; font-size: 11px; font-weight: bold; color: #1C2C5C; text-transform: uppercase; padding-bottom: 5px;">ICA Seguridad</td></tr>
+                            <tr><td class="ica-tx-slate" style="font-family: Arial, Calibri, sans-serif; font-size: 12px; line-height: 1.55; color: #334155;">@{outputs('Ejecutar_script')?['body/result']?['analisis_seguridad']}</td></tr>
+                          </table>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- 9. BLOQUE OPCIONAL: REFLEXIÓN Y LÍNEAS DE ACCIÓN -->
+          @{outputs('Compose_Reflexion')}
+
+          <!-- 10. MARCO NORMATIVO Y FÓRMULA -->
+          <tr>
+            <td class="ica-bg-soft" bgcolor="#F8FAFC" style="padding: 14px 28px; background-color: #F8FAFC; border-top: 1px solid #E2E8F0;">
+              <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
+                <tr>
+                  <td width="42%" valign="middle" style="padding-right: 12px; border-right: 1px solid #D5DEE8;">
+                    <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
+                      <tr><td class="ica-tx-muted" style="font-family: Arial, Calibri, sans-serif; font-size: 10px; font-weight: bold; color: #475569; text-transform: uppercase; letter-spacing: 0.4px;">F&oacute;rmula de C&aacute;lculo</td></tr>
+                      <tr><td class="ica-tx-navy" style="font-family: Arial, Calibri, sans-serif; font-size: 13px; font-weight: bold; color: #0A2B43; padding-top: 4px;">ICA = <span class="ica-tx-formula" style="color: #2166AC;">(CAP + HAP) &times; 1.000.000</span> / HH</td></tr>
+                    </table>
+                  </td>
+                  <td class="ica-tx-slate" width="58%" valign="middle" style="padding-left: 14px; font-family: Arial, Calibri, sans-serif; font-size: 11px; line-height: 1.45; color: #334155;">
+                    <strong class="ica-tx-navy" style="color: #0A2B43;">Criterio Minera Centinela:</strong> Medici&oacute;n conforme al Est&aacute;ndar de Requisitos y Obligaciones de Seguridad y Salud Ocupacional para Empresas Contratistas. Solo se contabilizan hallazgos y cuasi accidentes de Alto Potencial con tareas creadas en SAP.
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- 11. PIE DE FIRMA INSTITUCIONAL -->
+          <tr>
+            <td class="ica-bg-navy ica-tx-foot" bgcolor="#0A2B43" style="padding: 14px 28px; background-color: #0A2B43; color: #CBD5E1; font-family: Arial, Calibri, sans-serif; font-size: 11px; line-height: 1.5;">
+              <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; border-collapse: collapse;">
+                <tr>
+                  <td class="ica-tx-foot" valign="middle" style="color: #CBD5E1;">
+                    <strong class="ica-tx-white" style="color: #FFFFFF;">&Aacute;rea de Prevenci&oacute;n de Riesgos / MASS</strong> &middot; Techint E&amp;C Chile &mdash; Contrato Centinela
+                  </td>
+                  <td class="ica-tx-lime" valign="middle" align="right" style="color: #8CC83C; font-weight: bold;">
+                    KPI Sustentabilidad Centinela
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+        </table>
+        <!--[if mso]></td></tr></table><![endif]-->
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

@@ -9,9 +9,11 @@
 
 | Archivo | Para qué sirve |
 |---|---|
-| [kpi_centi_ica_email_flow.zip](../power_automate/kpi_centi_ica_email_flow.zip) | **Paquete listo para importar directo en Power Automate (heredado)** con todo el flujo armado (disparador, Office Script, Vista Previa, Visto Bueno, destinatarios y manejo de errores). |
+| [kpi_centi_ica_email_flow_v2.zip](../power_automate/kpi_centi_ica_email_flow_v2.zip) | **Paquete v2 recomendado (logo inline vía HTTP Graph):** basado en el flujo v1 probado, reemplaza `SendEmailV2` en los correos infográficos por **Office 365 Outlook → Enviar una solicitud HTTP** (`POST /v1.0/me/messages` + `/send`) con `isInline: true` y `cid:techint_logo` para que el logo Techint renderice en New Outlook / OWA sin aparecer como adjunto. |
+| [kpi_centi_ica_email_flow.zip](../power_automate/kpi_centi_ica_email_flow.zip) | **Paquete v1 sincronizado:** refleja exactamente el flujo funcional probado (lista SharePoint `18e367e7-39fe-4835-9d6d-96c001f69511`, `shared_excelonlinebusiness_1`, `Retraso` de 1 min, `DeleteFile` con reintentos exponenciales y `SendEmailV2`). |
 | [office_script_ica.ts](../power_automate/office_script_ica.ts) | Script de Office que lee `1. Sustentabilidad` y `4. ICA Seguridad - Salud` directamente de SharePoint sin requerir Tablas Excel, calcula todas las métricas ICA y devuelve el JSON listo al flujo. |
-| [correo_ica_power_automate.html](../templates/correo_ica_power_automate.html) | Plantilla HTML estilo infografía ya incrustada dentro del paquete `.zip` (útil también si alguna vez deseas pegarla manualmente en Vista de código `</>`). |
+| [correo_ica_power_automate_v2.html](../templates/correo_ica_power_automate_v2.html) | Plantilla HTML v2 con `src="cid:techint_logo"` incrustada en `v2`. |
+| [correo_ica_power_automate.html](../templates/correo_ica_power_automate.html) | Plantilla HTML v1 con `data:image/jpeg;base64,...` incrustada en `v1`. |
 | [correo_ica_infografia.html](../templates/correo_ica_infografia.html) | Plantilla base legible para iteraciones locales con [preview_correo_ica.py](../scripts/preview_correo_ica.py). |
 
 ---
@@ -46,7 +48,7 @@ En tu sitio SharePoint (ajusta la URL si usas `P__CL_CENTINELA` o `P__CL_CENTINE
 ## 3. Importar el paquete `.zip` en Power Automate (heredado)
 
 1. Entra a **Power Automate** → **Mis flujos** → **Importar** → **Importar paquete (heredado)**.
-2. Sube [kpi_centi_ica_email_flow.zip](../power_automate/kpi_centi_ica_email_flow.zip).
+2. Sube [kpi_centi_ica_email_flow_v2.zip](../power_automate/kpi_centi_ica_email_flow_v2.zip) (para probar el logo Techint inline vía HTTP Graph) o [kpi_centi_ica_email_flow.zip](../power_automate/kpi_centi_ica_email_flow.zip) (versión v1 con `SendEmailV2`).
 3. En **Recursos relacionados**, asigna tus 5 conexiones existentes:
    - `SharePoint` → tu cuenta (`luis.saez@techint.com`)
    - `Aprobaciones estándar` → conexión estándar de aprobaciones
@@ -95,7 +97,7 @@ Agrega un control **Ámbito (Scope)** llamado `Scope_Principal` y dentro coloca 
 ### Paso 6: Enviar Vista Previa Real al Aprobador
 - Acción: **Office 365 Outlook → Enviar un correo electrónico (V2)**
 - **Para:** correo del aprobador (`Dest_Aprobador`, o `Dest_Prueba` si `ModoPrueba` es `Sí`)
-- **Asunto:** `[VISTA PREVIA · VISTO BUENO] Reporte Estatus de Reportabilidad Preventiva (@{outputs('Ejecutar_script')?['body/result']?['mes_nombre_largo']})`
+- **Asunto:** `[VISTA PREVIA · VISTO BUENO] Reportabilidad Preventiva ICA (@{outputs('Ejecutar_script')?['body/result']?['mes_nombre_largo']})`
 - **Cuerpo:** `@outputs('Compose_HTML_Preview')`.
 
 ### Paso 7: Solicitar Visto Bueno (`Approvals`)
